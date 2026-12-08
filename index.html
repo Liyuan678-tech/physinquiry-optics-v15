@@ -1,0 +1,1137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理探境 · 大学光学探究平台</title><style>/* PhysInquiry · Sage editorial design */
+:root{--primary:#235B83;--primary-hover:#163950;--ink:#173950;--muted:#526E80;--line:#C6DCEB;--paper:#FFFFFF;--canvas:#E3EFF7;--sage:#CCE3F3;--soft:#EAF5FC;--peach:#E0EEF8;--lavender:#E8F2FA;--sand:#D5E9F6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--canvas);font:14px/1.7 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:16px max(24px,calc((100% - 1200px)/2));display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap}
+header>div{display:flex;align-items:baseline;gap:8px;white-space:nowrap}header strong{font-size:20px;color:var(--primary);letter-spacing:.4px}header small{color:var(--muted);font-size:12px;font-weight:600}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,input,textarea,select{font:inherit}button{border:1px solid transparent;border-radius:6px;background:var(--primary);color:white;padding:8px 16px;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}button:hover{background:var(--primary-hover)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:3px}nav button{background:transparent;color:var(--muted);font-weight:600}nav button:hover,nav button.active{color:var(--primary);background:var(--soft)}
+main{max-width:1200px;margin:auto;padding:24px 24px 48px}
+.hero{position:relative;overflow:hidden;min-height:188px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:32px;background:var(--sage);border:1px solid #B9D7EB;border-radius:6px}
+.hero:after{content:"";position:absolute;border:1px solid #A7C9E0;border-radius:50%;width:400px;height:400px;right:-210px;top:-180px;pointer-events:none}.hero>div{position:relative;z-index:1}.eyebrow{font-size:12px;color:var(--primary);letter-spacing:1.8px;font-weight:700}.hero h1{font-size:20px;line-height:1.6;margin:8px 0;color:var(--primary);letter-spacing:.5px}.hero p{margin:0;max-width:580px;color:#35566C}.hero svg{width:260px;max-width:42%;position:relative;z-index:1}
+#filters{display:flex;flex-wrap:wrap;margin-top:24px;gap:8px;align-items:center}#filters:before{content:"课程分类";font-weight:700;margin-right:8px;color:var(--ink)}#filters button{border:1px solid var(--line);background:var(--paper);color:var(--muted);font-weight:600}#filters button.active{background:var(--primary);color:white;border-color:var(--primary)}#filters button:not(.active):hover{background:var(--soft);border-color:#9DBBD0;color:var(--primary)}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0 24px}.topic{position:relative;overflow:hidden;min-height:96px;text-align:left;padding:16px;background:white;color:var(--ink);border:1px solid var(--line)}.topic:nth-child(4n+1){background:var(--sage)}.topic:nth-child(4n+2){background:var(--peach)}.topic:nth-child(4n+3){background:var(--lavender)}.topic:nth-child(4n+4){background:var(--sand)}.topic:after{content:"";position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid currentColor;opacity:.11;right:-8px;bottom:-12px;box-shadow:0 0 0 9px currentColor}.topic small{display:block;font-size:12px;color:#456579}.topic b{display:block;font-size:16px;margin-top:8px}.topic.active{border:2px solid var(--primary);box-shadow:0 0 0 2px #235B8312;padding:15px}.topic:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.workspace{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}.workspace>.card:first-child{grid-column:span 6}.workspace>.card:last-child{grid-column:span 6}.card{border:1px solid var(--line);border-radius:6px;background:white;padding:24px;min-width:0;box-shadow:0 4px 18px #17395008}.card h2,h2{font-size:20px;font-weight:700;margin:8px 0 16px}.tag{display:inline-block;padding:4px 8px;border-radius:6px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:600}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card>.row:first-child{justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:16px 0 24px}.steps span{padding:8px 0 0;border-top:4px solid var(--line);font-size:12px;text-align:center;color:var(--muted)}.steps span.on{color:var(--primary);border-color:var(--primary);font-weight:700}.bubble{margin:8px 0;background:#F1F8FC;color:var(--ink);padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #A7C9E0}.mine{background:var(--sage);margin-left:12%;border-left:0;border-right:3px solid var(--primary)}.choices{display:grid;gap:8px;margin:16px 0}.choices button,.secondary{background:white;border:1px solid #B8D2E5;color:var(--primary);text-align:left}.choices button:hover,.secondary:hover{background:var(--soft);border-color:var(--primary);color:var(--primary)}.choices button{padding:12px 16px}.secondary{font-size:12px}
+.chart{background:#142E47;border:1px solid #234A66;border-radius:6px;padding:16px;margin:16px 0;color:white}.chart svg{width:100%;display:block;max-height:320px}.chart text{font-size:14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{background:var(--soft);border-radius:6px;padding:16px;min-width:0}.metric strong{display:block;color:var(--primary);font-size:20px;word-break:break-word}.metric small{font-size:12px;color:var(--muted);display:block}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0}label span{float:right;color:var(--primary);font-weight:700}input[type=range]{display:block;width:100%;accent-color:var(--primary);margin:8px 0}input,textarea{border:1px solid #B8D2E5;border-radius:6px;padding:8px 12px;color:var(--ink);background:white}textarea{width:100%;resize:vertical;margin-bottom:8px}#search{width:100%;margin-bottom:24px}.muted,footer{font-size:12px;color:var(--muted)}.formula{font:16px/1.7 Georgia,"Microsoft YaHei",serif;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px;text-align:center;color:var(--primary);overflow-wrap:anywhere}.knowledge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.knowledge .card{border-top:3px solid #91BEDB}.knowledge button{background:white;border:1px solid #A3C4DA;color:var(--primary)}.knowledge button:hover{background:var(--soft)}.hidden{display:none!important}footer{text-align:center;margin:24px 0}.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{background:var(--primary);height:100%;display:block}
+@media(max-width:800px){header{position:static;padding:16px;gap:8px}main{padding:16px 16px 32px}nav{gap:4px}nav button{padding:8px;font-size:12px}.hero{padding:24px;min-height:150px}.hero svg{max-width:32%}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace>.card:first-child,.workspace>.card:last-child{grid-column:span 12}.card{padding:16px}.knowledge{grid-template-columns:1fr}.metric{padding:8px}.metric strong{font-size:16px}}@media(max-width:450px){.hero svg{display:none}.hero{padding:24px}.steps span{font-size:12px}.chart{padding:8px}}
+ .assess-tabs{margin:24px 0 16px}.assess-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.assess-grid .card h2{font-size:16px}.assess-grid .card{padding:16px}.tutor-layout{max-width:880px;margin:auto}.tutor-layout select{padding:8px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:6px}.tutor-layout input{display:block;width:100%;margin-top:8px}#chatLog{max-height:560px;overflow:auto;margin:16px 0}#chatLog p{margin:4px 0;white-space:pre-wrap}#tutorForm{margin-top:16px}#apiSettings{padding:16px;background:var(--soft);border-radius:6px}@media(max-width:800px){.assess-grid{grid-template-columns:1fr}.tutor-layout select{max-width:100%}} body{background:radial-gradient(ellipse at 85% 0%,#c1dced 0,transparent 48%),linear-gradient(135deg,#e9f4fb,#d6e8f4);min-height:100vh}header{background:rgba(240,249,255,.87);backdrop-filter:blur(16px);box-shadow:0 4px 20px #1739500c}.card{background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(243,250,255,.78));border-color:#fff;box-shadow:0 8px 28px #17395010}.hero{background:linear-gradient(115deg,#eaf6ff,#c0dced);border-color:#f5fbff;box-shadow:inset 0 1px 0 white,0 8px 25px #17395012}.topic{background:linear-gradient(145deg,#f6fbff,#dbeef9)!important;border-color:#f8fcff}.topic.active{background:#c5e2f5!important;border-color:var(--primary)}.chart{background:linear-gradient(145deg,#173950,#10283e)}button:hover{box-shadow:0 3px 12px #235b8320}.metric{background:#deeff9}.bubble{border-color:#a5cae3}.mine{border-color:var(--primary)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}.tutor-options{display:grid;gap:8px;margin:12px 0}.tutor-options button{text-align:left;background:white;color:var(--primary);border:1px solid var(--line);white-space:normal}.tutor-options button:hover{background:var(--soft);border-color:var(--primary)}.tutor-options button:disabled{opacity:.65}.tutor-options button.chosen{border-color:var(--primary);background:#c5e2f5}.tutor-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lesson-detail{margin:16px 0;padding:12px 16px;border:1px solid var(--line);background:var(--soft);border-radius:6px}.lesson-detail summary{cursor:pointer;color:var(--primary);font-weight:600}.lesson-detail summary:hover{text-decoration:underline}.lesson-detail h3{font-size:16px;margin:16px 0 4px}.lesson-detail p{line-height:1.85;margin:0 0 8px}</style><style>
+:root{--ink:#1A3550;--primary:#2D5A7C;--primary-hover:#1A3550;--muted:#52677b;--line:#c9d6df;--canvas:#eef2f2;--sage:#d9e4e9;--soft:#edf2f5;--peach:#f4f1e8;--lavender:#e9eef5;--sand:#e7ecea}
+body{background:linear-gradient(135deg,#f8f7f1,#ecf1f2 58%,#dce5eb)}
+header{background:#f8faf9f2;border-bottom:1px solid #bdccd6}.hero{background:linear-gradient(110deg,#1A3550,#2D5A7C 73%,#486e8c);border:0;border-bottom:3px solid #E8C870;box-shadow:none}.hero h1{color:white}.hero p{color:#e1e9ed}.hero .eyebrow{color:#E8C870}.hero:after{border-color:#7C9CC0}.card{background:#fff}.chart{background:#152b40}.topic{background:#fafbf9!important;border:1px solid var(--line)}.topic.active{background:#1A3550!important;color:#fff;border-color:#1A3550;box-shadow:inset 0 -3px #E8C870}.topic.active small,.topic.active b{color:#fff}.topic:not(.active):hover{border-color:#3A6BAA;background:#edf1f4!important}.lesson-detail{background:#f4f6f5;border-color:var(--line);margin:12px 0}.lesson-detail summary{cursor:pointer;color:#2D5A7C;font-weight:600}.lesson-detail p{line-height:1.9}.lesson-detail form+form{border-top:1px solid var(--line)}.lesson-detail input{display:block;margin-top:8px;width:min(100%,220px)}#filters:before{content:"实验目录"}.bubble{background:#edf2f5;border-left-color:#7C9CC0}.formula{background:#f4f3eb}.steps span.on{border-color:#3A6BAA}.chart text{font-size:14px}.topics{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}.topic b{font-size:16px}
+</style><style>.hero .polar-demo{position:relative;z-index:1;flex:0 1 288px;margin:0;min-width:0}.hero .polar-demo svg{width:100%;max-width:100%;display:block}.polar-demo figcaption{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:12px;gap:8px}.polar-demo button{padding:4px 12px;color:white;border:1px solid #7C9CC0;background:#1A3550}.polar-demo button:hover{border-color:#E8C870}#actions details{padding:12px}#actions form button+button{margin-left:8px}@media(max-width:640px){.hero{flex-direction:column;align-items:stretch}.hero .polar-demo{flex:auto;width:100%;max-width:288px;align-self:center}}</style></head><body><header><div><strong>◈ 物理探境</strong> <small>PhysInquiry</small></div><nav><button class="active" data-view="lab">探究实验室</button><button data-view="kb">光学知识库</button><button data-view="assessment">前测与后测</button><button data-view="assistant">AI 助手</button><button id="feedbackNav">个性化评价</button><button data-view="report">学习档案</button><button data-view="teacher">学情面板</button><button data-view="about">项目说明</button></nav></header><main><section class="hero"><div><div class="eyebrow">PHYSINQUIRY　/　OPTICS</div><h1>大学光学探究实验室</h1><p>选择一个实验，先写下预测，再用屏上的光斑、条纹和读数检验它。</p></div><figure class="polar-demo"><svg viewBox="0 0 288 106" role="img" aria-label="线偏振光通过旋转检偏器后的透射强度"><path d="M8 48H278" stroke="#7C9CC0" stroke-dasharray="3 5"/><g fill="none" stroke="#E8C870" stroke-width="2"><circle cx="55" cy="48" r="29"/><path d="M55 22V74"/><circle cx="146" cy="48" r="29"/><path id="analyzerAxis" d="M146 22V74"/></g><circle cx="240" cy="48" r="22" fill="#11273b" stroke="#7C9CC0"/><circle id="lightSpot" cx="240" cy="48" r="19" fill="#E8C870"/><g fill="white" text-anchor="middle" font-size="12"><text x="55" y="99">入射偏振</text><text x="146" y="99">旋转检偏器</text><text x="240" y="99">透射光</text></g></svg><figcaption><span id="polarReadout"></span><button id="polarToggle" type="button">暂停</button></figcaption></figure></section><section id="lab"><div id="filters" style="display:none"></div><div class="topics" id="topics"></div><div class="workspace"><article class="card"><div class="row"><span class="tag">规则驱动探究导师 · 原型</span><button class="secondary" id="reset">重新探究</button></div><h2 id="lessonTitle"></h2><div class="steps" id="steps"></div><div id="dialog" aria-live="polite"></div><div id="actions"></div></article><article class="card"><div class="row"><span class="tag">公式驱动 · 实时仿真</span></div><h2 id="labTitle"></h2><div id="controls"></div><div class="chart" id="chart"></div><div class="metrics" id="metrics"></div><p class="muted" id="model"></p><div class="formula" id="formula"></div></article></div></section><section id="kb" class="hidden"><h2>光学知识库</h2><details class="card"><summary>检索光学讲义原文</summary><label>关键词<input type="search" id="originalQuery"></label><div id="originalResults"></div></details><p class="muted">涵盖第22—25章的干涉、衍射、偏振与几何光学。可通过关键词检索章节与公式。</p><label>章节 <select id="chapterFilter"><option value="">全部章节</option><option value="22">第22章 · 干涉</option><option value="23">第23章 · 衍射</option><option value="24">第24章 · 偏振</option><option value="25">第25章 · 几何光学</option></select></label><input id="search" placeholder="搜索章节、概念或公式" aria-label="搜索知识库"><div class="knowledge" id="knowledge"></div></section><section id="assessment" class="hidden"><h2>学科诊断与个性化测评</h2><p class="muted">前测定位概念基础，完成探究后进行不同情境的后测。选择学科综合测评或单个知识点。</p><div id="assessmentBody"></div></section><section id="assistant" class="hidden"><h2>物理探境 · 对话助手</h2><div class="card tutor-layout"><div class="row"><span class="tag" id="tutorStatus">本地知识库规则辅导 · 无网络请求</span><button id="clearChat" class="secondary">清空对话</button></div><label>对话模式 <select id="tutorMode"><option value="local">本地知识库辅导（无需联网）</option><option value="deepseek">DeepSeek 在线辅导（个人 API Key）</option><option value="api">外部大模型（自备 API）</option></select></label><div id="apiSettings" class="hidden"><p class="muted">请使用你信任、允许浏览器跨域请求的 OpenAI 兼容 HTTPS 接口，填写完整 chat/completions 地址。密钥仅留在当前页面内存；对话及相关测评记录会发送至你配置的服务。勿在公共设备输入密钥。</p><label>接口地址<input id="apiEndpoint" type="url" placeholder="https://你的服务地址/v1/chat/completions"></label><label>模型名称<input id="apiModel" placeholder="服务提供的模型名称"></label><label>API 密钥<input id="apiKey" type="password" autocomplete="off" placeholder="仅此次会话使用"></label></div><div id="chatLog" aria-live="polite"></div><div class="row"><button class="secondary" data-suggest="为什么半波损失不是振幅减半？">半波损失</button><button class="secondary" data-suggest="双缝干涉条纹间距如何变化？">双缝干涉</button><button class="secondary" data-suggest="什么条件下会发生全反射？">全反射</button></div><form id="tutorForm"><textarea id="chatInput" rows="3" placeholder="输入你的疑问或推理过程……" required></textarea><button id="sendTutor" type="submit">发送问题</button></form></div></section><section id="report" class="hidden"><h2>个人学习档案</h2><div class="card" id="reportBody"></div></section><section id="teacher" class="hidden"><h2>学情诊断面板</h2><div class="card" id="teacherBody"></div></section><section id="about" class="hidden"><div class="card"><h2>项目说明与来源</h2><p>面向大学光学课程学习者，采用诊断—预测—实验—反思—重构—迁移六阶段探究。当前版本含规则驱动探究、前后测及本地知识库辅导；支持用户自备 OpenAI 兼容接口配置真实模型，未预置密钥。</p><p>知识来源：《大物知识点.pdf》第22—25章；公式仿真为标准理想化模型。</p><p>技术：原生 HTML、CSS、JavaScript、SVG；AI辅助生成及开发。参赛学生需实际审核物理内容、验证教学策略、完成自主修改与测试，并按真实贡献署名。学习记录保存于当前浏览器，不采集个人身份。</p></div></section><footer>物理探境 · 大学物理探究原型 · 科学证据驱动的学习旅程</footer></main><script>// Each learning action has its own storage key so tabs do not overwrite each other.
+const activityPrefix = 'physInquiryOpticsEvent:';
+const transientActivity = new Map();
+function logActivity(topic, kind, detail, correct = null) {
+  const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  const entry = {date:new Date().toISOString(), topic, kind, detail, correct};
+  try { localStorage.setItem(activityPrefix + id, JSON.stringify(entry)); }
+  catch { transientActivity.set(id, entry); }
+}
+function activityEntries(){
+  const entries = [...transientActivity.values()];
+  try {
+    for (let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(key?.startsWith(activityPrefix)) {
+        try { const e=JSON.parse(localStorage.getItem(key)); if(e?.date && e.kind) entries.push(e); } catch {}
+      }
+    }
+  } catch {}
+  return entries.sort((a,b)=>b.date.localeCompare(a.date));
+}
+function activityPanel(){
+  const entries=activityEntries(), card=el('section',undefined,'card');
+  card.append(el('h2','学习足迹'));
+  const graded=entries.filter(e=>typeof e.correct==='boolean');
+  card.append(el('p','已完成测验 '+assessments.length+' 次 · 已完成实验探究 '+records.length+' 次'));
+  card.append(el('p','新版逐题记录 '+graded.length+' 次作答，其中答对 '+graded.filter(e=>e.correct).length+' 次。','muted'));
+  if(transientActivity.size)card.append(el('p','浏览器存储不可用，本次新增足迹仅保留到页面关闭。'));
+  if(entries.length){
+    const list=el('details'); list.open=true;
+    list.append(el('summary','最近学习活动（最多显示 30 条）'));
+    for(const e of entries.slice(0,30)){
+      list.append(el('div',new Date(e.date).toLocaleString('zh-CN')+' · '+e.topic+' · '+e.kind+'\n'+e.detail+(typeof e.correct==='boolean'?(e.correct?' · 正确':' · 待巩固'):''),'bubble'));
+    }
+    card.append(list);
+    const exportBtn=el('button','导出本机学习记录','secondary');
+    exportBtn.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:11,events:entries,assessments,experiments:records},null,2)],{type:'application/json'}));const link=el('a');link.href=url;link.download='光学学习记录.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+    card.append(exportBtn);
+  }
+  return card;
+}
+</script><script>const opticsUnits = [
+ [
+  "22",
+  "219",
+  "杨氏双缝与条纹衬比度",
+  "等强相干光可产生全暗条纹。衬比度 V=(Imax−Imin)/(Imax+Imin)。白光在零光程差处各色明纹重合。",
+  "两束光强相差悬殊时条纹衬比度如何？",
+  "降低",
+  "提高",
+  "恒为一",
+  "最大光强9、最小光强1，衬比度是多少？",
+  "0.8",
+  "0.9",
+  "0.1"
+ ],
+ [
+  "22",
+  "221",
+  "相干光与分光方法",
+  "干涉项取决于相位差和偏振方向。分波阵面与分振幅都可从同一光源取得相关波列。",
+  "两个普通独立灯泡容易形成稳定干涉条纹吗？",
+  "难以形成",
+  "容易形成",
+  "取决于灯泡间距是否为零",
+  "双缝从同一波面取光属于哪种方法？",
+  "分波阵面",
+  "分振幅",
+  "偏振分光"
+ ],
+ [
+  "22",
+  "222",
+  "谱线宽度与时间相干性",
+  "有限谱宽意味着有限相干时间，典型尺度 τ≈1/Δν，真空相干长度约为 cτ。",
+  "频谱越窄，相干时间通常怎样？",
+  "越长",
+  "越短",
+  "为零",
+  "频宽增为两倍，相干长度约变为多少？",
+  "一半",
+  "两倍",
+  "四倍"
+ ],
+ [
+  "22",
+  "223",
+  "光源大小与空间相干性",
+  "扩展光源不同点产生横向错开的条纹。光源角宽度增大会降低两孔间的空间相干性。",
+  "扩展光源加宽时，多组条纹叠加常使条纹怎样？",
+  "变模糊",
+  "一定变亮且更清晰",
+  "间距一定加倍",
+  "保持光源距离不变，怎样提高空间相干性？",
+  "缩小发光宽度",
+  "加大发光宽度",
+  "只提高总光功率"
+ ],
+ [
+  "22",
+  "224",
+  "光程与等光程成像",
+  "均匀介质的光程为 nℓ；传播相位差等于 2π 乘以光程差再除以真空波长。理想成像的物像共轭光线等光程。",
+  "折射率1.5、厚度2 mm 的玻璃光程是多少？",
+  "3 mm",
+  "2 mm",
+  "1.5 mm",
+  "用该玻璃替换2 mm空气，光程约增加多少？",
+  "1 mm",
+  "3 mm",
+  "0 mm"
+ ],
+ [
+  "22",
+  "225",
+  "等厚干涉、劈尖与牛顿环",
+  "空气劈尖近法向反射时相邻暗纹厚度差 λ/2。理想接触的空气膜牛顿环中心为暗，暗环 rₘ²≈mλR。",
+  "劈尖夹角变小，等厚条纹间距怎样变化？",
+  "增大",
+  "减小",
+  "不变",
+  "牛顿暗环的哪个量与级次成正比？",
+  "半径平方",
+  "半径",
+  "直径的倒数"
+ ],
+ [
+  "22",
+  "227",
+  "等倾干涉",
+  "平行薄膜的往返光程差为 2nh cos r。还须计入反射相变；相同倾角对应同一条纹。",
+  "平行膜厚度固定，改变入射方向能改变相位差吗？",
+  "能",
+  "不能",
+  "仅白光可以",
+  "用会聚透镜观察等倾条纹，通常将屏放在哪里？",
+  "焦平面",
+  "紧贴膜面",
+  "任意位置均相同"
+ ],
+ [
+  "22",
+  "229",
+  "迈克耳孙干涉仪",
+  "分束后两臂往返传播。镜面沿光束方向移动 Δd 时光程差改变 2Δd，跨过的条纹数为 2Δd/λ。",
+  "单臂镜面移动一个波长，光程差改变多少？",
+  "两个波长",
+  "一个波长",
+  "半个波长",
+  "波长600 nm，数到10条纹，镜面移动多少？",
+  "3 μm",
+  "6 μm",
+  "12 μm"
+ ],
+ [
+  "23",
+  "249",
+  "惠更斯–菲涅耳原理与近远场",
+  "波面各点贡献的次波按相位相加。菲涅耳衍射保留波前曲率，夫琅禾费衍射可在透镜焦平面观察。",
+  "计算衍射图样，应先叠加什么？",
+  "复振幅",
+  "各点光强",
+  "各点波长",
+  "平行光照明，透镜后焦平面适合观察哪种衍射？",
+  "夫琅禾费衍射",
+  "仅几何阴影",
+  "只能看菲涅耳近场"
+ ],
+ [
+  "23",
+  "249",
+  "单缝衍射与半波带",
+  "均匀单缝暗纹满足 a sinθ=mλ，m为非零整数。偶数个半波带可两两抵消，中央亮纹位于两侧第一暗纹之间。",
+  "光程差等于一个波长时，缝可分为几个半波带？",
+  "2",
+  "1",
+  "4",
+  "单缝中央亮纹在小角近似下比相邻暗纹间距宽多少？",
+  "约两倍",
+  "约一半",
+  "同宽"
+ ],
+ [
+  "23",
+  "252",
+  "圆孔衍射与瑞利判据",
+  "圆孔衍射形成艾里斑。成像受衍射限制时，两个等强非相干点源的最小可分辨角约为 1.22λ/D。",
+  "增大圆孔口径，最小可分辨角怎样变化？",
+  "减小",
+  "增大",
+  "不变",
+  "波长和口径同时加倍，角分辨极限怎样变化？",
+  "不变",
+  "减半",
+  "加倍"
+ ],
+ [
+  "23",
+  "253",
+  "泊松亮斑与巴比涅原理",
+  "圆障碍物阴影中心可出现泊松亮斑。互补屏衍射振幅之和等于无遮挡时的振幅，远场直射方向以外的光强相同。",
+  "圆盘几何阴影中心可能出现什么？",
+  "亮斑",
+  "必定全暗",
+  "只出现彩虹",
+  "细丝与等宽狭缝在远场非直射方向的光强如何？",
+  "相同",
+  "必相差两倍",
+  "完全无关"
+ ],
+ [
+  "23",
+  "254",
+  "光栅方程与缺级",
+  "正入射时主极大满足 d sinθ=mλ。有限缝宽形成单缝包络，若主极大与包络零点重合，该级消失。",
+  "光栅常数指什么？",
+  "相邻缝中心距离",
+  "单缝宽度",
+  "所有缝宽之和",
+  "光栅常数是缝宽三倍，哪个非零级首先缺失？",
+  "第3级",
+  "第1级",
+  "第2级"
+ ],
+ [
+  "23",
+  "257",
+  "光栅光谱与分辨本领",
+  "理想光栅的分辨本领 λ/Δλ=mN，N是实际照亮的缝数。角分散描述不同波长的出射角差异。",
+  "同一级光谱，照亮更多缝，谱线怎样变化？",
+  "主峰变窄",
+  "主峰变宽",
+  "所有峰消失",
+  "二级光谱照亮5000条缝，理论分辨本领是多少？",
+  "10000",
+  "2500",
+  "5000"
+ ],
+ [
+  "23",
+  "259",
+  "光盘读出与衍射极限",
+  "反射式光盘利用凹坑与平台的反射光相位差产生读出强度变化。聚焦光斑尺寸受波长与数值孔径限制。",
+  "光束往返凹坑，深度差的光程作用经过几次？",
+  "两次",
+  "一次",
+  "零次",
+  "保持数值孔径不变，缩小衍射光斑宜如何选波长？",
+  "缩短波长",
+  "增大波长",
+  "波长无影响"
+ ],
+ [
+  "23",
+  "260",
+  "X射线晶体衍射",
+  "布拉格条件 2d sinθ=mλ，其中θ为光线与晶面的夹角。晶面间距与X射线波长同量级时易观察衍射。",
+  "布拉格角相对于什么测量？",
+  "晶面",
+  "晶面法线",
+  "出射束的垂线",
+  "一级衍射 d=λ，布拉格角为多少？",
+  "30°",
+  "60°",
+  "90°"
+ ],
+ [
+  "24",
+  "278",
+  "光的偏振状态",
+  "横向电场端点可描出直线、圆或椭圆。自然光的偏振方向随机变化，部分偏振光保留统计上的优势方向。",
+  "旋转检偏器能完全消光的非零入射光是哪一种？",
+  "线偏振光",
+  "自然光",
+  "圆偏振光",
+  "只用旋转的理想线检偏器，圆偏振光和自然光能否区分？",
+  "不能",
+  "一定能",
+  "只要转足180°即可"
+ ],
+ [
+  "24",
+  "280",
+  "起偏、检偏与马吕斯定律",
+  "自然光通过理想起偏器后光强减半。线偏振光通过检偏器的强度为入射强度乘 cos²θ。",
+  "自然光通过第一片理想偏振片，剩余比例？",
+  "1/2",
+  "1/4",
+  "1",
+  "两片透光轴夹60°，自然光依次通过后的总透射比？",
+  "1/8",
+  "1/4",
+  "1/2"
+ ],
+ [
+  "24",
+  "281",
+  "布儒斯特角与反射偏振",
+  "透明非磁介质界面的布儒斯特角满足 tan iB=n₂/n₁。此时p分量反射为零，反射与折射方向垂直。",
+  "自然光以布儒斯特角入射，反射电场朝向？",
+  "垂直入射面",
+  "平行入射面",
+  "沿反射光线",
+  "空气射入折射率1.5的玻璃，布儒斯特角约为？",
+  "56.3°",
+  "41.8°",
+  "33.7°"
+ ],
+ [
+  "24",
+  "282",
+  "瑞利散射与天空偏振",
+  "远小于波长的粒子对短波散射较强，理想瑞利散射强度与 λ⁻⁴ 成正比。散射光的偏振取决于观察方向。",
+  "同条件的红光和蓝光，哪种受瑞利散射更强？",
+  "蓝光",
+  "红光",
+  "一样强",
+  "日落时直达眼睛的阳光偏红，主要因哪部分更易散离？",
+  "短波成分",
+  "长波成分",
+  "全部波长等量散离"
+ ],
+ [
+  "24",
+  "283",
+  "晶体双折射与二向色性",
+  "单轴晶体中一般存在两个正交偏振本征波。o波折射率与方向无关，e波有效折射率依传播方向而变。二向色性指偏振相关的吸收。",
+  "单轴晶体内哪种波的有效折射率随方向改变？",
+  "e波",
+  "o波",
+  "真空平面波",
+  "选择性吸收一种偏振分量属于什么？",
+  "二向色性",
+  "普通色散",
+  "全反射"
+ ],
+ [
+  "24",
+  "285",
+  "波片与椭圆、圆偏振",
+  "波片延迟量 δ=2πΔnL/λ。等幅正交分量相差四分之一周期可合成圆偏振；半波片可旋转线偏振方向。",
+  "四分之一波片要把线偏振变成圆偏振，入射方向与快轴夹角取多少？",
+  "45°",
+  "0°",
+  "90°",
+  "线偏振沿波片快轴入射，出射偏振态如何？",
+  "仍为线偏振",
+  "必为圆偏振",
+  "变为自然光"
+ ],
+ [
+  "24",
+  "287",
+  "偏振光干涉与色偏振",
+  "正交分量经检偏器投影后可发生干涉。白光中各波长相位延迟不同，导致透射光谱与颜色变化。",
+  "如何让两束正交偏振的相干分量在屏上出现干涉项？",
+  "投影到共同偏振方向",
+  "仅增加亮度",
+  "仅延长曝光",
+  "白光经过晶片和检偏器出现颜色，主要因为什么？",
+  "相位延迟随波长改变",
+  "所有波长同时消失",
+  "光频率被晶片统一改变"
+ ],
+ [
+  "24",
+  "289",
+  "人工双折射与电光效应",
+  "应力改变材料光学各向异性，可用于光弹分析。克尔效应的折射率差与电场平方相关，线性电光效应与电场一次方相关。",
+  "透明模型受力后出现偏振干涉条纹，可用于研究什么？",
+  "应力分布",
+  "电子电荷量",
+  "真空光速",
+  "理想克尔效应中电场加倍，诱导双折射约变为多少？",
+  "四倍",
+  "两倍",
+  "一半"
+ ],
+ [
+  "24",
+  "290",
+  "自然旋光与法拉第效应",
+  "旋光介质使线偏振面转动。法拉第旋转与沿光路磁场积分有关，具有非互易性；自然旋光具有互易性。",
+  "理想自然旋光介质中厚度增倍，旋转角怎样变？",
+  "加倍",
+  "减半",
+  "不变",
+  "固定磁场，光往返通过法拉第介质，旋转效果如何？",
+  "累加",
+  "抵消",
+  "总是变为圆偏振"
+ ],
+ [
+  "25",
+  "305",
+  "光线模型与散射",
+  "当结构尺寸远大于波长时可用光线近似描述传播。在均匀各向同性介质中光线为直线；侧面观察光束通常依赖散射。",
+  "从侧面看到空气中的光路，通常因为什么？",
+  "微粒将光散射入眼",
+  "光总会自动转向眼睛",
+  "真空自发发光",
+  "孔径接近波长时，哪种效应使几何光线近似失效？",
+  "衍射",
+  "平面镜反射",
+  "光路可逆"
+ ],
+ [
+  "25",
+  "305",
+  "反射定律与光路可逆",
+  "反射角和入射角均从法线量起。镜面旋转时法线同角转动，固定入射方向的反射光线转过两倍角度。",
+  "光线与镜面夹30°时反射角为多少？",
+  "60°",
+  "30°",
+  "90°",
+  "固定入射光线，平面镜在入射面内旋转5°，反射方向转多少？",
+  "10°",
+  "5°",
+  "2.5°"
+ ],
+ [
+  "25",
+  "306",
+  "球面镜、焦距与成像",
+  "近轴球面镜的焦距大小为曲率半径的一半。凹面镜可会聚平行光，凸面镜对实物形成正立缩小虚像。",
+  "曲率半径40 cm的近轴凹面镜焦距大小？",
+  "20 cm",
+  "40 cm",
+  "80 cm",
+  "实物位于凹面镜曲率中心，像如何？",
+  "倒立等大实像",
+  "正立放大虚像",
+  "不成像"
+ ],
+ [
+  "25",
+  "308",
+  "折射定律与界面能量分配",
+  "n₁sin i=n₂sin r。界面反射与透射同时受到入射角、偏振和介质参数影响。非吸收介质中能量反射率与透射率之和为一。",
+  "光斜入射到折射率更高介质，折射方向如何？",
+  "靠近法线",
+  "远离法线",
+  "沿原路返回",
+  "非吸收界面的能量反射率为4%，透射率为多少？",
+  "96%",
+  "4%",
+  "98%"
+ ],
+ [
+  "25",
+  "309",
+  "透镜焦距与磨镜者公式",
+  "空气中薄透镜近轴焦度为 (n−1)(1/R₁−1/R₂)，曲率半径按同一坐标方向取符号；浸液时须使用相对折射率。",
+  "保持双凸镜形状，玻璃相对周围介质折射率提高，焦度如何？",
+  "增大",
+  "减小",
+  "不变",
+  "透镜与浸没液折射率完全相同，界面聚焦能力如何？",
+  "消失",
+  "加倍",
+  "变为无限大"
+ ],
+ [
+  "25",
+  "310",
+  "薄透镜成像与放大镜",
+  "采用实物实像为正的约定，1/f=1/u+1/v，横向放大率为−v/u。物在会聚透镜焦内时形成正立放大虚像。",
+  "物距2f的会聚薄透镜把像成在哪里？",
+  "另一侧2f",
+  "另一侧f",
+  "同侧2f",
+  "要把会聚薄透镜用作放大镜，实物放在哪里？",
+  "焦点以内",
+  "两倍焦距以外",
+  "必须在两倍焦距处"
+ ],
+ [
+  "25",
+  "312",
+  "人眼、调节与视力矫正",
+  "人眼改变晶状体焦度使像落在视网膜。简化模型中，近视用发散镜、远视用会聚镜矫正；散光与不同子午面焦度差异有关。",
+  "眼睛看近物时，为保持清晰成像通常需要怎样调节？",
+  "增加焦度",
+  "降低焦度",
+  "改变真空波长",
+  "在放松调节时远物成像在视网膜前，对应哪种矫正镜？",
+  "发散镜",
+  "会聚镜",
+  "平面玻璃"
+ ],
+ [
+  "25",
+  "313",
+  "显微镜与望远镜",
+  "复合显微镜由物镜形成放大实像，再由目镜观察。开普勒望远镜无焦时镜间距为两焦距之和，角放大率大小为 f物/f目。",
+  "显微镜中形成第一幅放大实像的是哪一组镜？",
+  "物镜",
+  "目镜",
+  "反光镜",
+  "无焦开普勒望远镜物镜焦距80 cm、目镜4 cm，角放大率大小？",
+  "20",
+  "0.05",
+  "84"
+ ]
+];
+
+const opticsExplanations = [
+  [
+    "两条缝把同一波面分成两束光。到达屏上某点时，两束光的路程不同，电场可能同向加强，也可能反向抵消。条纹间距描述明纹的位置，衬比度描述明暗差异。",
+    "单色光正入射且屏距 D 远大于缝距 d 时，离中心 x 处的光程差约为 dx/D。它每增加一个波长，就从一条明纹走到下一条，因此 Δx=λD/d。",
+    "绿光 λ=500 nm，D=1 m，d=0.25 mm。换成米后相除得 Δx=0.002 m，即 2 mm。只调暗一条缝，峰的位置基本不动，暗纹却变亮，因为两束电场无法完全抵消。"
+  ],
+  [
+    "相干性描述两束光在观察时间内维持确定相位关系的程度。两束同色光仍可能来自相互独立的波列，时间平均后看不到稳定条纹。",
+    "将同一波列分成两路，再让它们重叠。双缝截取同一波面的不同部分，属于分波阵面。分束镜让同一束光部分反射、部分透射，属于分振幅。两路还须具有共同的偏振分量。",
+    "在两条缝前各放一片偏振片。透光轴平行时可出现条纹，转成正交时干涉项消失。两束光仍会照亮屏幕，所以条纹消失不等于屏幕变暗。"
+  ],
+  [
+    "时间相干性回答“同一光场前后相隔多久还能相关”。光源含有一段频率范围，各频率的相位会随传播延迟逐渐错开。",
+    "若两臂延迟 Δt=Δ程/c 超过典型相干时间，许多频率分量的条纹叠加后可见度下降。τ≈1/Δν 是数量级估计，精确宽度取决于谱线形状和定义。",
+    "设频宽约 10⁹ Hz，相干时间约 1 ns，对应真空光程差约 0.30 m。迈克耳孙干涉仪镜面移动 0.15 m 就改变约 0.30 m 光程差，因为光要往返。"
+  ],
+  [
+    "空间相干性描述同一时刻波面上不同位置的电场关联。扩展光源上不同发光点分别照亮双缝，每一点可形成一组条纹，但各组中心位置不同。",
+    "光源角宽度越大，两孔看到的入射方向差异越明显，各组条纹错位叠加。要在较大缝距下保持清晰条纹，可缩小光源角宽度。",
+    "保持光源宽度不变，把光源移远。它在双缝处张开的角度减小，条纹可见度可能提高，但照度可能降低。实验中应分别观察亮度和可见度。"
+  ],
+  [
+    "光程把介质中的传播相位折算成等效真空路程。同一频率的光进入介质后频率保持，波长缩短，因此相同几何长度可积累更多相位。",
+    "均匀段将折射率乘长度，多段相加。比较两路时先扣掉被替换的空气，再用 Δφ=2πΔ程/λ₀。若有反射相变，要另外计入。",
+    "厚 1 μm、n=1.5 的玻璃替换空气，额外光程约 0.5 μm。对真空波长 500 nm 的光，这对应完整一周相位。理想透镜虽然改变光线方向，近轴共轭物像间各成像光路仍等光程。"
+  ],
+  [
+    "等厚条纹把薄膜中厚度相同的位置连起来。劈尖厚度沿一个方向近似线性增长，产生近似平行条纹。牛顿环空气膜厚度沿径向近似按半径平方增长，产生同心环。",
+    "空气膜近法向入射时，两反射光的传播光程差约 2h。若仅一路在界面反射时反相，理想接触处反射相消。由 h≈r²/(2R) 得暗环 rₘ²≈mλR。",
+    "取 R=1 m、λ=500 nm，第 2 级暗环 r²≈10⁻⁶ m²，故 r≈1 mm。相邻暗环的半径平方差相等，环本身越向外越密。若接触处有尘粒，中心条件会改变。"
+  ],
+  [
+    "等倾条纹对应同一个膜内折射角。厚度均匀时，改变观察方向也能改变干涉级次；透镜把方向相同的平行光聚在焦平面的同一点。",
+    "两束反射光离开膜的位置不同，要在共同波面上比较相位。将膜内往返与膜外程差一并计算，得到传播光程差 2nh cos r，其中 r 从法线量起。",
+    "从正入射变到膜内 60°，传播光程差从 2nh 变为 nh。虽然膜内单条光线走得更长，两束之间的有效光程差反而减小；判明暗时还要检查两界面的反射相变。"
+  ],
+  [
+    "迈克耳孙干涉仪把一束光送入两条独立光臂，反射后重新叠加。观察固定点的明暗交替，就能把很小的镜面位移转换成可数的条纹。",
+    "沿光束移动一面镜，去程与回程都改变 Δd。固定点每经历一次完整的亮—暗—亮，就表示光程差改变一个波长，由此 2Δd=Nλ。",
+    "波长 500 nm 时固定点依次通过 40 条亮纹，对应镜面移动 10 μm。若改为在一臂插入透明片，要计算片子两次替换空气产生的光程差。"
+  ],
+  [
+    "惠更斯–菲涅耳原理把每个未被遮挡的波面小区域看成次波来源。到观察点时，要保留各次波的相位，再求合振幅的模平方。",
+    "近场观察要保留距离展开中的二次项，屏的位置会影响图样形状。远场主要比较不同传播方向；平行光照明时可用透镜后焦平面获得角分布。",
+    "同一狭缝后把屏放在透镜焦平面，屏上距中心 x 的位置近似对应 θ=x/f。换较长焦距透镜，图样在线性尺寸上放大，第一暗纹的衍射角保持不变。"
+  ],
+  [
+    "把缝沿宽度划分成相邻边缘相差半波长的小带，可以直观看到不同区域怎样抵消。中央方向没有这类相位差，各处次波同相叠加。",
+    "首个暗纹满足 a sinθ=λ，此时将缝分为两半，每一处都能在另一半找到相差 π 的伙伴。一般暗纹对应非零整数倍波长，不能把 m=0 代入当作暗纹。",
+    "λ=500 nm、缝宽 0.10 mm、焦距 1 m，第一暗纹距中心约 5 mm。因此中央亮纹全宽约 10 mm。读图若只量中心到第一暗纹，会少算一半。"
+  ],
+  [
+    "有限圆孔会把一个点源成像为中央亮斑和一系列弱环。两点同时成像时，分辨能力取决于两个衍射图样是否足够分开。",
+    "瑞利判据取一个中央极大落在另一个第一暗环处。对单色、等亮、非相干点源和理想圆孔，最小角间隔约 1.22λ/D，实际成像还可能受像差影响。",
+    "取 λ=500 nm、D=5 cm，极限约 1.22×10⁻⁵ rad。口径加倍可将此角度减半。单纯把已有模糊照片放大，只会放大两个重叠的斑。"
+  ],
+  [
+    "互补屏把原波面分成恰好互补的两组开口。按振幅叠加，它们产生的两个场相加等于原来无遮挡的场。",
+    "在远场直射束之外，无遮挡场近似为零，故互补屏产生的场等大反相，强度相等。泊松亮斑则可从圆盘边缘各方向到轴上点的等程叠加理解。",
+    "若细丝远场第一暗纹距中心 4 mm，等宽狭缝在相同装置中也有相同的暗纹位置。轴上直射方向须单独处理，不能由此断言整块屏处处同亮。"
+  ],
+  [
+    "光栅由许多周期排列的透光缝构成。相邻缝决定哪些方向能同相加强，每条缝自身的衍射决定这些峰能有多亮。",
+    "正入射时相邻缝的光程差为 d sinθ，等于 mλ 时产生主极大。如果此方向同时满足单缝暗纹条件 a sinθ=pλ，主极大被包络压到零。",
+    "若 d/a=4，把两式相除得 m=4p。因此在几何上允许的级次中，±4、±8 等会缺失。另须先检验 |mλ/d|≤1，超出范围的级次本就没有传播方向。"
+  ],
+  [
+    "分光时要区分两个量：波长相差一点时峰位能移多远，以及每个峰本身有多宽。峰距较大或峰较窄，都有助于分开两条邻近谱线。",
+    "在理想均匀照明光栅中，增大被照亮的总缝数 N 会使主峰变窄。瑞利判据给出 λ/Δλ≈mN，其中 N 指实际参与干涉的缝数。",
+    "要在一级分开 600.0 nm 与 600.1 nm，所需分辨本领约 6000，理想情况下至少要照亮约 6000 条缝。若只有一半栅面被照亮，应按实际照亮部分计算。"
+  ],
+  [
+    "光盘把信息编码成沿轨道排列的微结构。读出头将激光聚焦，利用凹坑与平台返回的光场叠加，使探测器接收到随位置变化的信号。",
+    "在简化的近法向模型中，深度 h 造成往返光程差约 2nh。若接近 λ₀/2，两部分反射光会相消；是否形成强对比还取决于光斑是否同时覆盖两种区域。",
+    "若 n=1.5、真空波长 780 nm，产生半波光程差所需深度约 λ₀/(4n)=130 nm。读出更小的标记还要考虑聚焦光斑的衍射极限。"
+  ],
+  [
+    "晶体中周期排列的散射中心可视作一系列晶面。满足相位匹配时，各层散射光沿特定方向加强，从峰位可以反推晶面间距。",
+    "相邻晶面的散射路径在入射与出射两段各多出 d sinθ，总计 2d sinθ。仪器常记录入射束和散射束之间的角 2θ，代入布拉格关系时要先取半。",
+    "一级峰测得 2θ=60°，λ=0.154 nm，则 θ=30°，d=λ/(2sin30°)=0.154 nm。若直接将 60° 代入，算出的晶面间距会偏小。"
+  ],
+  [
+    "偏振态描述固定空间点的横向电场随时间如何变化。两正交分量具有稳定的振幅比和相位差时，端点描出确定轨迹；若只有统计上的方向偏好，可形成部分偏振。",
+    "用旋转线检偏器测强度：能完全消光提示线偏振；强度恒定可能来自自然光或圆偏振。加入四分之一波片后再检验，可以区分这两种情形。",
+    "未知光转动检偏器始终等亮。加理想四分之一波片后，若转动检偏器可完全消光，原光可判为圆偏振；自然光经无损波片后仍不出现完全消光。"
+  ],
+  [
+    "起偏器从自然光中选出一个电场方向；检偏器测量已有偏振态在其透光轴上的投影。强度正比于振幅平方，因此投影的余弦要平方。",
+    "若已知入射线偏振光强 I₁，检偏后为 I₁cos²θ。若起点是自然光，还要先对各方位平均，得到第一片之后 I₁=I入/2。",
+    "在正交偏振片之间插入与两轴均成 45° 的第三片。自然光依次乘 1/2、1/2、1/2，最后仍有入射光的 1/8。每次都应从上一片输出方向计算夹角。"
+  ],
+  [
+    "入射面由入射光线和法线确定。电场平行于该面的分量称 p 分量，垂直于它的称 s 分量。两者的反射系数通常不同。",
+    "理想透明介质的布儒斯特角处，p 分量反射系数为零，故自然光的反射光仅含 s 分量；折射光一般仍含两个分量。此时入射角与折射角互余。",
+    "从玻璃 n=1.5 射向空气，布儒斯特角约 arctan(1/1.5)=33.7°，临界角约 41.8°。前者涉及反射偏振，后者涉及是否存在传播折射光。"
+  ],
+  [
+    "当粒子远小于波长，入射电场驱动的偶极辐射可解释瑞利散射。辐射强度随观察方向变化，因此散射光常表现出偏振。",
+    "同一种小粒子在其他条件相近时，对短波散射更强。观察天空侧向的散射光和观察穿过长距离大气的直射光，比较的是两种不同的光。",
+    "在理想 λ⁻⁴ 模型中，波长从 600 nm 减到 450 nm，散射强度比例约为 (600/450)⁴≈3.16。大颗粒或浓雾中不能简单套用这个比值。"
+  ],
+  [
+    "各向异性晶体对不同偏振方向的光有不同响应。单轴晶体中，一般方向传播的入射波可分解为寻常波和非常波。",
+    "寻常波的折射率与波法线方向无关，非常波有效折射率与方向有关。还须区分波法线和能量流方向；沿光轴传播时，两本征波没有通常的双折射相位分裂。",
+    "把晶片夹在两偏振片间，改变厚度会改变两分量相位差。若某方向光强因材料吸收显著衰减，还涉及二向色性；相位延迟与选择吸收是两种不同的测量量。"
+  ],
+  [
+    "波片沿两个本征轴有不同传播速度。把入射电场分别投影到快轴和慢轴，出射时两分量获得相对相移，从而改变合成的偏振椭圆。",
+    "理想无损波片主要改变相位。线偏振以 45° 入射时，两分量等幅；四分之一波片再让它们相差 π/2，即可合成圆偏振。偏离 45° 一般得到椭圆。",
+    "若 Δn=0.01、λ₀=600 nm，最薄的四分之一波片厚 λ₀/(4Δn)=15 μm。用另一种波长照射同一片时，延迟量一般会改变。"
+  ],
+  [
+    "偏振干涉装置用起偏器制备线偏振，用晶片分出同源的正交分量，再用检偏器把两分量投影到同一方向。",
+    "晶片造成的相位差随厚度、双折射率和波长变化。对理想正交偏振片、入射方向与晶轴成 45° 的情形，透射强度正比于 sin²(δ/2)。",
+    "若 δ=π，两个正交分量通过最后一片时同向加强，屏可明亮；若 δ=2π，透射趋暗。照白光时不同波长并不同时最暗，因此可看到色偏振。"
+  ],
+  [
+    "某些材料在未加外场时各方向性质相同，应力或电场却能诱导折射率差，使其像一片可调波片。透过交叉偏振片便可将相位延迟转换成强度差。",
+    "光弹分析把条纹与主应力差联系起来；在定量解释前需知道模型厚度与材料常数。电光实验则通过改变电压，检验折射率差随场强的一次或二次关系。",
+    "保持光程和电极间距不变，将电压由 U 提高到 2U。理想线性效应的延迟量加倍，纯克尔效应的延迟量约为四倍。透过检偏器的亮度还取决于相位，并不也按四倍增长。"
+  ],
+  [
+    "旋光使线偏振的振动面随传播转动。可把线偏振分解成左、右圆偏振，二者积累不同相位后重新合成为转过一定角度的线偏振。",
+    "在固定波长、浓度和温度下，自然旋光角与长度成正比。法拉第效应由沿光路的磁场引起，往返传播时在同一实验室参考系中的转动可累加。",
+    "若单程转角大小均为 10°，理想互易自然旋光的往返净转角为零；同样单程转角的法拉第介质往返可得 20°。判断旋向时先规定观察方向。"
+  ],
+  [
+    "光线用一条曲线表示局部传播方向，适合尺寸远大于波长的光学系统。均匀各向同性介质中可用直线连接传播位置。",
+    "眼睛只有接收到光才形成视觉。暗室里从侧面看一束光，主要看到的是灰尘或烟雾散向眼睛的光，不是所有沿原方向前进的光。",
+    "把投影光束穿过无尘空气与少量薄雾。薄雾中光路更明显，但屏上光斑可能变暗，因为一些光离开了原传播方向。"
+  ],
+  [
+    "反射定律比较入射线、反射线与同一界面法线的夹角。两线分居法线两侧，三线共面。平面镜虚像由反射光的反向延长线确定。",
+    "固定入射光、转动镜面时，法线也转动相同角度；反射线相对法线的方位随之对称变化，所以在同一入射面内反射方向改变两倍角度。",
+    "一束光与镜面夹 20°，与法线夹 70°，反射角也为 70°。若把反射光沿原方向倒送回去，光线重新走过原入射路径。"
+  ],
+  [
+    "球面镜的成像性质取决于凹凸、物距和近轴条件。画图时可选平行轴光线、经过焦点的光线和沿曲率半径入射的光线。",
+    "实物实像为正的约定下，凹面镜 f>0，1/u+1/v=1/f，横向放大率 −v/u。若反射光只在反向延长线上相交，则是虚像。",
+    "凹镜 f=10 cm，物距 30 cm，则 1/v=1/10−1/30，得 v=15 cm，放大率 −0.5。像在镜前，可用屏承接，是倒立缩小实像。"
+  ],
+  [
+    "界面处频率连续，传播速度和波长随折射率变化。折射定律给出方向，反射与透射的能量比例还取决于介质和偏振。",
+    "把两侧角度都从法线量起，再使用 n₁sin i=n₂sin r。无损界面有 R+T=1，不能直接把电场透射系数平方当作任意介质中的能量透射率。",
+    "光以 30° 从空气射入 n=1.5 的玻璃，sin r=1/3，r≈19.5°。进入玻璃后频率相同，波长降为原来的 2/3。若再沿原路返回，折射路径可逆。"
+  ],
+  [
+    "薄透镜的焦度是焦距的倒数，单位为 m⁻¹。它反映透镜使近轴平行光束会聚或发散的能力，形状与材料相对于环境的折射率共同起作用。",
+    "使用磨镜者公式前先规定正方向。取光由左向右、曲率中心在表面右方为正，对称双凸镜有 R₁>0、R₂<0，两个曲面的焦度贡献相加。",
+    "薄双凸镜 n=1.5，置于空气中，R₁=+0.20 m、R₂=−0.20 m。焦度为 0.5×(5+5)=5 m⁻¹，所以 f=0.20 m。浸入水中后要重新使用相对折射率。"
+  ],
+  [
+    "实像由实际出射光线相交形成，可在屏上承接；虚像由光线的反向延长线相交形成，眼睛仍能看到。作图前应明确透镜焦点和物体所在一侧。",
+    "先用 1/v=1/f−1/u 求像距，再由 −v/u 判断正倒和倍率。对空气中会聚薄透镜，物体从焦外移到焦内时，成像类型会改变。",
+    "取 f=10 cm，物距 15 cm 时 v=30 cm，是倒立放大实像；物距 8 cm 时 v=−40 cm，放大率 +5，是正立虚像。这就是放大镜的典型工作条件。"
+  ],
+  [
+    "简化眼模型可看成一个可调焦度的会聚系统与位置近似固定的视网膜。看近物时入射光更发散，需要增加会聚能力才能继续聚焦到视网膜。",
+    "用远点判断近视矫正：来自无限远的光经眼镜后，应像从裸眼远点发出。远视矫正常用会聚镜，散光则须区分不同子午面上的焦度。",
+    "课本理想模型中，若裸眼远点在眼前 0.5 m，忽略镜眼距离，矫正镜需把无限远物成虚像于 −0.5 m，焦度为 −2 m⁻¹。这里的计算用于理解光路。"
+  ],
+  [
+    "助视仪器改变的是眼睛看到的视角。显微镜观察近处小物，物镜先形成放大的实中间像，目镜再把它当作放大镜的物。望远镜用于远处物体。",
+    "对无焦开普勒望远镜，物镜先将来自远物的平行光聚在焦平面，中间像落在目镜前焦面，目镜出射仍为平行光，适合放松观察。",
+    "物镜焦距 60 cm、目镜焦距 3 cm，镜间距约 63 cm，角放大率大小为 20。若口径不变，仅换更短焦距目镜会扩大视角，却不会自动提高物镜的衍射分辨能力。"
+  ]
+];
+</script><script>const chapters=[
+['光学','光的干涉','Δx=λD/d','相干叠加取决于相位差，半波损失不等于振幅减半。','双缝干涉'],
+['光学','光的衍射','a sinθ=mλ','缝宽越小，衍射展宽越明显。','单缝衍射'],
+['光学','光的偏振','I=I₀cos²θ','马吕斯定律的入射光为线偏振光。','光的偏振'],
+['光学','几何光学','n₁sinθ₁=n₂sinθ₂','高折射率介质射向低折射率介质才可能全反射。','全反射'],
+];</script><script>const extras=[
+['全反射','光学','由空气射向玻璃是否可能发生全反射？','不可能','可能','θc=arcsin(n₂/n₁)','全反射要求从高折射率介质射向低折射率介质且入射角超过临界角。','调节入射角与介质折射率。',[['入射介质 n₁',1,2.5,.05,1.5],['透射介质 n₂',1,2.5,.05,1],['入射角 (°)',0,89,1,45]],(v,t)=>Math.min(1,v[0]/v[1]*Math.sin(t*89*Math.PI/180)),'sinθ₂（达到1时截断）','临界角 (°，无临界角为90)',v=>v[0]>v[1]?Math.asin(v[1]/v[0])*180/Math.PI:90],
+];</script><script>// Each row follows the stable topic order in units.js. Answers use the unit in the prompt.
+const opticPractice = `
+先把两束光分别遮住，测出 I₁、I₂，再让它们叠加。亮处由振幅相加，暗处由振幅相减，因此两束光强度不等时，暗纹仍可有光。条纹间距反映几何光程差，可见度则反映明暗反差。|两束同偏振完全相干光强度分别为 9 和 1，最暗处光强是多少？|4|(√9−√1)²=4。同样的光叠加在亮处可达 16。|实测 Imax=16、Imin=4，可见度是多少？|0.6|用强度之差除以强度之和，即 12/20。
+观察屏上一个固定点。两束等频光若保持相位差 δ，交叉项可在曝光期间积累。若相位随机漂移，时间平均会使条纹变浅。分波阵面从同一波前的不同位置取光，例如双缝；分振幅让同一束光发生部分反射和透射，例如分束镜。两条路径仍须在空间重合，且光程差应处于相干长度以内。|两束完全相干、等强的线偏振光，每束强度为 1，偏振夹角 60°，在 δ=0 处总光强是多少？|3|交叉项是 2√(I₁I₂)cosθ cosδ。先投影偏振方向，再考虑相位，得到 1+1+2×0.5=3。|沿用前题，屏上最小光强是多少？|1|δ=π 时交叉项为 −1，因而 Imin=1。再把夹角调到 90°，屏上所有位置均为 2，可到“相干叠加”实验检验。
+同一光源也含有一定频率范围。不同频率的分量沿同一光程差积累不同相位，条纹在长曝光下会互相冲淡。按数量级估计 τc≈1/Δν、Lc≈cτc，精确系数取决于谱形和宽度定义。|带宽为 2 GHz，估算相干时间（ns）。|0.5|1/(2×10⁹ Hz)=0.5 ns。|在真空中对应的相干长度约为多少厘米？|15|光在 0.5 ns 内传播 0.15 m；双程装置还要将镜面位移与光程差区分。
+把扩展光源拆成多个独立发光点。每个点经双缝形成一套条纹，但入射角不同导致条纹横向错开。各套强度相加后暗处被填亮。控制光源张角和双缝间距可以恢复可见度。|均匀狭缝光源宽 1 mm，离双缝 2 m，张角约多少 mrad？|0.5|小角度时用宽度除以距离。|波长 500 nm，按均匀线光源的首个可见度零点 d≈λ/张角，双缝间距为多少 mm？|1|500×10⁻⁹/(0.5×10⁻³)=1 mm。
+把一段传播路程换算成真空中的等效相位路程，得到光程 nℓ。比较两条路径时应逐段求和再相减。插入薄片若替换了同厚度空气，净增加量为 (n−1)t，垂直入射时尤其直观。|空气中插入 n=1.5、厚 6 μm 的玻璃片，单程增加多少 μm 光程？|3|被替换的空气已贡献 6 μm，因此净增 0.5×6。|真空波长 600 nm，这相当于多少个完整相位周期？|5|用光程增量 3 μm 除以 0.6 μm。
+观察反射的空气膜时，一束反射波产生 π 相移，另一束没有。近法向入射时，接触处为暗纹。劈尖厚度随距离近似线性增加，牛顿环厚度则随半径平方增加，同样的厚度变化会形成不同的纹样。|波长 600 nm、空气劈尖夹角 0.2 mrad，相邻暗纹间距多少 mm？|1.5|令相邻暗纹对应的往返光程差增加一个波长，Δx=λ/(2α)。|牛顿环第 4 暗环半径为 2 mm，第 9 暗环半径多少 mm（中心计 0 级）？|3|暗环半径与级次的平方根成正比，2√(9/4)=3。
+平行薄膜在同一折射角下具有相同的往返相位差。透镜把同一方向的平行光汇到后焦面同一点，因此焦面按角度排列条纹。计算 2nt cos r 时，r 取膜内角。|膜厚 1 μm、n=1.5、膜内角 0°，传播光程差多少 μm？|3|2nt cos0°=3 μm，界面相位变化另计。|其他条件固定，膜内角改为 60°，传播光程差多少 μm？|1.5|cos60°=0.5。观察角改变会改变干涉级次。
+追踪分束后的往返光路：镜面移动 s，去程和回程各变化 s。固定像素的亮暗随光程差周期变化。记录经过的整条条纹数可放大微小位移的测量精度。|波长 500 nm，镜面移动 10 μm，定点经过多少个亮纹周期？|40|N=2s/λ=20/0.5。|观察到 24 个周期，波长 600 nm，镜面移动多少 μm？|7.2|s=Nλ/2。半个波长的镜面位移对应一个亮暗周期。
+孔面上的各点都是次级波源。要先叠加它们的复振幅，再取模平方得到光强。用孔的半宽或半径 a 估计菲涅耳数 F=a²/(λz)，F 很小时忽略孔面二次相位的远场近似更合适。|a=0.1 mm，λ=500 nm，z=2 m，F 为多少？|0.01|全部化为米后代入 F。|保持孔径和波长，将 z 减到 0.2 m，F 为多少？|0.1|距离缩短十倍，F 增大十倍，更接近需要考虑波前曲率的范围。
+单缝两边缘到观察点的光程差为 a sinθ。当它等于 λ 时，把缝分成上下两半，每一点都能在另一半找到相差半波长的点，成对抵消。两侧第一级暗纹之间构成中央亮纹。|λ=500 nm，a=0.1 mm，屏距 1 m，中心到首暗纹约多少 mm？|5|小角度下 x₁≈λD/a。|保持条件，将缝宽缩至 0.05 mm，中央亮纹全宽多少 mm？|20|首暗位置移至 10 mm，全宽跨越左右两个半宽。
+圆孔各部分的波在焦面相干叠加，点光源成像会形成中央亮斑和同心环。瑞利判据取一个点像的主峰落在另一个点像首暗环上，适用于理想圆孔和两个非相干点源。|λ=500 nm、孔径 5 mm，瑞利角约多少 mrad？|0.122|θ≈1.22λ/D=1.22×10⁻⁴ rad。|焦距 1 m，对应的首暗环半径约多少 mm？|0.122|焦面线尺度等于焦距乘以角尺度，注意这里求半径。
+圆盘挡住平面波后，盘边各方位到几何阴影轴心的距离相同，绕射波在轴心可同相叠加。巴比涅关系讨论互补屏的复振幅之和；直接把两套强度相加会漏掉交叉项。|某点无屏复振幅为 1，孔屏复振幅为 0.3（同相实数），互补屏的复振幅是多少？|0.7|复振幅满足 U孔+U盘=U自由。|沿用前题，互补屏在该点的相对光强是多少？|0.49|求出复振幅后再取模平方。
+多缝主极大由缝距决定，单缝包络由缝宽决定。某一光栅主峰若与单缝暗纹重合，该级次消失。增大照明的总缝数会压窄主峰，从而使相邻谱线更容易区分。|缝距 d=4a，正入射，第一个缺失的正级次是多少？|4|同时满足 d sinθ=mλ 与 a sinθ=λ，故 m=d/a。|缝距 2 μm、波长 500 nm，一级主峰的 sinθ 是多少？|0.25|代入正入射光栅方程，注意使用相同长度单位。
+角色散衡量不同波长的峰分得多开，分辨本领还考虑每个峰有多宽。理想光栅在第 m 级、总共 N 条缝均匀受照时有 R=mN，加宽照明区域可增加 N。|二级谱线，照亮 3000 条缝，分辨本领是多少？|6000|R=2×3000。|在 600 nm 附近，对应的最小可分波长差约多少 nm？|0.1|Δλ≈λ/R，代入 600/6000。
+聚焦读出光盘时，孔径和波长限定最小光斑。光斑覆盖相邻记录时，信号会互相干扰。用 0.61λ/NA 估计圆孔焦斑首暗半径时，应区分半径和直径。|λ=600 nm、NA=0.6，首暗半径多少 nm？|610|0.61×600/0.6=610。|若只把波长减半，首暗直径多少 nm？|610|半径减至 305 nm，直径为其两倍。
+相邻晶面散射到同一方向时，下层光束多走的两段各为 d sinθ。这里 θ 是光束和晶面之间的掠射角，实验谱图常用入射与出射束之间的夹角 2θ。|d=0.20 nm、λ=0.20 nm，一级布拉格峰的 θ 为多少度？|30|2d sinθ=λ，sinθ=0.5。|对应仪器扫描的 2θ 为多少度？|60|谱峰位置的角度定义和代入布拉格公式的角度相差一倍。
+在固定位置跟踪电场矢量端点。同频正交分量的振幅比与相位差共同决定轨迹。旋转检偏器可找最大与最小光强，但仅凭恒定读数无法区分圆偏振光与自然光。|Eₓ=3cosωt，Eᵧ=4cosωt，合成振幅是多少？|5|相位相同，沿固定方向振动，振幅为 √(3²+4²)。|完全圆偏振光强 8，理想线检偏器后的光强是多少？|4|任一轴上的时间平均投影强度均占一半。
+先识别照到每片偏振片上的光。自然光经第一片后强度减半并成为线偏振光，之后每片都按与上一片透光轴的夹角乘 cos²θ。|自然光强 80，穿过第一片理想偏振片后为多少？|40|对各种偏振方向平均，透射比例为 1/2。|再通过与第一片夹角 60° 的检偏器，剩多少？|10|40×cos²60°=10。
+把电场分解成平行入射面的 p 分量与垂直入射面的 s 分量。透明非磁性介质在布儒斯特角处的 p 反射系数为零。自然光入射时反射光呈 s 偏振，透射光通常仍有两种分量。|n₁=1，n₂=√3，布儒斯特角是多少度？|60|tanθB=√3。|这一入射角下，折射角是多少度？|30|布儒斯特条件下折射束与反射束垂直，θt=90°−θB。
+在粒子远小于波长的条件下，入射电场驱动偶极振荡。偶极沿自身轴线方向辐射为零，这解释了单次散射的方向性与偏振。比较不同波长时，还要保持入射强度和散射体相同。|同条件下，400 nm 与 800 nm 的瑞利散射强度之比是多少？|16|按 λ⁻⁴ 比较，(800/400)⁴=16。|波长变为原来的 1.5 倍，原强度与新强度之比是多少？|5.0625|1.5⁴=5.0625，此估计采用相同极化率。
+双折射使两个本征偏振分量积累不同相位。二向色性使两分量受到不同吸收，即使两者同时存在，也可分别考察出射相位差与强度比。|厚度 0.10 mm、折射率差 0.01，两本征分量的光程差多少 μm？|1|Δn·t=0.001 mm。|在 λ=500 nm 时，相位延迟合多少个完整周期？|2|1 μm/0.5 μm=2。
+把入射线偏振分解到快、慢轴。波片使轴上分量之间累积相位延迟。四分之一波片产生圆偏振还需要两分量等振幅，入射方向沿本征轴时仍为线偏振。|λ=600 nm、Δn=0.01，零级四分之一波片厚度多少 μm？|15|Δn·t=λ/4=0.15 μm。|同材料、同波长的零级半波片厚度多少 μm？|30|半波延迟所需光程差是 λ/2。
+起偏器为两个晶轴提供相干分量。检偏器把两个分量投影到同一方向，使它们可以产生强度干涉。白光中各波长的相位延迟不同，透射谱改变后就可能呈现色彩。|交叉偏振片间放置轴成 45° 的理想波片，延迟 π/2，透射强度占起偏后强度多少？|0.5|透射比为 sin²(δ/2)，代入 π/2。|同一装置若延迟为 π，透射比是多少？|1|半波片将线偏振方向旋转 90°，与检偏轴平行。
+应力或外场会改变材料两个正交方向的有效折射率。电光调制可先将电压变成相位延迟，再用偏振片把相位变化读成亮度变化。不同材料可呈线性或二次电光响应。|厚 2 mm 的样品产生 Δn=0.0001，光程差多少 μm？|0.2|2 mm×10⁻⁴=0.0002 mm。|λ=400 nm 时，此光程差对应几分之一个周期？用小数表示。|0.5|0.2/0.4=0.5，对应 π 相位延迟。
+旋光可视为两种圆偏振本征分量传播速度不同。判别自然旋光与法拉第效应可采用往返实验。保持同一实验室坐标，理想自然旋光往返抵消，纵向磁场中的法拉第旋转往返累加。|V=20 rad/(T·m)，B=0.5 T，长度 0.1 m，单程法拉第旋角多少 rad？|1|θ=VBL。|同一段材料原路往返，累计旋转多少 rad？|2|固定磁场方向时法拉第旋转具有非互易性。
+将波前的局部法线作为光线，可描述均匀各向同性介质中的传播方向。障碍尺度远大于波长时几何图像通常有效；接近波长时，应观察阴影边缘或远场图样的展宽。|宽 0.5 mm 的孔相当于多少个 500 nm 波长？|1000|0.5 mm=500000 nm。|宽度缩小到 5 μm 后相当于多少个波长？|10|孔宽与波长的比值下降，衍射角尺度随之增大。
+入射角和反射角都以法线为基准。镜面绕入射点转动时，法线也转相同角度。保持入射光方向固定，反射方向转动量为镜面转角的两倍。|光线与镜面成 20°，反射角多少度？|70|入射角是与法线的夹角，90°−20°=70°。|镜面转过 3°，反射方向转过多少度？|6|反射光关于新法线对称，方向总变化是 2×3°。
+近轴球面镜可用焦点、曲率中心和顶点确定反射光路。采用凹镜焦距为正、实像距为正的约定，用 1/f=1/u+1/v 后，还要以放大率 −v/u 判断像的方向。|凹镜曲率半径 40 cm，近轴焦距多少 cm？|20|球面镜近轴焦距为 R/2。|实物放在镜前 60 cm，像距多少 cm？|30|1/v=1/20−1/60=1/30。
+平面界面两侧的相位必须沿界面匹配，这给出 n₁sinθ₁=n₂sinθ₂。它只决定折射方向。若要求两侧能流，需再利用菲涅耳关系及介质阻抗。|空气到玻璃 n=1.5，入射角 30°，折射角的正弦约是多少（保留三位小数）？|0.333|sinθ₂=0.5/1.5。|同一界面改为垂直入射，强度反射率是多少？用小数表示。|0.04|R=[(1−1.5)/(1+1.5)]²=0.04，其余能量在理想无损条件下透射。
+薄透镜的光焦度由两面曲率和透镜相对周围介质的折射率共同决定。对从左向右的入射光，曲率中心在面右侧取正，双凸透镜通常 R₁>0、R₂<0。|空气中 n=1.5 的薄双凸透镜，R₁=20 cm、R₂=−20 cm，焦距多少 cm？|20|1/f=(n−1)(1/R₁−1/R₂)=0.05 cm⁻¹。|将此透镜置于 n=1.25 的介质中，焦距多少 cm？|50|将 n 换成相对折射率 1.5/1.25，得 1/f=0.02 cm⁻¹。
+从物点作平行主轴的光线和经过薄透镜光心的光线，分别追踪折射后的实际光线与反向延长线。若出射光发散，其反向延长线可能在物侧相交，形成正立虚像。|会聚透镜 f=10 cm、物距 15 cm，像距多少 cm？|30|1/v=1/10−1/15=1/30。|将物距改为 5 cm，按实像距为正的约定，像距多少 cm？|-10|1/v=1/10−1/5 为负，虚像与物体在同侧。
+人眼观察远近物体时，视网膜位置基本固定，主要通过调节晶状体改变光焦度。近视眼的远点位于有限距离，矫正镜需让远处物体形成位于远点的虚像。|近视眼远点为眼前 0.5 m，忽略镜眼距，矫正镜焦距是多少 m？|-0.5|平行光经发散镜后看似从远点射出。|对应光焦度多少屈光度？|-2|光焦度为以米计的焦距的倒数。
+显微镜先由物镜形成倒立放大的中间实像，再用目镜放大其视角。开普勒望远镜在正常调节状态下令物镜像方焦面与目镜物方焦面重合，出射光平行。|开普勒望远镜物镜焦距 80 cm、目镜 4 cm，角放大率绝对值是多少？|20|正常调节时 角放大率绝对值=f物/f目。|两薄透镜正常调节时镜间距多少 cm？|84|两正焦距之和为 80+4。
+`.trim().split('\n').map(row=>row.split('|'));
+function appendPractice(card,detail,index,title){
+ const [body,...items]=opticPractice[index];
+ const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+ detail.append(node('h3','从现象到模型'),node('p',body));
+ const box=document.createElement('details');box.className='lesson-detail';box.append(node('summary','随堂练习 · 2 题'));
+ for(let j=0;j<2;j++){
+ const [prompt,key,reason]=items.slice(3*j,3*j+3),form=document.createElement('form'),input=document.createElement('input');
+ const caption=node('label',(j+1)+'．'+prompt);input.type='number';input.step='any';input.required=true;input.placeholder='填写数值';caption.append(input);
+ const check=node('button','核对思路');check.className='secondary';const out=node('p','');out.setAttribute('aria-live','polite');
+ form.onsubmit=e=>{e.preventDefault();if(!input.value.trim())return;const correct=Math.abs(Number(input.value)-Number(key))<=Math.max(1e-7,Math.abs(Number(key))*.002);
+ out.textContent=(correct?'判断正确。':'再看一下计算过程。参考值为 '+key+'。')+reason;
+ logActivity(title,'随堂练习',prompt+' 作答 '+input.value,correct)};
+ form.append(caption,check,out);box.append(form);
+ }card.append(box);
+}
+</script><script>// Wavelength is the vacuum wavelength in nm. The monitor approximation is only used for display.
+function spectrum(w) {
+ const stops=[[400,121,46,255],[440,61,69,255],[465,0,114,255],[490,0,232,238],[510,0,245,134],[530,60,249,40],[550,144,255,23],[575,240,247,0],[590,255,212,0],[610,255,125,0],[635,255,48,0],[660,246,18,0],[700,188,10,0]];
+ const hi=stops.findIndex(s=>s[0]>=w);
+ if(hi<=0)return stops[hi===0?0:stops.length-1].slice(1);
+ const a=stops[hi-1],b=stops[hi],t=(w-a[0])/(b[0]-a[0]);
+ return a.slice(1).map((v,i)=>Math.round(v+t*(b[i+1]-v)));
+}
+const sinc=x=>Math.abs(x)<1e-8?1:Math.sin(x)/x;
+function screenImage(w,height,field){
+ const c=document.createElement('canvas');c.width=800;c.height=height;
+ const ctx=c.getContext('2d'),im=ctx.createImageData(c.width,height),rgb=spectrum(w);
+ for(let y=0;y<height;y++)for(let x=0;x<c.width;x++){
+  const intensity=Math.min(1,Math.max(0,field((x+.5)/800,(y+.5)/height)));
+  const light=intensity<=.0031308?12.92*intensity:1.055*intensity**(1/2.4)-.055;
+  const k=(y*800+x)*4;for(let j=0;j<3;j++)im.data[k+j]=light*rgb[j];im.data[k+3]=255;
+ }ctx.putImageData(im,0,0);return c.toDataURL();
+}
+function trace(fn,base=207,height=80,color='#E8C870'){
+ const points=Array.from({length:801},(_,i)=>(35+460*i/800).toFixed(2)+','+(base-height*fn(i/800)).toFixed(2));
+ return '<polyline stroke="'+color+'" stroke-width="1.7" points="'+points.join(' ')+'"/>';
+}
+function lineScreen(w,fn,span,unit='mm'){
+ const signal=t=>fn((2*t-1)*span);
+ return '<image x="35" y="12" width="460" height="75" preserveAspectRatio="none" href="'+screenImage(w,1,signal)+'"/><text x="35" y="112">相对光强</text><path d="M35 127V207H495"/>'+trace(signal,207,80,'rgb('+spectrum(w)+')')+'<text x="35" y="238">−'+span+' '+unit+'</text><text x="265" y="238" text-anchor="middle">0</text><text x="495" y="238" text-anchor="end">+'+span+' '+unit+'</text>';
+}
+const wavelength=['波长 λ（nm）',400,700,5,550];
+const labDefinitions=[
+ ['有限宽双缝',0,'干涉与衍射','缝宽增加而缝距固定，包络中央亮区如何变化？','变窄','变宽','改变缝宽，分辨细条纹间距与外层包络宽度。','I/I₀ = sinc²(πax/λD) cos²(πdx/λD)',[wavelength,['单缝宽 a（mm）',.04,.2,.01,.1],['缝中心距 d（mm）',.25,.65,.025,.4]]],
+ ['多缝光栅',12,'远场衍射','固定光栅常数，增加被照亮的缝数，主峰如何变化？','变尖、位置不变','向中心移动','比较 2 条和 8 条缝时一级主峰的宽度。','I/I₀ = sinc²β · [sin(Nα)/(N sinα)]²',[wavelength,['照亮缝数 N',2,10,1,4]]],
+ ['圆孔衍射',10,'艾里斑','加大圆孔直径，第一暗环半径怎样变化？','缩小','增大','保持焦距 1 m，比较两种孔径下中央光斑的直径。','I/I₀ = [2J₁(u)/u]²，u = πDr/(λf)',[wavelength,['孔径 D（mm）',.3,1.2,.05,.6]]],
+ ['牛顿环',5,'等厚干涉','提高曲率半径，第一暗环向哪里移动？','向外','向内','固定波长，改变曲率半径，观察中心与第一暗环。','rₘ² = mλR',[wavelength,['曲率半径 R（m）',.5,3,.1,1.5]]],
+ ['空气劈尖',5,'等厚干涉','增大劈尖夹角，相邻暗纹间距会怎样？','缩小','增大','固定波长，比较两组夹角的条纹间距。','Δx ≈ λ/(2α)',[wavelength,['劈尖夹角 α（mrad）',.08,.5,.01,.15]]],
+ ['迈克耳孙移镜',7,'光程差','镜面移动一个波长，定点亮度经历几个完整周期？','两个','一个','从零位缓慢移镜，观察右侧游标和探测点亮度。','I/Imax = cos²(2πs/λ)',[wavelength,['镜面位移 s（nm）',0,1500,5,0]]],
+ ['相干叠加',1,'条纹可见度','两束等强相干线偏振光逐渐转向正交，暗处怎样变化？','变亮','一直全暗','让两束光的偏振方向正交，观察暗纹和屏面平均亮度。','I = I₁ + I₂ + 2√(I₁I₂) cosθ cosδ',[['偏振方向夹角 θ（°）',0,90,1,0],['强度比 I₂/I₁',.1,1,.05,1]]],
+ ['布儒斯特反射',18,'偏振反射','空气射向玻璃，布儒斯特角处哪一分量的反射率为零？','p 分量','s 分量','移动入射角游标，找到 p 曲线接触横轴的位置。','tan θB = n₂/n₁',[['玻璃折射率 n₂',1.2,2,.02,1.5],['入射角 θ（°）',0,89,.1,56.3]]],
+ ['波片与偏振椭圆',21,'电场轨迹','两正交分量等振幅且相差四分之一周期，电场端点描出什么？','圆','直线','在 45° 入射偏振方位下，把相位差从 0° 调到 90°。','Eₓ = cosθ cos ωt，Eᵧ = sinθ cos(ωt+δ)',[['入射偏振方位 θ（°）',0,90,1,45],['相位延迟 δ（°）',0,180,1,60]]],
+ ['薄透镜成像',30,'近轴光路','物体在凸透镜焦点内，出射光如何形成像？','反向延长线相交','出射光实际会聚','让物体经过焦点，比较实像和虚像的方向。','1/f = 1/u + 1/v',[['焦距 f（cm）',4,12,1,8],['物距 u（cm）',3,30,1,20]]]
+];
+function addAdvancedLabs(){
+ for(const [title,i,sub,prompt,yes,no,task,formula,controls] of labDefinitions){
+ const u=opticsUnits[i],flip=i%2===0;
+ lessons.push({title,sub,group:'光学',question:u[4],choices:[u[6],u[5],u[7]],correct:1,mis:u[2],prompt,pred:flip?[yes,no]:[no,yes],pc:flip?0:1,task,formula,controls,explain:u[3],transfer:u[8],tc:[u[10],u[11],u[9]],ta:2});
+ }}
+function advancedPlot(name,v){
+ const [w,a,b]=v,deg=Math.PI/180,mm=w*1e-6;
+ let lines='',m=[],model='';
+ const makeMetric=(label,value,unit)=>[label,Number(value).toFixed(2)+' '+unit];
+ const L=(x,y,X,Y,c='#E8C870',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" '+(dash?'stroke-dasharray="4 4"':'')+'/>';
+ const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+ if(name==='有限宽双缝'||name==='多缝光栅'){
+ const gr=name==='多缝光栅',d=gr?.25:b,width=gr?.05:a,N=gr?a:2,scale=1000*mm;
+ const signal=x=>{const alpha=Math.PI*d*x/scale,k=alpha-Math.round(alpha/Math.PI)*Math.PI;return sinc(Math.PI*width*x/scale)**2*(sinc(N*k)/sinc(k))**2};
+ lines=lineScreen(w,signal,6);m=[makeMetric('级间距',scale/d,'mm'),makeMetric('包络首暗位置',scale/width,'mm'),['缝数',N]];model='远场小角度，屏距 1 m，各缝均匀等强照明。'+(gr?' 缝宽 0.05 mm，缝距 0.25 mm。':'');
+ }else if(name==='圆孔衍射'||name==='牛顿环'){
+ const airy=name==='圆孔衍射',span=airy?4:3.5,rad=airy?1.21967*1000*mm/a:Math.sqrt(1000*mm*a);
+ // Tabulate the normalized Fourier transform of a uniformly illuminated disk by angular quadrature.
+ const profile=Array.from({length:1801},(_,i)=>{const r=span*Math.SQRT2*i/1800;
+ if(!airy)return Math.sin(Math.PI*r*r/(1000*mm*a))**2;
+ const u=Math.PI*a*r/(1000*mm);let sum=0;
+ for(let j=0;j<64;j++){const t=(j+.5)*Math.PI/64;sum+=Math.sin(t)**2*Math.cos(u*Math.cos(t))}
+ return (sum/32)**2});
+ const size=210,c=document.createElement('canvas');c.width=c.height=size;
+ const ctx=c.getContext('2d'),im=ctx.createImageData(size,size),rgb=spectrum(w);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const r=Math.hypot((x+.5)/size*2-1,(y+.5)/size*2-1),z=profile[Math.min(1800,Math.round(r*1800/Math.SQRT2))],k=4*(y*size+x);for(let j=0;j<3;j++)im.data[k+j]=rgb[j]*z**(1/2.2);im.data[k+3]=255}
+ ctx.putImageData(im,0,0);lines='<image x="160" y="5" width="210" height="210" href="'+c.toDataURL()+'"/>'+label(165,238,'视场宽 '+2*span+' mm');m=[makeMetric('第一暗环半径',rad,'mm'),['中心',airy?'亮':'暗'],['波长',w+' nm']];model=airy?'均匀照明圆孔的后焦面，焦距 1 m。':'平凸透镜接触平板，空气膜、近正入射、反射等强双光束。';
+ }else if(name==='空气劈尖'){
+ const period=mm/(2*a*.001);lines=lineScreen(w,x=>Math.sin(Math.PI*(x+4)/period)**2,4);m=[makeMetric('暗纹间距',period,'mm'),['接触线','左端'],['波长',w+' nm']];model='反射观察，左端膜厚为零；横坐标以视场中心为原点。';
+ }else if(name==='迈克耳孙移镜'){
+ const fn=t=>Math.cos(2*Math.PI*1500*t/w)**2,q=fn(a/1500),x=35+460*a/1500;
+ lines=L(35,207,495,207)+trace(fn,207,120)+L(x,80,x,207,'white','dash')+label(35,60,'定点相对光强')+label(35,236,'0')+label(400,236,'1500 nm')+'<circle cx="455" cy="42" r="20" fill="rgb('+spectrum(w).map(c=>Math.round(c*Math.sqrt(q)))+')"/>';m=[makeMetric('光程变化',2*a,'nm'),makeMetric('条纹周期数',2*a/w,''),makeMetric('相对光强',q,'')];model='等强双光束，零位调为亮纹；游标对应选定的镜面位移。';
+ }else if(name==='相干叠加'){
+ const contrast=2*Math.sqrt(a)*Math.cos(w*deg)/(1+a);
+ lines=lineScreen(550,x=>(1+a+2*Math.sqrt(a)*Math.cos(w*deg)*Math.cos(Math.PI*x))/4,4);
+ m=[makeMetric('可见度',contrast,''),makeMetric('Imax / I₁',(1+a)*(1+contrast),''),makeMetric('Imin / I₁',(1+a)*(1-contrast),'')];model='两束相干线偏振光，条纹间距 2 mm，纵轴单位为 4I₁。';
+ }else if(name==='布儒斯特反射'){
+ const reflect=(t,p)=>{const i=t*89*deg,c=Math.cos(i),ct=Math.sqrt(1-(Math.sin(i)/w)**2);return (p?(w*c-ct)/(w*c+ct):(c-w*ct)/(c+w*ct))**2};
+ lines=L(35,207,495,207)+trace(t=>reflect(t,false),207,142,'#E8C870')+trace(t=>reflect(t,true),207,142,'#8BD9FF')+L(35+460*a/89,60,35+460*a/89,207,'white','dash')+label(35,38,'金线 s · 蓝线 p　｜　反射率 0–1')+label(35,234,'0°')+label(462,234,'89°');m=[makeMetric('布儒斯特角',Math.atan(w)/deg,'°'),makeMetric('s 反射率',100*reflect(a/89,false),'%'),makeMetric('p 反射率',100*reflect(a/89,true),'%')];model='空气射入透明非磁性介质，分别计算 s、p 两种线偏振的强度反射率。';
+ }else if(name==='波片与偏振椭圆'){
+ const A=Math.cos(w*deg),B=Math.sin(w*deg),points=Array.from({length:241},(_,i)=>{const t=i*Math.PI/120;return (265+100*A*Math.cos(t))+','+(125-100*B*Math.cos(t+a*deg))});
+ lines=L(140,125,390,125,'#7C9CC0')+L(265,235,265,14,'#7C9CC0')+'<polyline points="'+points.join(' ')+'" stroke="#E8C870" stroke-width="3"/>'+label(394,130,'Eₓ')+label(275,20,'Eᵧ');m=[makeMetric('x 分量振幅',A,''),makeMetric('y 分量振幅',B,''),['偏振态',w===0||w===90||a===0||a===180?'线偏振':w===45&&a===90?'圆偏振':'椭圆偏振']];model='沿传播方向观察横向电场；两轴采用相同振幅尺度。';
+ }else{
+ const f=w,u=a,infinite=u===f,img=infinite?Infinity:f*u/(u-f),zoom=Math.min(9,205/Math.max(u,Math.abs(infinite?0:img),f*1.5)),h=Math.min(32,84/Math.max(1,Math.abs(infinite?0:img/u))),X=z=>265+z*zoom,H=z=>125-z;
+ lines=L(35,125,495,125,'#7C9CC0')+L(265,32,265,218,'#8BD9FF')+label(X(-f)-4,146,'F')+label(X(f)-4,146,'F′')+L(X(-u),125,X(-u),H(h),'white')+L(X(-u),H(h),265,H(h))+L(X(-u),H(h),265,125,'#8BD9FF');
+ const end=Math.min(220/zoom,1.25*Math.max(f,infinite?f*1.5:Math.abs(img)),(95+h)*f/h,95*u/h);
+ lines+=L(265,H(h),X(end),H(h*(1-end/f)))+L(265,125,X(end),H(-h*end/u),'#8BD9FF');
+ if(!infinite){const y=H(-img*h/u);lines+=L(X(img),125,X(img),y,'#E8C870');if(img<0)lines+=L(265,H(h),X(img),y,'#E8C870','dash')+L(265,125,X(img),y,'#8BD9FF','dash')}
+ lines+=label(35,240,'白线：物　金色竖线：像');m=[['像距',infinite?'∞':img.toFixed(1)+' cm'],['放大率',infinite?'—':(-img/u).toFixed(2)],['像的性质',infinite?'出射光平行':img>0?'倒立实像':'正立虚像']];model='正薄透镜、近轴模型；虚像用反向延长线定位。图随物像位置自动取景。';
+ }
+ return {lines,m,model};
+}
+</script><script>const $=id=>document.getElementById(id);
+const lessons=[
+{title:'半波损失',sub:'波的反射 · 相位',source:'第22章 光的干涉',question:'半波损失意味着反射光振幅减半吗？',choices:['是，振幅减少一半','不是，它描述相位变化','不确定，需要观察实验'],correct:1,mis:'混淆相位与振幅',prompt:'先预测：空气射向玻璃，反射电场相位如何变化？',pred:['发生π相位突变','相位不变','没有反射'],pc:0,task:'交换两侧折射率，比较反射系数的符号和大小。',explain:'垂直入射、非吸收非磁性介质中，反射系数为负表示反相；振幅大小由 |r| 决定，能量反射率为 r²。',transfer:'玻璃（n=1.5）射向空气（n=1），反射电场是否反相？',tc:['反相','不反相','无反射'],ta:1,formula:'r = (n₁ − n₂) / (n₁ + n₂)',controls:[['入射折射率 n₁',1,2.5,.05,1],['透射折射率 n₂',1,2.5,.05,1.5]]},
+{title:'双缝干涉',sub:'相干叠加 · 条纹',source:'第22章 光的干涉',question:'增大双缝间距，屏上的条纹会变宽吗？',choices:['会变宽','会变窄','不变'],correct:1,mis:'混淆缝距与条纹间距',prompt:'若缝距加倍，条纹间距将如何变化？',pred:['减半','加倍','不变'],pc:0,task:'调整缝距、波长，观察条纹以及光强曲线。',explain:'在远场小角近似下，条纹间距 Δx=λD/d，缝距越大条纹越密。',transfer:'若其他条件不变，屏距加倍，条纹间距怎样变化？',tc:['减半','加倍','不变'],ta:1,formula:'Δx = λD / d',controls:[['波长 λ（nm）',400,700,10,550],['缝距 d（mm）',.15,.8,.05,.3],['屏距 D（m）',.5,2,.1,1]]},
+{title:'单缝衍射',sub:'波动性 · 光强分布',source:'第23章 光的衍射',question:'把单缝变窄，中央亮纹会变窄吗？',choices:['会变窄','会变宽','不变'],correct:1,mis:'以几何光学直线传播解释衍射',prompt:'若单缝宽度减半，中央亮纹宽度怎样变化？',pred:['加倍','减半','不变'],pc:0,task:'调节缝宽，观察中央主极大宽度与旁瓣。',explain:'夫琅禾费单缝衍射 I/I₀=(sinβ/β)²，β≈πax/(λD)。中央亮纹宽度近似为2λD/a。',transfer:'缝宽不变，波长变短，中央亮纹怎样变化？',tc:['变宽','变窄','不变'],ta:1,formula:'I/I₀ = (sin β / β)²',controls:[['波长 λ（nm）',400,700,10,550],['缝宽 a（mm）',.05,.4,.01,.15],['屏距 D（m）',.5,2,.1,1]]},
+{title:'光的偏振',sub:'马吕斯定律 · 光强',source:'第24章 光的偏振',question:'两片理想偏振片正交时，线偏振光还能透过吗？',choices:['能，透过一半','不能，理想条件下为零','与夹角无关'],correct:1,mis:'忽略偏振方向',prompt:'夹角从0°变为60°，透射强度为原来的多少？',pred:['1/4','1/2','3/4'],pc:0,task:'调整检偏器角度，观察透射光强与偏振方向。',explain:'理想线偏振光通过检偏器时，透射光强为 I=I₀cos²θ。',transfer:'夹角45°时，透射光强占入射到检偏器光强的多少？',tc:['25%','50%','75%'],ta:1,formula:'I = I₀ cos² θ',controls:[['偏振方向夹角 θ（°）',0,180,1,60]]}
+];
+lessons.forEach(l=>l.group='光学');
+extras.forEach((e,i)=>{const swap=i%2===1;lessons.push({title:e[0],group:e[1],sub:e[1]+' · 交互模型',source:'大学物理章节索引',question:e[2],choices:swap?[e[4],e[3],'不确定']:[e[3],e[4],'不确定'],correct:swap?1:0,mis:'概念关系判断偏差',prompt:'根据你理解的物理规律，预测下列说法哪项正确？',pred:swap?[e[3],e[4]]:[e[4],e[3]],pc:swap?0:1,task:e[7],explain:e[6],transfer:'完成实验后，再判断：'+e[2],tc:swap?[e[3],e[4]]:[e[4],e[3]],ta:swap?0:1,formula:e[5],controls:e[8],extra:e})});
+addAdvancedLabs();
+const labFamilies=['干涉','干涉','衍射','偏振','几何光学','干涉','衍射','衍射','干涉','干涉','干涉','干涉','偏振','偏振','几何光学'];
+let filter='光学';
+function filters(){
+ const bar=$('filters');bar.style.display='flex';bar.replaceChildren();
+ for(const family of [...new Set(labFamilies)]){
+ const b=document.createElement('button');b.textContent=family;b.className=labFamilies[idx]===family?'active':'';b.setAttribute('aria-pressed',String(labFamilies[idx]===family));b.onclick=()=>start(labFamilies.indexOf(family));bar.append(b)}
+}
+let idx=0,stage=0,history=[],rec={},values=[],changed=false;let records=[];try{records=JSON.parse(localStorage.getItem('physInquiryOpticsRecords')||'[]')}catch{}
+try{if(localStorage.getItem('physInquiryOpticsRecords')===null){records=JSON.parse(localStorage.getItem('physInquiryRecords')||'[]').filter(r=>lessons.some(l=>l.title===r.topic));save()}}catch{}
+const stages=['诊断','预测','实验','反思','重构','迁移'];
+function save(){try{localStorage.setItem('physInquiryOpticsRecords',JSON.stringify(records))}catch{}}
+function showView(v){for(const x of ['lab','kb','report','teacher','about'])$(x).classList.toggle('hidden',x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='report'||v==='teacher')reports()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function start(i){idx=i;stage=0;history=[];rec={topic:lessons[i].title,diagnosis:null,prediction:null,transfer:null,reflection:'',explanation:''};changed=false;values=lessons[i].controls.map(x=>x[4]);render()}
+$('reset').onclick=()=>start(idx);
+function say(t,m=false){history.push([t,m])}
+function options(arr,cb){const div=document.createElement('div');div.className='choices';arr.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>cb(i);div.append(b)});$('actions').append(div)}
+function btn(t,cb){const b=document.createElement('button');b.textContent=t;b.onclick=cb;$('actions').append(b)}
+function response(placeholder,cb){const t=document.createElement('textarea');t.rows=3;t.placeholder=placeholder;$('actions').append(t);const b=document.createElement('button');b.textContent='提交我的解释';b.disabled=true;t.oninput=()=>b.disabled=!t.value.trim();b.onclick=()=>cb(t.value.trim());$('actions').append(b)}
+function render(){const l=lessons[idx];filters();$('topics').innerHTML='';lessons.forEach((o,i)=>{if(labFamilies[i]!==labFamilies[idx])return;const b=document.createElement('button');b.className='topic '+(idx===i?'active':'');b.innerHTML='<small>'+o.sub+'</small><b>'+o.title+'</b>';b.onclick=()=>start(i);$('topics').append(b)});$('lessonTitle').textContent=l.title+' · 概念探究';$('steps').innerHTML=stages.map((s,i)=>'<span class="'+(i<=stage?'on':'')+'">'+s+'</span>').join('');$('dialog').replaceChildren();history.forEach(([t,m])=>{let d=document.createElement('div');d.className='bubble '+(m?'mine':'');d.textContent=t;$('dialog').append(d)});$('actions').replaceChildren();let q=document.createElement('div');q.className='bubble';$('dialog').append(q);
+if(stage===0){q.textContent=l.question;options(l.choices,i=>{rec.diagnosis=i===l.correct;logActivity(l.title,'概念诊断',l.question+' '+l.choices[i],rec.diagnosis);rec.mis=rec.diagnosis?'未发现该典型误区':l.mis;say(l.question);say(l.choices[i],true);rec.initialChoice=l.choices[i];say('已记录你的初始判断。先提出预测，再用实验检验。');stage++;render()})}
+if(stage===1){q.textContent=l.prompt;options(l.pred,i=>{rec.prediction=i===l.pc;logActivity(l.title,'预测',l.prompt+' '+l.pred[i],rec.prediction);rec.predChoice=l.pred[i];say(l.prompt);say(l.pred[i],true);stage++;render()})}
+if(stage===2){q.textContent=l.task+' 请至少改变一个参数，再继续。';const b=document.createElement('button');b.id='next';b.textContent='记录观察结果';b.disabled=!changed;b.onclick=()=>{rec.parameters=values.slice();logActivity(l.title,'实验取值',l.controls.map((c,i)=>c[0]+'='+values[i]).join('，'));say(l.task);stage++;render()};$('actions').append(b)}
+if(stage===3){q.textContent='比较你的预测「'+rec.predChoice+'」与实验。哪个量变化了？哪个量保持不变？你能用证据支持或修正判断吗？';response('我观察到……因此我认为……',t=>{rec.reflection=t;logActivity(l.title,'观察记录',t);say(t,true);stage++;render()})}
+if(stage===4){q.textContent='根据观察，试着用自己的话解释规律及其适用条件。为什么会出现这种关系？';response('结合公式与观察证据解释……',t=>{rec.explanation=t;logActivity(l.title,'自主解释',t);say(t,true);say('科学模型对照：'+l.explain);stage++;render()})}
+if(stage===5){q.textContent=l.transfer;options(l.tc,i=>{rec.transfer=i===l.ta;logActivity(l.title,'迁移作答',l.transfer+' '+l.tc[i],rec.transfer);say(l.transfer);say(l.tc[i],true);say(rec.transfer?'迁移题正确。':'迁移题未通过，建议重新探究。'+l.explain);rec.evaluation=(rec.diagnosis?'基础判断符合模型。':'初始判断需复核：'+l.mis+'。')+(rec.prediction?'预测与模型一致。':'预测有偏差，建议保持其他变量不变，再改变一个变量。')+(rec.transfer?'迁移正确，建议挑战反向情境。':'迁移待巩固，建议重做实验并比较两个参数组合。')+' 已提交观察与解释；开放作答尚未进行语义评分。';records.push({...rec,date:new Date().toISOString()});save();stage=6;render()})}
+if(stage===6){q.textContent='本次探究已完成。学习档案已记录诊断、预测、解释和迁移作答。'+rec.evaluation;btn('查看个性化评价',()=>showView('report'))}
+drawControls();draw();$('formula').style.display=stage<5?'none':'';}
+function drawControls(){const l=lessons[idx];$('labTitle').textContent=l.title+' · 虚拟实验';$('controls').innerHTML='';l.controls.forEach((c,i)=>{const label=document.createElement('label');label.textContent=c[0]+'：';const val=document.createElement('span');val.textContent=values[i];label.append(val);const input=document.createElement('input');input.type='range';input.min=c[1];input.max=c[2];input.step=c[3];input.value=values[i];input.oninput=()=>{values[i]=+input.value;val.textContent=input.value;if(stage===2){changed=true;$('next').disabled=false}draw()};label.append(input);$('controls').append(label)});$('formula').textContent=l.formula}
+function draw(){let lines='',m=[],model='',svg='';const path=(fn,base,amp)=>Array.from({length:241},(_,i)=>{let x=35+i*1.9;return (i?'L':'M')+x.toFixed(1)+','+(base-amp*fn(i/240)).toFixed(2)}).join(' ');
+if(idx===0){let [a,b]=values,r=(a-b)/(a+b);lines='<text x="35" y="23">入射电场 Eᵢ(t)</text><line x1="35" x2="494" y1="70" y2="70"/><path stroke="#A9E4FF" d="'+path(t=>Math.sin(t*6*Math.PI),70,34)+'"/><text x="35" y="132">反射电场 Eᵣ(t)</text><line x1="35" x2="494" y1="180" y2="180"/><path stroke="#ffffff" d="'+path(t=>r*Math.sin(t*6*Math.PI),180,34)+'"/><path stroke="#A9E4FF" opacity=".35" stroke-dasharray="4 4" d="'+path(t=>Math.sin(t*6*Math.PI),180,34)+'"/>';m=[['反射系数',r.toFixed(3)],['相位变化',r<0?'π':r>0?'0':'未定义'],['能量反射率',(r*r*100).toFixed(2)+'%']];model='理想非吸收、非磁性介质垂直入射；两条电场曲线使用同一振幅尺度。'}
+else if(idx===1||idx===2){let [w,a,D]=values,spacing=w*1e-3*D/a;const fn=x=>{let v=Math.PI*x/spacing;return idx===1?Math.cos(v)**2:Math.abs(v)<1e-9?1:(Math.sin(v)/v)**2};lines=lineScreen(w,fn,10);m=[[idx===1?'条纹间距':'中央亮纹宽度',(spacing*(idx===1?1:2)).toFixed(2)+' mm'],['波长',w+' nm'],['屏距',D.toFixed(1)+' m']];model=idx===1?'等强窄双缝，小角度远场；有限缝宽效应见「有限宽双缝」。':'均匀照明单缝，夫琅禾费小角度模型。'}
+else if(idx===3){let a=values[0],v=Math.cos(a*Math.PI/180)**2,rad=a*Math.PI/180;lines='<circle cx="260" cy="100" r="70" stroke="#66869a"/><line x1="190" y1="100" x2="330" y2="100" stroke="#A9E4FF" stroke-width="3"/><line x1="'+(260-70*Math.cos(rad))+'" y1="'+(100+70*Math.sin(rad))+'" x2="'+(260+70*Math.cos(rad))+'" y2="'+(100-70*Math.sin(rad))+'" stroke="#ffffff" stroke-width="4"/><rect x="35" y="194" width="460" height="20" rx="7" fill="#41657E" stroke="none"/><rect x="35" y="194" width="'+(460*v)+'" height="20" rx="7" fill="#A9E4FF" stroke="none"/><text x="35" y="240">透射光强</text>';m=[['夹角',a+'°'],['透射比',(v*100).toFixed(1)+'%'],['未透射比',((1-v)*100).toFixed(1)+'%']];model='理想检偏器，入射到检偏器的光已是完全线偏振光。'}
+else if(lessons[idx].title==='全反射'){let [n1,n2,a]=values,rad=a*Math.PI/180,k=n1/n2*Math.sin(rad),tir=k>1+1e-10,angle=Math.asin(Math.min(1,k)),len=95,dx=len*Math.sin(rad),dy=len*Math.cos(rad);lines='<rect x="35" y="15" width="460" height="110" fill="#214e70"/><rect x="35" y="125" width="460" height="110" fill="#17354d"/><line x1="35" y1="125" x2="495" y2="125" stroke="#c5dfef"/><line x1="265" y1="20" x2="265" y2="230" stroke-dasharray="4 4"/><text x="45" y="36">入射介质 n₁='+n1+'</text><text x="45" y="221">透射介质 n₂='+n2+'</text><path stroke="#aeebff" stroke-width="3" d="M'+(265-dx)+','+(125-dy)+' L265,125 L'+(265+dx)+','+(125-dy)+'"/>';if(!tir)lines+='<path stroke="#fff" stroke-width="3" d="M265,125 L'+(265+len*Math.sin(angle))+','+(125+len*Math.cos(angle))+'"/>';m=[['入射角',a+'°'],['临界角',n1>n2?(Math.asin(n2/n1)*180/Math.PI).toFixed(2)+'°':'不存在'],['折射角',tir?'无传播折射光':(angle*180/Math.PI).toFixed(2)+'°']];model='斯涅尔定律；理想透明介质，图示仅表示传播方向，不表示光强。'+(tir?' 当前发生全反射。':' 当前未超过临界条件。');}
+else {({lines,m,model}=advancedPlot(lessons[idx].title,values))}
+$('chart').innerHTML='<svg viewBox="0 0 530 255" role="img" aria-label="物理实验图和光强曲线"><g fill="none" stroke="#709BB8" stroke-width="1.1">'+lines.replace(/<text /g,'<text fill="#E5F2FA" stroke="none" font-size="13" ')+'</g></svg>';$('metrics').innerHTML=m.map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('');$('model').textContent=model}
+function reports(){let n=records.length;let correct=records.filter(r=>r.transfer).length;$('reportBody').replaceChildren();if(n){let h=document.createElement('p');h.textContent='已完成 '+n+' 次探究，迁移正确 '+correct+' 次。';$('reportBody').append(h)}else{let b=document.createElement('button');b.textContent='进入光学实验';b.onclick=()=>showView('lab');$('reportBody').append(b)}records.slice().reverse().forEach(r=>{let d=document.createElement('div');d.className='bubble';d.textContent=r.topic+' ｜ 初始诊断：'+(r.diagnosis?'正确':'待修正')+' ｜ 预测：'+(r.prediction?'正确':'待修正')+' ｜ 迁移：'+(r.transfer?'正确':'待修正')+'\n误区：'+r.mis+'\n观察：'+r.reflection+'\n解释：'+r.explanation+'\n个性化评价：'+(r.evaluation||'历史记录，未生成评价');$('reportBody').append(d)});$('teacherBody').innerHTML='<p class="muted">仅汇总本浏览器真实记录；不代表班级统计，不生成虚构成绩。</p><div class="metrics"><div class="metric"><small>完成次数</small><strong>'+n+'</strong></div><div class="metric"><small>迁移正确率</small><strong>'+(n?Math.round(correct/n*100)+'%':'—')+'</strong></div><div class="metric"><small>初始误区次数</small><strong>'+records.filter(r=>!r.diagnosis).length+'</strong></div></div>';lessons.forEach(l=>{let a=records.filter(r=>r.topic===l.title),x=a.filter(r=>!r.diagnosis).length;let d=document.createElement('div');d.className='bubble';d.textContent=l.title+'：'+a.length+' 次探究，'+x+' 次初始误区';$('teacherBody').append(d)})}
+function renderKnowledge(){let q=$('search').value.trim().toLowerCase();$('knowledge').replaceChildren();chapters.forEach((c,i)=>{if($('chapterFilter').value&&+$('chapterFilter').value!==i+22)return;if(q&&!('第'+(i+22)+'章 '+c.join(' ')).toLowerCase().includes(q))return;let a=document.createElement('article');a.className='card';let h=document.createElement('h2');h.textContent=c[1];a.append(h);let f=document.createElement('div');f.className='formula';f.textContent=c[2];a.append(f);let p=document.createElement('p');p.textContent=c[3];a.append(p);let k=lessons.findIndex(l=>l.title===c[4]);if(k>=0){let b=document.createElement('button');b.textContent='开始探究';b.onclick=()=>{filter=lessons[k].group;start(k);showView('lab')};a.append(b)}$('knowledge').append(a)})}
+const renderOverview=renderKnowledge;
+renderKnowledge=function(){
+ renderOverview();
+ const query=$('search').value.trim().toLowerCase();
+ opticsUnits.forEach(([chapter,page,title,note,...questions],i)=>{
+  if($('chapterFilter').value&&$('chapterFilter').value!==chapter)return;
+  if(query&&!([chapter,title,note,...opticsExplanations[i],...opticPractice[i],...questions].join(' ').toLowerCase().includes(query)))return;
+  const card=document.createElement('article');card.className='card';
+  for(const [tag,text] of [['h2',title],['p',note]]){
+   const node=document.createElement(tag);node.textContent=text;card.append(node);
+  }
+  const details=document.createElement('details');
+  details.className='lesson-detail';
+  const summary=document.createElement('summary');
+  summary.textContent='阅读讲解与例题';
+  details.append(summary);
+  opticsExplanations[i].forEach((paragraph,part)=>{
+    const heading=document.createElement('h3');
+    heading.textContent=['概念与现象','条件与推理','例题与分析'][part];
+    const body=document.createElement('p');body.textContent=paragraph;
+    details.append(heading,body);
+  });
+  card.append(details);appendPractice(card,details,i,title);
+  const button=document.createElement('button');button.textContent='专题前测 / 后测';
+  button.onclick=()=>{const topic=assessTopics[i+5];showView('assessment');const root=$('assessmentBody');root.replaceChildren();const c=el('article',undefined,'card');c.append(el('h2',title));addTestButtons(c,'topic:'+topic.i,[topic]);const b=el('button','全部测评','secondary');b.onclick=assessmentHome;c.append(b);root.append(c)};
+  card.append(button);$('knowledge').append(card);
+ });
+};
+$('chapterFilter').onchange=renderKnowledge;
+$('search').oninput=renderKnowledge;renderKnowledge();start(0);
+</script><script>// A written inquiry keeps its own evidence, separate from scored option answers.
+const dialogueGuides = [
+ ['半波损失','同一时刻两条电场曲线的正负号','交换两侧介质后，反射波峰对着入射波峰还是波谷'],
+ ['双缝干涉','相邻亮纹中心的距离','只改变缝距时，相邻亮纹的间距'],
+ ['单缝衍射','中央亮纹两侧第一暗纹的位置','保持波长和屏距，缝宽减半后的中央亮纹宽度'],
+ ['光的偏振','检偏器转动前后的透射比','透光轴从平行转至 60° 时的透射比'],
+ ['全反射','折射角和出射光线','从玻璃射向空气，临界角两侧的传播方向'],
+ ['有限宽双缝','细条纹间距和外层包络的宽度','只改变缝宽后的外层暗纹位置'],
+ ['多缝光栅','一级峰的位置与宽度','固定波长、增加受照缝数后的一级峰宽'],
+ ['圆孔衍射','从亮斑中心到第一暗环的距离','孔径加倍后的第一暗环半径'],
+ ['牛顿环','第一暗环的半径','保持波长、增大曲率半径后的第一暗环位置'],
+ ['空气劈尖','两条相邻暗纹的间距','劈尖夹角增大后的暗纹间距'],
+ ['迈克耳孙移镜','定点从亮到暗再回到亮的次数','移动一个波长时经过的明暗周期数'],
+ ['相干叠加','亮纹和暗纹各自的强度','将两束光的偏振方向转至正交后的明暗反差'],
+ ['布儒斯特反射','p、s 两条曲线在同一入射角处的读数','p 反射率最小时 s 反射率的大小'],
+ ['波片与偏振椭圆','电场端点轨迹的长轴与短轴','两个分量等振幅时改变相位延迟得到的轨迹'],
+ ['薄透镜成像','出射光线或其延长线的交点','物体从焦点外移到焦点内时像的位置']
+];
+function newDiscussion(topic,question){
+ const guide=dialogueGuides.find(g=>g[0]===topic)||dialogueGuides.find(g=>topic.includes(g[0]));
+ return {topic,question,guide,turns:[],prompt:question};
+}
+function replyToDiscussion(d,value){
+ const answer=value.trim();if(!answer)return;
+ const excerpt=answer.length>44?answer.slice(0,44)+'…':answer;
+ d.turns.push({question:d.prompt,answer});
+ logActivity(d.topic,'文字探究',d.prompt+'\n我的回答：'+answer);
+ const obs=d.guide?.[1]||'能区分两种解释的可观察现象',test=d.guide?.[2]||'改变一个条件后得到的结果';
+ let next;
+ if(/不知|不懂|没思路|不会|不确定/.test(answer)){
+ next='先从一个能观察的量入手。围绕「'+d.topic+'」，你想先比较哪两种情况下的'+obs+'？';
+ }else if(d.turns.length===1&&/半波损失/.test(d.topic)&&/减半|一半/.test(answer)){
+ next='你提到“一半”。如果要判断减半的是振幅，还是波形沿时间轴错开了半个周期，你会分别量哪两个量？';
+ }else if(d.turns.length===1){
+ next='你写到「'+excerpt+'」。如果用'+obs+'检验这句话，你预计会看到什么？';
+ }else if(d.turns.length===2&&!/\d|读数|测得|观察到|看到|实验中/.test(answer)){
+ next='怎样检验「'+excerpt+'」？请选两组条件，只改变一个量，并写下准备比较的读数或现象。';
+ }else if(d.turns.length===2){
+ next='你给出了「'+excerpt+'」。两个结果是在什么相同条件下得到的，才能用来检验你的判断？';
+ }else if(d.turns.length===3){
+ next='回到你最初的判断「'+d.turns[0].answer.slice(0,38)+'」。用「'+test+'」作检验，什么结果会让你修正这个判断？';
+ }else if(d.turns.length>4&&d.turns.length%2===1){
+ next='你刚才写到「'+excerpt+'」。如果让同学独立重复这个验证，他还需要知道哪个条件？';
+ }else{
+ next='依据刚才的比较，如果向同学解释「'+d.topic+'」，你会怎样用一句话把条件、证据和结论连起来？';
+ }
+ d.prompt=next;return next;
+}
+function discussionSummary(d){
+ const last=d.turns.at(-1)?.answer||'';
+ const evidence=d.turns.some(t=>/\d|读数|观察到|测得|看到/.test(t.answer));
+ const text='你最初写下「'+d.turns[0].answer+'」'+(d.turns.length>1?'，最后补充了「'+last+'」。':'。')+(evidence?'复核时，把提到的读数或现象与对应的实验条件逐一配对。':'下次可以补上两组条件，以及各自的读数或现象。');
+ logActivity(d.topic,'文字探究小结',text);return text;
+}
+function addLabDiscussion(){
+ if(![0,1,5].includes(stage))return;
+ const title=lessons[idx].title,question=[lessons[idx].question,lessons[idx].prompt][stage]||lessons[idx].transfer;
+ const box=el('details');box.className='lesson-detail';box.append(el('summary','用自己的话回答'));
+ const d=newDiscussion(title,question),thread=el('div'),form=el('form'),area=el('textarea'),label=el('label','你的想法'),send=el('button','提交并追问'),end=el('button','结束文字探究','secondary');
+ label.append(area);area.required=true;area.rows=2;area.placeholder='我预测……，因为……';end.type='button';end.hidden=true;
+ thread.setAttribute('aria-live','polite');form.append(label,send,end);box.append(thread,form);$('actions').append(box);
+ form.onsubmit=e=>{e.preventDefault();const a=area.value.trim();if(!a)return;const follow=replyToDiscussion(d,a);thread.append(el('p',a,'bubble mine'),el('p',follow,'bubble'));area.value='';area.focus();end.hidden=false};
+ end.onclick=()=>{thread.append(el('p',discussionSummary(d),'bubble'));form.remove();const link=el('button','查看学习足迹','secondary');link.onclick=()=>showView('report');box.append(link)};
+}
+</script><script>const testBank=[
+['双缝间距增大，其他条件不变，条纹间距？','变小','变大','不变','屏距加倍，其他条件不变，条纹间距？','加倍','减半','不变'],
+['单缝越窄，中央亮纹怎样？','越宽','越窄','不变','波长加倍、缝宽与屏距不变，中央亮纹宽度？','加倍','减半','不变'],
+['两片理想偏振片透光轴正交，透射强度？','零','一半','不变','线偏振光通过45°检偏器，透射比例？','50%','25%','100%'],
+['由空气向玻璃入射可发生全反射吗？','不能','能','任意角度均发生','玻璃n=1.5射向空气n=1，入射角超过临界角后？','全反射','只发生折射','无反射'],
+['半波损失表示振幅恰好减半吗？','不表示','表示','能量一定减半','非吸收非磁性介质中，玻璃垂直射向空气，反射电场相位变化？','不发生π突变','必发生π突变','无反射波']
+];
+const assessTopics=chapters.map((c,i)=>({group:c[0],name:c[1],formula:c[2],note:c[3],lab:c[4],i}));
+assessTopics.push({group:'光学',name:'半波损失',formula:'r=(n₁−n₂)/(n₁+n₂)',note:'负反射系数表示相位翻转，振幅比为|r|，反射率为r²。',lab:'半波损失',i:4});
+opticsUnits.forEach(([chapter,page,name,note,...bank],index)=>{
+ const i=index+5;
+ testBank.push(bank);
+ assessTopics.push({i,group:'光学',name,lab:name,note,formula:note,chapter});
+});
+let assessments=[];try{assessments=JSON.parse(localStorage.getItem('physInquiryOpticsAssess')||'[]')}catch{}
+try{if(localStorage.getItem('physInquiryOpticsAssess')===null){
+ const ids=[21,22,23,24,30];
+ const convert=rows=>rows.map(x=>({...x,i:ids.indexOf(x.i)}));
+ assessments=JSON.parse(localStorage.getItem('physInquiryAssessV1')||'[]').filter(r=>r.key==='group:光学'||ids.some(i=>r.key==='topic:'+i)).map(r=>({...r,key:r.key.startsWith('topic:')?'topic:'+ids.indexOf(Number(r.key.slice(6))):r.key,answers:convert(r.answers),baseline:r.baseline?{...r.baseline,answers:convert(r.baseline.answers)}:null}));assessSave()
+}}catch{}
+let scope='光学',phase='pre',attempt=null;
+const el=(tag,txt,cls)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+function assessSave(){try{localStorage.setItem('physInquiryOpticsAssess',JSON.stringify(assessments))}catch{}}
+function lastPre(key){return assessments.slice().reverse().find(a=>a.key===key&&a.phase==='pre')}
+function lastPost(key){return assessments.slice().reverse().find(a=>a.key===key&&a.phase==='post')}
+function assessmentHome(){attempt=null;const root=$('assessmentBody');root.replaceChildren();let tabs=el('div',undefined,'row assess-tabs');['光学'].forEach(g=>{let b=el('button',g,g===scope?'':'secondary');b.onclick=()=>{scope=g;assessmentHome()};tabs.append(b)});root.append(tabs);let list=assessTopics.filter(t=>t.group===scope);const panel=el('div',undefined,'card');panel.append(el('h2',scope+' · 五项实验综合测评'),el('p','逐项检测本板块概念基础，后测采用不同情境。结果仅反映本次题目表现，不作为能力定级。','muted'));addTestButtons(panel,'group:'+scope,list.slice(0,5));root.append(panel);for(const ch of ['22','23','24','25']){
+ const section=el('article',undefined,'card');const items=list.filter(t=>t.chapter===ch);
+ section.append(el('h2','第'+ch+'章 · '+({'22':'光的干涉','23':'光的衍射','24':'光的偏振','25':'几何光学'})[ch]+'（'+items.length+'题）'));
+ addTestButtons(section,'group:第'+ch+'章',items);root.append(section);
+}let wrap=el('div',undefined,'assess-grid');list.forEach(t=>{let c=el('div',undefined,'card');c.append(el('span','知识点 '+(t.i+1),'tag'),el('h2',t.name),el('p',t.formula,'formula'));addTestButtons(c,'topic:'+t.i,[t]);wrap.append(c)});root.append(wrap)}
+function addTestButtons(panel,key,list){const pre=lastPre(key),post=lastPost(key);panel.append(el('p','前测：'+(pre?pre.score+'/'+pre.total:'未完成')+'　｜　后测：'+(post?post.score+'/'+post.total:'未完成'),'muted'));let row=el('div',undefined,'row');let a=el('button',pre?'重做前测':'开始前测');a.onclick=()=>beginTest(key,list,'pre');let b=el('button','开始后测','secondary');b.disabled=!pre;b.onclick=()=>beginTest(key,list,'post');row.append(a,b);panel.append(row)}
+function beginTest(key,list,p){phase=p;attempt={key,list,phase:p,answers:[],pos:0};renderTest()}
+function renderTest(){const a=attempt,t=a.list[a.pos],bank=testBank[t.i],offset=a.phase==='pre'?0:4;let root=$('assessmentBody');root.replaceChildren();let c=el('div',undefined,'card');let top=el('div',undefined,'row');top.append(el('span',a.phase==='pre'?'基础诊断 · 前测':'迁移检验 · 后测','tag'));let exit=el('button','返回列表','secondary');exit.onclick=assessmentHome;top.append(exit);c.append(top,el('h2',t.name+' · 第 '+(a.pos+1)+' / '+a.list.length+' 题'));let progress=el('div',undefined,'bar');let fill=el('i');fill.style.width=(a.pos/a.list.length*100)+'%';progress.append(fill);c.append(progress,el('p',bank[offset]));let choices=el('div',undefined,'choices');let opts=bank.slice(offset+1,offset+4);let shift=(t.i+(a.phase==='post'?1:0))%3;opts=opts.slice(shift).concat(opts.slice(0,shift));opts.forEach(o=>{let b=el('button',o);b.onclick=()=>{a.answers.push({i:t.i,question:bank[offset],selected:o,correct:bank[offset+1],ok:o===bank[offset+1]});logActivity(t.lab,a.phase==='pre'?'前测作答':'后测作答',bank[offset]+' 你的选择：'+o,o===bank[offset+1]);a.pos++;if(a.pos<a.list.length)renderTest();else finishTest()};choices.append(b)});c.append(choices);root.append(c)}
+function finishTest(){const a=attempt;let score=a.answers.filter(x=>x.ok).length,total=a.answers.length,pre=lastPre(a.key);let record={key:a.key,phase:a.phase,score,total,answers:a.answers,date:new Date().toISOString(),baseline:a.phase==='post'&&pre?{score:pre.score,total:pre.total,answers:pre.answers}:null};assessments.push(record);assessSave();logActivity(a.key.startsWith('group:')?'光学综合':a.list[0].lab,'完成测验',(a.phase==='pre'?'前测':'后测')+' '+score+'/'+total);let root=$('assessmentBody');root.replaceChildren();let c=el('div',undefined,'card');c.append(el('span','个性化反馈','tag'),el('h2',score+' / '+total+' · '+(score===total?'本次检测通过':score===0?'建议从基础概念开始':'存在待巩固知识点')),el('p','结论依据：本次作答正确性。单个知识点仅有一道题，不能据此断言已完全掌握。','muted'));if(record.baseline)c.append(el('p','前测 '+record.baseline.score+'/'+record.baseline.total+' → 后测 '+score+'/'+total+'；仅作为即时学习表现对比，并非经过验证的教学效果。'));a.answers.forEach(ans=>{let t=assessTopics[ans.i],d=el('div',undefined,'bubble');d.append(el('strong',t.name+' · '+(ans.ok?'回答正确':'需要巩固')),el('p','题目：'+ans.question),el('p','你的答案：'+ans.selected+(a.phase==='post'?'；正确答案：'+ans.correct:'')),el('p','针对性建议：'+(ans.ok?'尝试用公式推导或解释新情境。':(a.phase==='pre'?'先思考题目涉及的变量、条件及因果关系，再进入探究验证。':'先复习 '+t.formula+'，再用自己的话说明：'+t.note))));let li=lessons.findIndex(l=>l.title===t.lab);if(li>=0){let b=el('button','进入对应实验','secondary');b.onclick=()=>{filter=lessons[li].group;start(li);showView('lab')};d.append(b)}c.append(d)});let row=el('div',undefined,'row');let back=el('button','返回测评中心');back.onclick=assessmentHome;let evaluation=el('button','查看个性化评价');evaluation.onclick=openFeedback;row.append(evaluation,back);c.append(row);root.append(c)}
+function assessmentReport(){let root=$('reportBody');let c=el('div',undefined,'card');c.style.marginTop='24px';c.append(el('h2','前测与后测记录'));if(!assessments.length){let b=el('button','进入光学测评','secondary');b.onclick=()=>showView('assessment');c.append(b)}else assessments.slice(-20).reverse().forEach(a=>{let key=a.key.startsWith('group:')?a.key.slice(6):assessTopics[+a.key.slice(6)]?.name;c.append(el('div',key+' · '+(a.phase==='pre'?'前测':'后测')+' '+a.score+'/'+a.total+(a.baseline?'（对应前测 '+a.baseline.score+'/'+a.baseline.total+'）':''),'bubble'))});root.append(c)}
+function assessTeacher(){let root=$('teacherBody');let c=el('div',undefined,'card');c.style.marginTop='24px';c.append(el('h2','学科测评诊断'),el('p','仅汇总当前浏览器中的真实测评，不代表全班数据。','muted'));for(let g of ['光学','第22章','第23章','第24章','第25章']){let a=assessments.filter(a=>a.key==='group:'+g);let pre=a.filter(x=>x.phase==='pre').at(-1),post=a.filter(x=>x.phase==='post').at(-1);let b=el('div',undefined,'bubble');b.append(el('strong',g),el('p','最近前测：'+(pre?pre.score+'/'+pre.total:'未测')+'　最近后测：'+(post?post.score+'/'+post.total:'未测')));let wrong=(post||pre)?.answers.filter(x=>!x.ok)||[];if(wrong.length)b.append(el('p','建议复习：'+wrong.map(x=>assessTopics[x.i].name).join('、')));c.append(b)}root.append(c)}
+const originalView=showView;
+showView=function(v){if(v==='assessment'||v==='assistant'){originalView('about');$('about').classList.add('hidden');for(const x of ['assessment','assistant'])$(x).classList.toggle('hidden',x!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='assessment')assessmentHome();return}for(const x of ['assessment','assistant'])$(x).classList.add('hidden');originalView(v);if(v==='report'){assessmentReport();$('reportBody').prepend(activityPanel());$('reportBody').prepend(personalFeedback())}if(v==='teacher'){assessTeacher();$('teacherBody').prepend(activityPanel())}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+// Link each existing experiment to the relevant independent diagnostic assessment.
+const oldRender=render;render=function(){oldRender();addLabDiscussion();const advanced=labDefinitions.find(d=>d[0]===lessons[idx].title);let t=advanced?assessTopics[advanced[1]+5]:assessTopics.find(t=>t.lab===lessons[idx].title);if(t){let b=el('button','前测 / 后测','secondary');b.onclick=()=>{scope=t.group;showView('assessment');let panel=$('assessmentBody');panel.replaceChildren();let card=el('article',undefined,'card');card.append(el('h2',t.name));addTestButtons(card,'topic:'+t.i,[t]);let back=el('button','查看全部测评','secondary');back.onclick=assessmentHome;card.append(back);panel.append(card)};$('actions').append(b)}};start(0);
+</script><script>let chat=[],busy=false;
+const tutorSynonyms=['干涉 双缝 条纹 相干','衍射 单缝 亮纹','偏振 马吕斯 检偏器','折射 全反射 临界角','半波损失 反射系数 相位翻转'];
+function matchTopic(q){let best=null,score=0;assessTopics.forEach((t,i)=>{let keys=[t.name,...(tutorSynonyms[i]||'').split(' ').filter(Boolean),...(i>=5?(t.name.match(/[A-Za-z]+|[\u4e00-\u9fff]{2}/g)||[]):[])];let s=keys.reduce((sum,k)=>sum+(q.includes(k)?k.length:0),0);if(i>=5){for(let k=0;k<t.name.length-2;k++){if(q.includes(t.name.slice(k,k+3)))s+=3}}if(s>score){score=s;best=t}});return best}
+let activeTutorTopic=null;
+let tutorStep=0,session=null,pending=null,displayOrder=[];
+const inquiryBank={
+4:[
+['空气中的光垂直射向玻璃，半波损失描述的是哪个量的变化？',['反射光振幅必定减半','反射电场相位改变','光的频率减半'],1,'先区分波的振幅、频率和振动状态。'],
+['若反射电场与入射电场方向相反，而振幅不等，你认为对应什么关系？',['相位差 π，振幅比另行计算','振幅一定减半','相位差为零'],0,'比较同一时刻两个电场的符号，别把幅值和符号混在一起。'],
+['交换空气与玻璃，保持垂直入射，反射电场相位会怎样？',['仍有 π 突变','不发生 π 突变','不产生反射'],1,'观察反射系数分子中的两个折射率交换后，符号会怎样。']
+]
+};
+function lessonFor(t){return lessons.find(x=>x.title===t.lab)||lessons.find(x=>x.title===t.name)}
+function questions(t){if(t.i>=5){const b=testBank[t.i];return [[b[0],b.slice(1,4),0,'从题干中找出保持不变的条件。'],[b[4],b.slice(5,8),0,'试着把刚才判断的规律应用到这个新条件。']]}if(inquiryBank[t.i])return inquiryBank[t.i];const l=lessonFor(t),b=testBank[t.i];let items=[[b[0],b.slice(1,4),0,l?'试着区分相关变量：'+l.task:'思考题目中的物理条件与物理量之间的关系。']];if(l&&l.pred&&l.prompt&&!l.prompt.includes('下列说法'))items.push([l.prompt,l.pred,l.pc,'保持其他条件不变，只改变题目所述的变量。']);if(l&&l.transfer&&!l.transfer.startsWith('完成实验后，再判断'))items.push([l.transfer,l.tc,l.ta,'试着把刚才的规律应用到新的条件。']);if(items.length===1)items.push(['为了检验刚才的判断，哪种研究方式更可靠？',['只凭直觉下结论','明确适用条件，并改变一个变量观察结果','同时改变所有变量，直接比较结果'],1,'想想怎样排除其他变量的影响。']);return items}
+function clearOptions(){document.querySelectorAll('.tutor-options button,.tutor-tools button').forEach(b=>b.disabled=true)}
+function addOptions(items,fn){let box=el('div',undefined,'tutor-options');items.forEach((v,i)=>{let b=el('button',String.fromCharCode(65+i)+' · '+v);b.type='button';b.onclick=()=>{if(busy)return;clearOptions();b.classList.add('chosen');fn(i,v)};box.append(b)});$('chatLog').lastElementChild.append(box)}
+function actionButtons(t){let box=el('div',undefined,'tutor-tools');let l=lessonFor(t);if(l){let b=el('button','打开对应虚拟实验','secondary');b.onclick=()=>{filter=l.group;start(lessons.indexOf(l));showView('lab')};box.append(b)}let b=el('button','切换知识点','secondary');b.onclick=()=>{clearOptions();session=null;pending=null;appendChat('assistant','请输入一个新的物理概念。')};box.append(b);$('chatLog').lastElementChild.append(box)}
+function askQuestion(){let s=session,q=s.items[s.pos];pending=q;appendChat('assistant','【'+s.t.name+' · '+(s.pos+1)+'/'+s.items.length+'】 '+q[0]);let shift=(s.t.i+s.pos+1)%q[1].length;let opts=q[1].map((_,i)=>(i+shift)%q[1].length);displayOrder=opts;addOptions([...opts.map(i=>q[1][i]),'我不确定，给我一点提示'],(i,v)=>{appendChat('user',v);if(i===opts.length){hint();return}handleChoice(opts[i])})}
+function hint(){let q=pending;if(!q)return;session.hints++;logActivity(session.t.lab,'查看提示',q[3]);appendChat('assistant','提示：'+q[3]+' 再试一次。');let opts=q[1];displayOrder=opts.map((_,i)=>i);addOptions([...opts,'暂时跳过'],(i,v)=>{appendChat('user',v);handleChoice(i===opts.length?-1:i)})}
+function handleChoice(i){let s=session,q=pending;if(!s||!q)return;let ok=i===q[2];logActivity(s.t.lab,'助手练习',q[0]+' '+(q[1][i]||'跳过'),i<0?null:ok);s.evidence.push({question:q[0],selected:q[1][i]||'跳过',ok});if(!ok&&s.retry===0&&i>=0){s.retry++;appendChat('assistant','你的判断暴露出一个值得验证的地方。');hint();return}if(ok)appendChat('assistant',s.retry?'你根据提示修正了判断。':'这个判断符合模型。请继续检验。');else appendChat('assistant','先记录这个待巩固的问题，我们继续探索。');s.pos++;s.retry=0;pending=null;if(s.pos<s.items.length)askQuestion();else finishInquiry()}
+function finishInquiry(){let s=session,t=s.t,first=s.evidence.filter((x,i,a)=>a.findIndex(v=>v.question===x.question)===i),wrong=first.filter(x=>!x.ok),last=s.evidence.filter((x,i,a)=>a.findLastIndex(v=>v.question===x.question)===i);appendChat('assistant','科学模型对照：'+t.formula+'。'+t.note+'\n\n你的个性化反馈：首次判断正确 '+(first.length-wrong.length)+'/'+first.length+'；最终正确 '+last.filter(x=>x.ok).length+'/'+last.length+'；使用提示 '+s.hints+' 次。'+(wrong.length?'\n待复核：'+wrong.map(x=>x.question+'（你的判断：'+x.selected+'）').join('；'):'\n基础判断较稳固，建议进一步解释适用条件。')+'\n下一步：'+(lessonFor(t)?.task||'用新情境检验规律')+'。请用自己的话总结原因。');try{let logs=JSON.parse(localStorage.getItem('physInquiryOpticsTutor')||'[]');logs.push({topic:t.name,first,final:last,hints:s.hints,date:new Date().toISOString()});localStorage.setItem('physInquiryOpticsTutor',JSON.stringify(logs.slice(-100)))}catch{}actionButtons(t);const feedbackButton=el('button','查看个性化评价','secondary');feedbackButton.onclick=openFeedback;$('chatLog').lastElementChild.append(feedbackButton);session=null;pending=null}
+function localTutor(q){if(session&&pending){let v=q.trim(),i=pending[1].findIndex(x=>x===v);if(i<0&&/^[ABCabc]$/.test(v))i=displayOrder[v.toUpperCase().charCodeAt(0)-65]??-1;if(i>=0&&!session.discussion){handleChoice(i);return}if(!session.discussion&&/^(提示|给我提示)$/.test(v)){hint();return}let t=matchTopic(v);if(t&&t!==session.t&&/^(切换|换题|换个知识点)/.test(v)){session=null;pending=null;beginInquiry(t);return}if(!session.discussion)session.discussion=newDiscussion(session.t.name,pending[0]);
+const d=session.discussion;appendChat('assistant',replyToDiscussion(d,v));
+let tools=el('div',undefined,'tutor-tools'),end=el('button','结束文字探究','secondary'),back=el('button','回到选项','secondary');
+end.onclick=()=>{const t=session.t;appendChat('assistant',discussionSummary(d));session=null;pending=null;actionButtons(t)};
+back.onclick=()=>{session.discussion=null;askQuestion()};tools.append(end,back);$('chatLog').lastElementChild.append(tools);
+return}let t=matchTopic(q);if(!t){appendChat('assistant','请选择一个知识点，或输入具体物理问题。');addOptions(['半波损失','双缝干涉','单缝衍射','光的偏振','全反射'],(i,v)=>{appendChat('user',v);beginInquiry(matchTopic(v))});return}beginInquiry(t)}
+function beginInquiry(t){if(!t)return;activeTutorTopic=t;session={t,items:questions(t),pos:0,retry:0,hints:0,evidence:[]};let ev=assessments.slice().reverse().flatMap(a=>a.answers).find(x=>x.i===t.i);if(ev&&!ev.ok)appendChat('assistant','我注意到你此前在「'+t.name+'」有待巩固的测评记录。我们从概念判断开始。');askQuestion()}
+function appendChat(role,txt){clearOptions();chat.push({role,content:txt});let d=el('div',undefined,'bubble '+(role==='user'?'mine':''));d.append(el('strong',role==='user'?'我':'物理探境助手'),el('p',txt));$('chatLog').append(d);d.scrollIntoView({block:'nearest'});}
+async function askTutor(q){if(busy||!q.trim())return;appendChat('user',q);$('chatInput').value='';let mode=$('tutorMode').value;if(mode==='local'){localTutor(q);return}
+let endpoint=mode==='deepseek'?'https://api.deepseek.com/chat/completions':$('apiEndpoint').value.trim(),key=$('apiKey').value.trim(),model=mode==='deepseek'?'deepseek-flash':$('apiModel').value.trim();try{let u=new URL(endpoint);if(u.protocol!=='https:')throw Error('仅支持 HTTPS 接口');if(!key||!model)throw Error('请填写接口密钥与模型名称');}catch(e){appendChat('assistant','接口配置未完成：'+e.message+'。可切换本地辅导模式。');return}
+busy=true;$('sendTutor').disabled=true;$('tutorStatus').textContent='正在请求所配置的模型…';try{let t=matchTopic(q)||activeTutorTopic;activeTutorTopic=t;let context=t?('当前知识点：'+t.name+'；公式：'+t.formula+'；知识摘要：'+t.note):'大学光学';let ev=assessments.slice().reverse().find(a=>a.answers.some(x=>x.i===t?.i));let system='你是大学光学探究助手。只讲授干涉、衍射、偏振和几何光学，遇到其他学科问题时请引导回光学。以科学准确性为先，指出假设与适用条件。允许学生自由打字或选择选项。收到文字回答时引用其判断，只追问一个能澄清理由、检验证据或迁移条件的问题，options 可以为空。收到选择请求时提供2至4个选项。依次澄清、预测、证据、反思、迁移。首次不提供结论或公式答案；学生尝试后按需给分层提示。最后依据实际作答指出具体优点、误区和下一步建议；不把开放答案伪装成已验证评分。不要虚构实验结果或成绩。每轮输出 JSON 对象，格式为 {\"message\":\"引导语和问题\",\"options\":[\"选项一\",\"选项二\"]}，总结时 options 可为空数组。'+context+(ev?'；该学生最近此知识点测评：'+JSON.stringify(ev.answers.filter(x=>x.i===t?.i)):'');let controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);let response;try{response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},redirect:'error',body:JSON.stringify({model,...(mode==='deepseek'?{thinking:{type:'disabled'},response_format:{type:'json_object'}}:{}),messages:[{role:'system',content:system},...chat.slice(-12)]}),signal:controller.signal})}finally{clearTimeout(timer)}if(!response.ok)throw Error('请求失败 HTTP '+response.status);let data=await response.json();let answer=data.choices?.[0]?.message?.content;if(typeof answer!=='string'||!answer.trim())throw Error('接口未返回文本内容');let result;try{result=JSON.parse(answer.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,''))}catch{}if(result&&typeof result.message==='string'){appendChat('assistant',result.message);if(Array.isArray(result.options))addOptions(result.options.filter(x=>typeof x==='string').slice(0,4),(i,v)=>askTutor(v))}else appendChat('assistant',answer)}catch(e){appendChat('assistant','模型请求未成功（'+e.message+'）。请核对接口、模型及浏览器跨域支持，或切换本地辅导。当前没有生成模型答案。')}finally{busy=false;$('sendTutor').disabled=false;$('tutorStatus').textContent='外部模型模式'}}
+$('tutorMode').onchange=()=>{const ds=$('tutorMode').value==='deepseek';$('apiKey').value='';for(const id of ['apiEndpoint','apiModel'])$(id).parentElement.style.display=ds?'none':'';$('apiSettings').classList.toggle('hidden',$('tutorMode').value==='local');$('tutorStatus').textContent=$('tutorMode').value==='local'?'本地知识库规则辅导 · 无网络请求':ds?'DeepSeek · deepseek-flash · 输入个人密钥后发送':'外部模型模式 · 仅向你配置的接口发送内容'};
+$('tutorForm').onsubmit=e=>{e.preventDefault();askTutor($('chatInput').value)};
+$('clearChat').onclick=()=>{if(busy)return;chat=[];activeTutorTopic=null;tutorStep=0;session=null;pending=null;$('chatLog').replaceChildren();appendChat('assistant','你好！告诉我你想探究的物理概念，我们一起从预测和证据开始。')};
+document.querySelectorAll('[data-suggest]').forEach(b=>b.onclick=()=>askTutor(b.dataset.suggest));$('clearChat').click();
+</script><script>const opticsPractice = {
+ '半波损失':'交换入射介质与透射介质，比较反射系数的正负，再分别描述相位和振幅。',
+ '双缝干涉':'固定波长和屏距，把缝距从 0.30 mm 调到 0.60 mm，记录两次条纹间距。',
+ '单缝衍射':'保持波长和屏距不变，将缝宽减半，比较中央亮纹两侧第一暗纹之间的距离。',
+ '光的偏振':'分别设置 0°、45°、90°，记录透射比，用三个读数检验你的预测。',
+ '全反射':'让光从玻璃射向空气，在临界角两侧各取一个角度，比较折射光的传播方向。'
+};
+function personalFeedback(){
+ const root=el('section',undefined,'card');
+ root.append(el('h2','我的个性化评价'));
+ let chats=[];
+ try{chats=JSON.parse(localStorage.getItem('physInquiryOpticsTutor')||'[]')}catch{}
+ const practiceEvents=activityEntries().filter(e=>e.kind==='随堂练习');
+ for(const topic of assessTopics){
+  const lab=topic.lab;
+  const names=labDefinitions.filter(d=>d[1]+5===topic.i).map(d=>d[0]);
+  const exp=records.filter(r=>r.topic===lab||names.includes(r.topic)).at(-1);
+  const practice=practiceEvents.find(e=>e.topic===topic.name);
+  const chat=chats.filter(r=>r.topic===topic.name).at(-1);
+  const tests=assessments.filter(r=>r.answers.some(a=>a.i===topic.i));
+  const test=tests.at(-1);
+  if(!exp&&!chat&&!test&&!practice)continue;
+  const card=el('article',undefined,'bubble');
+  card.append(el('h3',lab));
+  let review=false;
+  if(practice){card.append(el('p','最近一次随堂练习：'+practice.detail+'。'+(practice.correct?'数值判断正确。':'建议先核对物理量的单位，再检查公式的适用条件。')));review ||= !practice.correct}
+  if(test){
+   const answer=test.answers.find(a=>a.i===topic.i);
+   const baseline=test.baseline?.answers?.find(a=>a.i===topic.i);
+   const phase=test.phase==='pre'?'前测':'后测';
+   card.append(el('p',phase+'「'+answer.question+'」中，你选了「'+answer.selected+'」，本题'+(answer.ok?'正确。':'需复习。')));
+   if(baseline)card.append(el('p','同一知识点的前后测表现：'+(baseline.ok?'正确':'待修正')+' → '+(answer.ok?'正确':'待修正')+'。'));
+   review ||= !answer.ok;
+  }
+  if(exp){
+   card.append(el('p','实验探究：'+(exp.prediction?'起初的预测符合模型。':'起初的预测与模型有差异。')+(exp.transfer?'你在迁移题中作出了正确判断。':'迁移题仍需巩固。')));
+   if(exp.reflection)card.append(el('p','你的观察记录：「'+exp.reflection+'」'));
+   review ||= !exp.transfer;
+  }
+  if(chat){
+   const first=chat.first||[],last=chat.final||[];
+   const corrected=first.filter(x=>!x.ok&&last.some(y=>y.question===x.question&&y.ok));
+   card.append(el('p','助手练习：首次答对 '+first.filter(x=>x.ok).length+'/'+first.length+'，使用提示 '+chat.hints+' 次。'+(corrected.length?'你在重试时修正了「'+corrected[0].question+'」的判断。':'')));
+   review ||= last.some(x=>!x.ok);
+  }
+  card.append(el('strong',review?'建议优先复习':'下一次探究'),el('p',(opticsPractice[lab]||('结合「'+lab+'」，说明：'+testBank[topic.i][4]))+(review?'先写下预测，再用读数检查。':'先预测结果，再解释规律成立的条件。')));
+  root.append(card);
+ }
+ const written=activityEntries().filter(e=>e.kind==='文字探究小结');
+ if(written.length){const block=el('article',undefined,'bubble');block.append(el('h3','最近的文字探究 · '+written[0].topic),el('p',written[0].detail));root.append(block)}
+ if(root.children.length===1){
+  const b=el('button','开始光学前测');b.onclick=()=>showView('assessment');root.append(b);
+ }
+ return root;
+}
+function openFeedback(){
+ showView('report');
+ const card=$('reportBody').firstElementChild;
+ card.scrollIntoView({block:'start'});
+}
+document.getElementById('feedbackNav').onclick=openFeedback;
+</script><script>(()=>{
+ const toggle=document.getElementById('polarToggle'),media=matchMedia('(prefers-reduced-motion: reduce)');
+ let playing=!media.matches,angle=30,previous=null,frame=0;
+ function paint(){
+  const intensity=Math.cos(angle*Math.PI/180)**2;
+  document.getElementById('analyzerAxis').setAttribute('transform','rotate('+angle+' 146 48)');
+  document.getElementById('lightSpot').setAttribute('opacity',intensity.toFixed(4));
+  document.getElementById('polarReadout').textContent='夹角 '+Math.round(angle)+'°　透射比 '+Math.round(intensity*100)+'%';
+ }
+ function tick(now){if(previous!==null)angle=(angle+(now-previous)*.024)%180;previous=now;paint();frame=requestAnimationFrame(tick)}
+ function sync(){cancelAnimationFrame(frame);previous=null;toggle.textContent=playing?'暂停':'播放';toggle.setAttribute('aria-label',toggle.textContent+'偏振演示');if(playing&&!document.hidden)frame=requestAnimationFrame(tick)}
+ toggle.onclick=()=>{playing=!playing;sync()};media.addEventListener('change',()=>{playing=!media.matches;sync()});document.addEventListener('visibilitychange',sync);paint();sync();
+})();
+</script><script>const originalPages=["第 22 章   光的干涉\n\n22.1 复习笔记\n\n一、杨氏双缝干涉\n\n1．实验光路图\n\n实验光路图如下。实验中需注意以下三点：\n\n（1）S 是一线光源，其长度方向与纸面垂直。它发出的光为单色光；\n\n（2）细缝 S1 和 S2 离光源 S 等远；\n\n（3）通常实验中总是使 D＞＞d。\n\n\n\n\n图 22-1 杨氏双缝干涉实验\n\n2．双缝干涉实验中光的强度分布\n\n（1）振动的相差\n\nS1 和 S2 是两个同相波源。因此在 P 处两列光波引起的振动的相差就仅由从 S1 和 S2 到 P\n\n\n\n点的波程差决定。则由图得\n\n\n\n由于从 S1 和 S2 传向 P 的方向几乎相同，所以它们在 P 点引起的振动的方向就近似相同。\n\n（2）相长干涉\n\n当从 S1 和 S2 到 P 点的波程差为波长的整数倍时，即\n\n\n\n\n两束光在 P 点叠加的合振幅最大，光强最大，就形成明亮的条纹。这种叠加称做相长\n干涉。\n", "（3）相消干涉\n\n\n\n\n当从 S1 和 S2 到 P 点的波程差为波长的半整数倍\n\n\n\n叠加后的合振幅最小，强度最小而形成暗纹。这种叠加称为相消干涉。\n\n（4）条纹的级次\n\n上两式中 k 称条纹的级次。\n\n①相长干涉中，k＝0 的明条纹称为零级明纹或中央明纹，k＝1，2，…的分别称为第\n1 级、第 2 级……明纹；\n\n②相消干涉中，k 是暗纹的级次。\n\n（5）干涉实验中明暗条纹的位置分布\n\n\n\n\n①明纹中心的位置\n\n\n\n\n②暗纹中心的位置\n\n\n\n\n③相邻两明纹或暗纹间的距离\n\n\n\n（6）P 点的光强\n\n光的强度正比于振幅的平方。P 点光强为\n", "其中Δφ为两分振动的相差，I1，I2 分别为两相干光单独在 P 点处的光强。\n\n\n\n\n（7）定义衬比度，以 V 表示\n\n\n\n当 I1＝I2 时，明纹最亮处的光强为 Imax＝4I1，暗纹最暗处的光强为 Imin＝0。这种情况下，\nV＝1，条纹明暗对比鲜明。I1≠I2 时，Imin≠0，V＜1，条纹明暗对比差。\n\n3．白光干涉实验现象\n\n（1）k＝0 的中央明纹的中部因各单色光重合而显示为白色。\n\n（2）其他各级明纹因不同色光的波长不同，它们的极大所出现的位置错开而变成彩色。\n\n（3）各种颜色级次稍高的条纹将发生重叠以致模糊一片分不清条纹。\n\n二、相干光\n\n1．相干条件\n\n干涉现象产生的条件：两列波必须振动方向相同，频率相同，相位差恒定。这些要求\n即为波的相干条件。满足这些相干条件的波是相干波。\n\n2．普通光源的发光机理\n\n（1）分子或原子的能量\n\n①能级：分子或原子的能量只能具有离散的值，这些值分别称做能级。\n\n②基态和激发态：基态是能量最低的状态，激发态是其他能量较高的状态。\n\n（2）跃迁的定义\n\n处于激发态的原子是不稳定的，它会自发地回到低激发态或基态。这一过程是从高能\n级到低能级的跃迁。\n\n（3）光（电磁波）的产生\n\n①产生的过程\n\n原子的能量由于跃迁而减小，同时向外发射电磁波，这电磁波携带着原子所减少的能\n量。这一过程所经历的时间约为 10 8s，也就是一个原子一次发光所持续的时间。\n                    －\n", "②原子发光的特点\n\na．原子的发光都是断续的；\n\nb．在普通的光源内，原子的发光远不是同步的。各原子的各次发光完全独立，各次发\n出的波列的频率和振动方向可能不同。\n\nc．尽管在有些条件下（如在单色光源内）可以使光波频率基本相同，但是两个相同的\n光源或同一光源上的两部分发出的各个波列振动方向与相位不同。因而不能发生干涉。\n\n3．普通光源获得相干光\n\n（1）普通光源获得相干光的方法的基本原理\n\n把由光源上同一点发的光分成两部分，然后再使这两部分叠加起来。\n\n（2）实现方法\n\n把同一光源发的光分成两部分的方法有两种。\n\n① 分波阵面法，杨氏双缝实验就是用的这种方法；\n\n②   分振幅法，薄膜干涉实验用的就是这种方法。\n\n（3）分波阵面法产生相干光的另外两种实例\n\n①菲涅耳双镜实验\n\n②劳埃德镜实验\n\n4．激光光源产生相干光\n\n激光光源的发光面上各点发出的光都是频率相同，振动方向相同而且同相的相干光波。\n\n三、光的非单色性对干涉条纹的影响\n\n1．准单色光的定义\n\n包含有一定频率范围，或波长范围的光，这种光称为准单色光。\n\n2．准单色光的组成\n\n（1）图形\n", "图 22-2 谱线及其宽度\n\n由上图可知，在λ左右的其他波长成分的强度迅速减小。这就构成了一条谱线。\n\n（2）谱线宽度\n\n强度等于最大强度的一半的波长范围Δλ是谱线宽度。Δλ愈小，光的单色性愈好。\n\n3．准单色光的干涉条件\n\n由    和      给出了光的非单色性对干涉条纹的影响。Δλ愈大，即光的单色性\n愈差，能够观察到干涉条纹的级次 k 和最大允许的光程差δmax 就愈小。只有在光程差\n小于δmax 的条件下才能观察到干涉条纹。\n\n\n\n\n因此，δmax 称为相干长度。且\n\n\n\n即相干长度等于波列的长度。\n\n4．相干时间\n\n（1）时间相干性\n\n光源在同一时刻发的光分为两束后又先后到达某一观察点，只有当这先后到达的时差\n小于某一值时才能在观察点产生干涉。这一时差决定了光的时间相干性。\n\n（2）时间相干性的衡量\n\n时间相干性的好坏用一个波列延续的时间τ或波列长度 L 来衡量。τ就是相干时间。L\n就是相干长度。\n\n四、光源的大小对干涉条纹的影响\n\n1．分析光源宽度对干涉条纹的影响\n\n实验表明，当光源的宽度逐渐增大时，干涉条纹的明暗对比将下降，而达到一定宽度\n时，干涉条纹将消失。\n", "2．光源宽度的限定条件\n\n\n\n\n限定公式\n\n\n\n当 d 和 R 一定时，此式就给出在双缝情况下能产生干涉现象的普通光源的极限宽度。\n\n注：由于这一条件和双缝到屏的距离无关，所以当光源达到极限宽度时，在双缝后面\n任何距离处都不会出现干涉条纹。\n\n3．相干间隔\n\n在光源的照明区域内各处可能相干的两个次波源的间距范围可用由它们形成的干涉条\n\n\n\n纹刚好消失时，它们之间的距离 d0 来衡量。d0 称为（横向）相干间隔。据上式，有\n\n\n\n4．相干孔径\n\n\n\n\n相干孔径θ0 的定义是相干间隔对光源中心所张的角度，即\n\n\n\n五、光程\n\n1．光程的定义\n\n同一频率的光在折射率为 n 的介质中通过 r 的距离时引起的相位落后和在真空中通过\n\n\n\nnr 的距离时引起的相位落后相同。这时 nr 就是与路程 r 相应的光程。\n\n\n\n2．通过透镜的各光线的等光程性\n\n（1）透镜可以改变光线的传播方向，但不附加光程差。\n\n（2）物点和像点之间各光线也是等光程的。\n", "六、薄膜干涉（一）——等厚条纹\n\n1．劈尖薄膜干涉\n\n（1）劈尖模型\n\n产生干涉的部件是一个放在空气中的劈尖形状的介质薄片或膜，简称劈尖。它的两个\n\n\n\n\n表面是平面，其间有一个很小的夹角θ。实验时使平行单色光垂直地入射到劈面上。\n\n\n\n图 22-3 劈尖薄膜干涉\n\n（2）干涉形成的原理\n\n分析在介质上表面 A 点入射的光线。光线到达 A 点时，一部分就在 A 点反射，成为反\n射线 1，另一部分则折射入介质内部，成为光线 2，它到达介质下表面时又被反射，\n然后再通过上表面透射出来（由于口角很小，入射线、透射线和反射线都几乎重合）。\n因为这两条光线是从同一条入射光线分出来的，所以它们一定是相干光。由于波的能\n量和振幅有关，所以这种产生相干光的方法称为分振幅法。\n\n（3）干涉光程差\n\n\n\n\n以 h 表示在入射点 A 处膜的厚度，则两束相干的反射光在相遇时的光程差为\n\n\n\n前一项是由于光线 2 在介质膜中经过了 2h 的几何路程引起的，后一项λ／2 则来自半\n波损失。\n\n（4）等厚条纹的形成\n\n\n\n\n①相长干涉产生明纹的条件\n\n\n\n②相消干涉产生暗纹的条件\n", "k 是干涉条纹的级次。\n\n③等厚条纹：\n\na．每级明或暗条纹都与一定的膜厚 h 相对应。因此在介质膜上表面的同一条等厚线上，\n就形成同一级次的一条干涉条纹。如图 22-4 所示。\n\n\n\n\n图 22-4 劈尖薄膜等厚干涉条纹\n\nb．在棱边处 h＝0，只是由于有半波损失，两相干光相差为π，因而形成暗纹。\n\nc．Δh 为与相邻两条明纹或暗纹对应的厚度差。\n\nd．以 L 表示相邻两条明纹或暗纹在表面上的距离，则\n\n2．牛顿环\n\n（1）牛顿环装置\n\n如图 22-5（a）所示，在一块平玻璃 B 上放一曲率半径 R 很大的平凸透镜 A，A，B 之\n间形成一薄的劈形空气层，当单色平行光垂直入射于平凸透镜时，可以观察到在透镜\n下表面出现一组干涉条纹，这些条纹是以接触点 O 为中心的同心圆环，称为牛顿环\n\n\n\n\n（图 22-5（b））\n\n\n\n图 22-5 牛顿环实验\n\n（a）装置简图；（b）牛顿环照相\n\n（2）牛顿环形成原理\n", "当垂直入射的单色平行光透过平凸透镜后，在空气层的上、下表面发生反射形成两束\n向上的相干光。这两束相干光在平凸透镜下表面处相遇而发生干涉。\n\n（3）牛顿环半径\n\na.干涉光程差\n\n\n\n\n其他分析同劈尖薄膜干涉。\n\n\n\n\nb.明环半径为\n\n\n\n\nc.暗环半径为\n\n\n\n（4）其他实验现象\n\n观察到透射光的干涉条纹，它们和反射光干涉条纹明暗互补，即反射光为明环处，透\n射光为暗环。\n\n七、薄膜干涉（二）——等倾条纹\n\n1．干涉装置\n\n使一条光线斜入射到厚度为 h 均匀的平膜上（图 22-6），它在入射点 A 处分成反射和\n折射的两部分，折射的部分在下表面反射后又能从上表面射出。使这两束光线射到一\n\n\n\n\n个透镜 L 上，它们将相交于焦平面 FF′上一点 P 而在此处发生干涉。\n\n\n\n图 22-6 斜入射光路\n", "2．光线的光程差\n\n光程差就是 ABC 和 AD 两条光程的差，由于   ，AD＝ACsini＝2htanrsini，再利\n\n\n\n用折射定律 sini＝nsinr，可得\n\n\n\n\n此式表明，光程差决定于倾角（指入射角 i）。\n\n3．等倾条纹\n\n凡以相同倾角 i 入射到厚度均匀的平膜上的光线，经膜上、下表面反射后产生的相干\n光束有相等的光程差，因而它们干涉相长或相消的情况一样。因此，这样形成的干涉\n条纹称为等倾条纹。\n\n4．观察等倾条纹的实验装置\n\n（1）实验装置\n\n如图 22-7（a）所示。S 为一面光源，M 为半反半透平面镜，L 为透镜，H 为置于透镜\n\n\n\n\n焦平面上的屏。\n\n\n\n图 22-7 观察等倾条纹\n\n（a）装置和光路；（b）等倾条纹照相\n\n（2）等倾条纹的形成\n\n由于方向相同的平行光线将被透镜会聚到焦平面上同一点，而与光线从何处来无关，\n所以由光源上不同点发出的光线，凡有相同倾角的，它们形成的干涉环都将重叠在一\n起，总光强为各个干涉环光强的非相干相加，因而明暗对比更为鲜明。\n\n（3）明暗环条件\n\n明环的条件是\n", "暗环的条件是\n\n\n\n（4）等倾干涉实验现象\n\n①等倾干涉环是一组内疏外密的圆环，如上图（b）的照片所示。\n\n②如果观察从薄膜透过的光线，也可以看到干涉环，它和上图（b）所显示的反射干\n涉环是互补的，即反射光为明环处，透射光为暗环。\n\n八、迈克耳孙干涉仪\n\n1．迈克耳孙干涉仪的组成\n\n迈克耳孙干涉仪光路图如下图所示。M1 和 M2 是两面精密磨光的平面反射镜，分别安\n装在相互垂直的两臂上。其中 M2 固定，M1 通过精密丝杠的带动，可以沿臂轴方向移\n动。在两臂相交处放一与两臂成 45°角的平行平面玻璃板 G1。在 G1 的后表面镀有一层\n半透明半反射的薄银膜，银膜的作用是将入射光束分成振幅近于相等的透射光束 2 和\n反射光束 1。因此，G1 是分光板。\n\n\n\n\n图 22-8 迈克耳孙干涉仪光路图\n\n2．迈克耳孙干涉仪的工作原理\n\n（1）光路图解析\n\n由面光源 S 发出的光，射向分光板 G1，经分光后形成两部分，透射光束 2 通过另一块\n与 G1 完全相同而且平行 G1 放置的玻璃板 G2（无银膜）射向 M2，经 M2 反射后又经过\nG2 到达 G1，再经半反射膜反射到 E 处；反射光束 1 射向 M1，经 M1 反射后透过 G1 也射\n向 E 处。两相干光束 11′和 22′干涉产生的干涉图样。\n\n（2）空气膜的产生\n\n由于玻璃板 G2 的插入，光束 1 和光束 2 一样都是三次通过玻璃板，这样两光束的光程\n差就和在玻璃板中的光程无关。因此，玻璃板 G2 称为补偿板。分光板 G1 后表面的半反\n", "射膜，在 E 处看来，使 M2 在 M1 附近形成一虚像 M2′，光束 22′如同从 M2′反射的一样。\n因而干涉所产生的图样就如同由 M2′和 M1 之间的空气膜产生的一样。\n\n（3）工作情况解析\n\n①当 M1，M2 相互垂直时，M1，M2′之间形成平行平面空气膜，可以观察到等倾条纹；\n\n②当 M1，M2 不严格垂直时，M1，M2′之间形成空气劈尖，可观察到等厚条纹；\n\n③当 M1 移动时，空气层厚度改变，可以方便地观察条纹的变化。\n\n3．迈克耳孙干涉仪的主要特点\n\n（1）两相干光束在空间上是完全分开的；\n\n（2）可用移动反射镜或在光路中加入另外介质的方法改变两光束的光程差。\n", "22.2 课后习题详解\n\n22.1 钠黄光波长为 589.3 nm。试以一次发光延续时间 10 8 s 计，计算一个波列中的波\n                                   －\n\n\n\n数。\n\n解：一个波列中的波数为\n\n\n\n\n22.2 汞弧灯发出的光通过一滤光片后照射双缝干涉装置。已知缝间距 d＝0.60 mm，\n观察屏与双缝相距 D＝2.5 m，并测得相邻明纹间距离Δx＝2.27 mm。试计算入射光的\n波长，并指出属于什么颜色。\n\n解：由      得\n\n\n\n\n22.3 劳埃德镜干涉装置如图 22-1 所示，光源波长           ，试求镜的右边缘到第一条\n\n\n\n\n明纹的距离。\n\n\n\n图 22-1\n\n解：\n\n\n\n22.4 一双缝实验中两缝间距为 0.15 mm，在 1.0 m 远处测得第 1 级和第 10 级暗纹之\n间的距离为 36 mm。求所用单色光的波长。\n\n解：\n\n\n\n22.5 沿南北方向相隔 3.0 km 有两座无线发射台，它们同时发出频率为 2.0×105 Hz 的\n无线电波。南台比北台的无线电波的相位落后π/2。求在远处无线电波发生相长干涉\n的方位角（相对于东西方向）。\n", "解：如图 22-2 所示，两台发出的无线电波到达远处时的相差为\n\n\n\n\n相长干涉要求    ，即\n\n\n\n\n由于     ，所以 n 的可能取值为－1，0，1，2，而 sinθ的相应地为－5/8，－1/8，\n3/8，7/8，对应的θ的可能值为－39°，－7.2°，22°，61°。\n\n\n\n\n以上相长干涉出现在电台的东方，对称地在电台的西方也应出现相长干涉。\n\n\n\n图 22-2\n\n\n\n22.6 在一次水波干涉实验（教材图 22.5）中，两同相波源的间距是 12 cm，在两波源\n正前方 50 cm 处的水面上相邻的两平静区的中心相距 4.5 cm。如果水波的波速为 25\ncm/s，求波源的振动频率。\n\n\n\n\n解：\n", "22.7 一束激光斜入射到间距为 d 的双缝上，入射角为φ。\n\n\n\n\n（1）证明双缝后出现明纹的角度θ由下式给出：\n\n\n\n（2）证明在θ很小的区域，相邻明纹的角距离Δθ与φ无关。\n\n证：（1）如图 22-3 所示，透过两条缝的光的光程差为      。因此，出现明纹的条\n件应是\n\n\n\n\n（2）当θ很小时，   ，上式给出\n\n\n\n\n它与φ无关。\n\n此结果说明，在θ较小的范围内（一般实验的条件大都这样），双缝干涉实验对入射光\n\n\n\n\n垂直于缝屏的要求可以降低。\n\n\n\n图 22-3\n\n\n\n22.8 澳大利亚天文学家通过观察太阳发出的无线电波，第一次把干涉现象用于天文观\n测。这无线电波一部分直接射向他们的天线，另一部分经海面反射到他们的天线（图\n22-4）。设无线电的频率为 6.0×107 Hz，而无线电接收器高出海面 25 m。求观察到相\n消干涉时太阳光线的掠射角θ的最小值。\n", "图 22-4\n\n\n\n\n解：如图 22-4 所示，反射光线和直射光线到达天线的相差为\n\n\n\n\n干涉相消要求    ，代入上式可得\n\n\n\n\nk＝1 给出\n\n\n\n\n22.9 证明双缝干涉图样中明纹的半角宽度为\n*\n\n\n\n\n半角宽度指一条明纹中强度等于中心强度的一半的两点在双缝处所张的角度。\n\n\n\n\n证：以中央条纹为例进行分析，明纹的强度分布公式为\n\n\n\n\n其中δ是由两缝发来的光的相差。   时，     。由此可得\n", "由相差公式\n\n\n\n\n可知         ，则\n\n\n\n\n由于强度分布从中心强度处向两侧下降，所以有半角宽度为\n\n\n\n\n22.10 如图 22-5 所示为利用激光做干涉实验。M1 为一半镀银平面镜，M2 为一反射平\n面镜。入射激光束一部分透过 M1，直接垂直射到屏 G 上，另一部分经过 M1 和 M2 反射\n与前一部分叠加。在叠加区域两束光的夹角为 45°，振幅之比为 A1：A2＝2:1。所用激\n\n\n\n\n光波长为 632.8 nm。求在屏上干涉条纹的间距和衬比度。\n\n\n\n图 22-5\n\n\n\n\n解：如图 22-5 所示，到达相邻两条明纹的入射光线的光程差的差应为λ，因此\n\n\n\n\n条纹的衬比度为\n", "22.11 某氦氖激光器所发红光波长为λ＝632.8 nm，其谱线宽度为（以频率计）\n*\n\n\n       。它的相干长度或波列长度是多少？相干时间是多长？\n\n解：相干长度\n\n相干时间\n\n\n\n22.12 太阳在地面上的视角为 10 2 rad，太阳光的波长按 550 nm 计。在地面上利用太\n                    －\n\n\n\n阳光作双缝干涉实验时，双缝的间距应不超过多大？这就是地面上太阳光的空间相干\n间隔。\n\n解：\n\n\n\n22.13 用很薄的玻璃片盖在双缝干涉装置的一条缝上，这时屏上零级条纹移到原来第\n7 级明纹的位置上。如果入射光的波长λ＝550 nm，玻璃片的折射率 n＝1.58，试求此\n玻璃片的厚度。\n\n解：设所加玻片厚度为 h，盖在 S2 缝上。原来第 7 级明纹处两缝发出的光的程差为\n\n\n\n     。加玻片后此处为零级明纹，光程差应为           。由此二式可得\n\n\n\n\n22.14 制造半导体元件时，常常要精确测定硅片上二氧化硅薄膜的厚度，这时可把二\n氧化硅薄膜的一部分腐蚀掉，使其形成劈尖，利用等厚条纹测出其厚度。已知 Si 的折\n射率为 3.42，SiO2 的折射率为 1.5，入射光波长为 589.3 nm，观察到 7 条暗纹（如图\n\n\n\n\n22-6 所示）。问 SiO2 薄膜的厚度 h 是多少？\n\n\n\n图 22-6\n\n解：由      可得\n", "22.15 一薄玻璃片，厚度为 0.4 μm，折射率为 1.50，用白光垂直照射，问在可见光范\n围内，哪些波长的光在反射中加强？哪些波长的光在透射中加强？\n\n\n\n\n解：反射光加强的条件是\n\n\n\n在可见光范围内，k＝2，λ＝480 nm，反射加强。\n\n\n\n\n透射光加强的条件是\n\n\n\n在可见光范围内，           ，透射加强。\n\n\n\n22.16 在制作珠宝时，为了使人造水晶（n＝1.5）具有强反射本领，就在其表面上镀\n一层一氧化硅（n＝2.0）。要使波长为 560 nm 的光强烈反射，这镀层至少应多厚？\n\n解：由于在一氧化硅-空气界面反射时有相位跃变π，所以反射光加强的条件是\n\n\n\n     时有\n\n\n\n\n22.17 一片玻璃（n＝1.5）表面附有一层油膜（n＝1.32），今用一波长连续可调的单\n色光束垂直照射油面。当波长为 485 nm 时，反射光干涉相消。当波长增为 679 nm\n时，反射光再次干涉相消。求油膜的厚度。\n\n解：由于在油膜上、下表面反射时都有相位跃变π，所以反射光干涉相消的条件是\n    。于是有\n", "22.18 白光照射到折射率为 1.33 的肥皂膜上，若从 45°角方向观察薄膜呈现绿色\n（500 nm），试求薄膜最小厚度。若从垂直方向观察，肥皂膜正面呈现什么颜色？\n\n\n\n\n解：斜入射时，由膜的上、下表面反射的光干涉加强的条件是\n\n\n\n\nK＝1 给出\n\n\n\n从垂直方向观察，反射光加强的条件是          。于是\n\n                   ，黄色。\n\n\n\n22.19 在折射率 n1＝1.52 的镜头表面涂有一层折射率 n2＝1.38 的 MgF2 增透膜，如果\n此膜适用于波长λ＝550 nm 的光，膜的厚度应是多少？\n\n\n\n\n解：透射光干涉加强的条件是\n\n\n\n最薄需要 h＝99.6 nm。\n\n\n\n22.20 用单色光观察牛顿环，测得某一明环的直径为 3.00 mm，它外面第 5 个明环的\n直径为 4.60 mm，平凸透镜的半径为 1.03 m，求此单色光的波长。\n\n解：由:     和        可解得\n", "22.21 折射率为 n，厚度为 h 的薄玻璃片放在迈克耳孙干涉仪的一臂上，问两光路光\n程差的改变量是多少？\n\n解：由于光来回通过玻璃片两次，所以光程差的改变量为 2（n－1）h。\n\n\n\n22.22 用迈克耳孙干涉仪可以测量光的波长，某次测得可动反射镜移动距离\n\nΔL＝0.3220 mm 时，等倾条纹在中心处缩进 1204 条条纹，试求所用光的波长。\n\n\n\n\n解：由于     ，所以\n\n\n\n\n22.23 一种干涉仪可以用来测定气体在各种温度和压力下的折射率，其光路如图 22-7\n*\n\n\n所示。图中 S 为光源，L 为凸透镜，G1，G1 为两块完全相同的玻璃板，彼此平行放置，\nT1，T2 为两个等长度的玻璃管，长度均为 d。测量时，先将两管抽空，然后将待测气\n体徐徐充入一管中，在 E 处观察干涉条纹的变化，即可测得该气体的折射率。某次测\n量时，将待测气体充入 T2 管中，从开始进气到到达标准状态的过程中，在 E 处看到共\n移过 98 条干涉条纹。若光源波长λ＝589.3 nm，d＝20 cm，试求该气体在标准状态下\n的折射率。\n\n\n\n\n图 22-7\n\n解：每看到一个条纹移过，一定是光程差增大了一个波长。由于移动 N 个条纹，所以\n\n\n有\n", "由此得\n", "22.3 名校考研真题详解\n\n一、选择题\n\n1．在玻璃（折射率 n3＝1.60）表面镀一层 MgF2 薄膜（折射率 n2＝1.38）作为增透膜。\n为了使波长为 500nm 的光从空气（nl＝1.00）向薄膜正入射时反射尽可能少，MgF2 薄\n膜的最少厚度应是（     ）。[北京邮电大学 2010 研]\n\nA．90．6 nm\n\nB．125 nm\n\nC．181 nm\n\nD．250nm\n\n【答案】A\n\n【解析】增透膜的机理是使薄膜上下两表面反射的光发生干涉相消。由题知，             ，\n光反射时没有半波损失，两反射光干涉相消时应满足关系                ，此处折射\n率取 n2＝1.38,当 时有最小厚度膜，即\n\n最小膜厚\n\n2．在双缝干涉实验中，两条缝的宽度原来是相等的，若其中一缝的宽度略变窄，则\n（ ）。[郑州大学 2008 研]\n\nA．干涉条纹的间距变宽\n\nB．干涉条纹的间距变窄\n\nC．干涉条纹的间距不变，但原极小处的强度不再为零\n\nD．不再发生干涉现象\n\n【答案】C\n\n\n\n3．如图 22-1 所示装置，A 为一柱面状平凹透境，B 为一平面玻璃，用波长为λ的单色\n光自上方垂直入射，观察空气膜的反射光的等厚干涉条纹。若空气膜的最大厚度为 3λ，\n则可观察到的全部明条纹数是（       ）。[电子科技大学 2006 研]\n", "图 22-1\n\nA．6 条\n\nB．12 条\n\nC．7 条\n\nD．14 条\n\n【答案】B\n\n\n\n二、填空题\n\n1．在迈克耳孙干涉仪的可动反射镜移动距离 d 的过程中，观察到干涉条纹移动了 N\n条，则所用单色光的波长λ＝（  ）。[北京邮电大学 2010 研]\n\n【答案】\n\n【解析】根据迈克耳孙干涉仪的光路图，每平移 距离时视场就有一条明纹移过，故\n\n\n\n\n2．用一定波长的单色光进行双缝干涉实验时，欲使屏上的干涉条纹间距变大，可采用\n的方法是______、______。[南京航空航天大学 2008 研]\n\n【答案】使两缝间距变小；使屏与双缝之间的距离变大。\n\n\n\n3．在迈克尔孙干涉仪的一支光路上，垂直于光路放入折射率为 n，厚度为 h 的透明介\n质薄膜，与未放入此薄膜时相比较，两光束光程差的改变量为______。[南京航空航天大\n学 2007 研]\n\n【答案】\n\n\n\n4．在双缝干涉实验中，若使两缝之间的距离增大，则屏幕上干涉条纹间距______；若\n使单色光波长减小，则干涉条纹间距______。[南京航空航天大学 2006 研]\n", "【答案】变小；变小\n\n\n\n5．用氦-氖激光器发出的波长为 632.8nm 的单色光做牛顿环实验，测得第 k 级暗环的\n半径为 5.625mm，第 k＋5 级暗环的半径为 7.956mm，则所用平凸透镜的曲率半径 R\n＝______，k 的级次为______。[南京理工大学 2005 研]\n\n【答案】     ；\n\n\n\n三、计算题\n\n1．在如图 22-2 所示的瑞利干涉仪中，T1、T2 是两个长度都是 l 的气室，波长为λ的单\n色光的缝光源 S 放在透镜 L1 的前焦面上，在双缝 S1 和 S2 处形成两个同相位的相干光源，\n用目镜 E 观察透镜 L2 焦平面 C 上的干涉条纹。当两气室均为真空时，观察到一组干涉\n条纹。在向气室 T2 中充入一定量的某种气体的过程中，观察到干涉条纹移动了 M 条。\n\n\n\n\n试求出该气体的折射率 n（用己知量 M，λ和 l 表示出来）。[华南理工大学 2011 研]\n\n\n\n图 22-2\n\n解：设上下两条光路的光程分别为 、 ；当 室通气体时，光程分别变为： 、\n\n当气室为真空时，光程差为：\n\n当 室通气体时，光程差变为：\n\n由已知条件可知：\n\n联立以上各式，可以解得：\n\n\n\n2．杨氏双缝实验中，入射光波长      ，双缝相距 d＝3mm，观察屏到双缝的距离 D\n＝2m。\n\n（1）若用折射率 n＝1.5 的云母片覆盖上面的一个缝，发现第五级明条纹恰好移到原\n中央明条纹位置，则云母片的厚度 e＝?\n", "（2）加入云母片后，零级明条纹移动到什么位置（求出零级明条纹到原中央明条纹的\n距离）? [厦门大学 2011 研]\n\n解：（1）第五级明条纹处由两缝射来的光的光程差为 ，由于加入云母片后此条纹处\n于屏中央位置，所以此光程差完全由云母片提供，\n\n\n\n\n从而可以得到云母片厚度为\n\n\n\n\n（2）未加入云母片时，第 k 级明条纹在观察屏的位置与条纹级数有如下关系，\n\n\n\n加入云母片后，对于零级条纹，其由云母片产生的光程差完全被由两条光线距离产生\n的光程差抵消，所以零级明条纹出现在原 5 级条纹的位置，且条纹移动方向与（1）\n中 5 级明纹移动方向一致，故零级明纹到原中央明纹的距离为\n\n\n\n\n3．如图 22-3 所示，在杨氏双缝干涉实验中，若     ＝r2－r1＝λ／3，求 P 点的强度 I\n\n\n\n\n与干涉加强时最大强度 Imax 的比值。[华南理工大学 2010 研]\n\n\n\n图 22-3\n\n\n\n\n解：设两束光的光强分别为 、 ，则干涉的光强为：\n\n\n\n\n其中       。\n", "可见，当     时，光强为\n\n最大的光强为\n\n所以\n\n\n\n4．用波长为λ的单色光垂直照射由两块平玻璃板构成的空气劈形膜，已知劈尖角为θ，\n如果劈尖角变为 ，从劈棱数起的第四条明条纹位移值△x 是多少?[华南理工大学 2009\n研]\n\n解：由劈尖干涉光路图可知，任何两个相邻的明纹之间的距离为\n\n由于在空气中，取     ，则\n\n当劈尖角为θ时，两个相邻的明纹之间的距离:\n\n当劈尖角变为 时，两个相邻的明纹之间的距离:\n\n\n\n\n取两玻璃板连接处为基准，从劈棱数起的第四条明条纹位移值△x 是:\n\n\n\n\n5．利用劈尖的等厚干涉条纹可以测量很小的角度。今在很薄的劈尖玻璃板上，垂直地\n射入波长为 589.3nm 的钠光，相邻暗条纹间距为 5.0mm，玻璃的折射率为 1.52，求\n此劈尖的夹角。[郑州大学 2008 研]\n\n解：光程差满足      ，得：\n\n     ＝    ＝3.88×10 5\n                  －\n\n\n\n\n劈尖夹角：\n\n\n\n6．波长分别为λ1 和λ2（设λ1＞λ2）的两种单色平行光垂直照射到劈尖形成的薄膜上，\n已知劈尖折射率为 n（n＞1），劈尖薄膜放在空气中，在反射光形成的干涉条纹中，\n这两种单色光的第 5 条暗纹中心所对应的薄膜厚度之差Δe 为多大？[浙江大学 2008\n研]\n\n解：暗纹满足         ，所以：\n", "所以薄膜厚度之差：\n\n\n\n7．如图 22-4 所示，已知杨氏双缝实验中，双缝相距 d＝0.2mm，观察屏到双缝的距\n离 D＝0.5m。今用一厚度    mm 的云母片覆盖上面的一个缝，结果发现零级明条\n\n\n\n\n纹移动到离中心点 距离为 x＝2.0mm 处，求云母片的折射率。[厦门大学 2006 研]\n\n\n\n图 22-4\n\n解：光程差：\n\n得云母片折射率：     ＝1.5\n\n\n\n8．如图 22-5 所示，用肉眼直接观察薄膜表面的干涉条纹。设薄膜的折射率为 1.5，\n上方为空气，瞳孔直径为 3mm，与观察点 P 相距 30cm，视线与表面法线夹角为 30°。\n\n（1）分别计算膜厚 2cm 及 20 m 两种情况下，点源 、 在观察点 P 产生的光程差的\n改变量。\n\n（2）如果为了保证条纹有一定的反衬度，要求上述光程差改变量的数量级不能超过多\n\n\n\n\n少？以此来估计对膜厚 h 的限制。[南京大学 2005 研]\n\n\n\n图 22-5\n", "解：（1）不妨设光源 Q1 的入射角为 ，折射角为 ；光源 Q2 的入射角为   ，折射角\n为  。\n\n\n\n\n光程差：\n\n\n\n二者光程差为：\n\n光源 Q1、Q2 入射角之差为：\n\n由折射定理可得：\n\n对上式求导：\n\n即：\n\n由题意可知，     ，       ，   ，       ，代入解得：\n\n当    时，    ；当      ，       。\n\n（2）要保证条纹的反衬度，需满足：\n\n于是有：\n\n即：\n\n\n\n9．焦距 f＝10cm 的薄透镜沿其直径部切为二，再沿切口的垂直方向将两半移开使得\n它们具有      的距离，在透镜前方，在对称轴上与透镜相距为   处放一单色点光\n源，其波长为       。在透镜另一侧与透镜相距为  处，与对称轴垂直地放一屏幕，\n如图 22-6 所示。\n\n（1）试问为什么会发生干涉。\n\n（2）试求屏幕上出现的相邻干涉条纹的间距。\n\n（3）试求干涉条纹的数目。[南京大学 2004 研]\n", "图 22-6\n\n解：（1）光线经过上述装置后被分成两类：穿过透镜产生折射的光；从透镜缝隙直射\n的光。二者具有相同的频率和振动方向，但存在相位差，所以会发生干涉。\n\n（2）由于光学路径不改变光程，所以光程差为：\n\n\n\n\n干涉条纹的间距为：\n\n\n\n\n（3）光由缝隙直射到屏上的最大垂直分布范围为：\n\n\n\n故干涉条纹共 7 条。\n", "第 23 章   光的衍射\n\n23.1 复习笔记\n\n一、光的衍射和惠更斯-菲涅耳原理\n\n光能产生衍射现象，即光能绕过障碍物的边缘传播，而且衍射后能形成具有明暗相间\n的衍射图样。\n\n1．衍射现象的分类\n\n（１）菲涅耳衍射\n\n光源和观察屏（或二者之一）离开衍射孔（或缝）的距离有限，这种衍射称为菲涅耳\n衍射，或近场衍射。\n\n（２）夫琅禾费衍射\n\n光源和观察屏都在离衍射孔（或缝）无限远处，这种衍射称为夫琅禾费衍射，或远场\n衍射。夫琅禾费衍射实际上是菲涅耳衍射的极限情形。\n\n2．惠更斯-菲涅耳原理\n\n惠更斯原理是把波阵面上各点都看成是子波波源，它只能定性地解决衍射现象中光的\n传播方向问题。菲涅耳又补充指出：衍射时波场中各点的强度由各子波在该点的相干\n叠加决定。利用相干叠加概念发展后的惠更斯原理就是惠更斯-菲涅耳原理。\n\n二、单缝的夫琅禾费衍射\n\n1．半波带法定义\n\n如图 23-1，在衍射角θ为某些特定值时能将单缝处宽度为 a 的波阵面 AB 分成许多等\n宽度的纵长条带，并使相邻两带上的对应点发出的光在 P 点的光程差为半个波长。这\n样的条带称为半波带。如图 23-2 所示。利用这样的半波带来分析衍射图样的方法称为\n\n\n\n\n半波带法。\n\n\n\n图 23-1 夫琅禾费衍射实验光路图\n", "图 23-2 半波带\n\n（a）奇数个；（b）偶数个\n\n2．用半波带法分析明暗条纹\n\n（１）光程差\n\n\n\n\n半波带的个数取决于单缝两边缘处衍射光线之间的光程差 AC。由图 23-1 可见\n\n\n\n（2）明暗条纹的形成\n\n①单缝处波阵面被分为偶数个半波带，由于一对对相邻的半波带发的光都分别在 P 点\n相互抵消，所以合振幅为零，P 点应是暗条纹的中心。\n\n②单缝处波阵面被分为奇数个半波带，P 点应近似为明条纹的中心，而且θ角越大，\n半波带面积越小，明纹光强越小。\n\na．当θ＝0 时，各衍射光光程差为零，通过透镜后会聚在透镜焦平面上，这就是中央\n明纹（或零级明纹）中心的位置，该处光强最大。\n\nb．对于任意其他的衍射角θ，AB 一般不能恰巧分成整数个半波带。此时，衍射光束\n形成介于最明和最暗之间的中间区域。\n\n3．明暗条纹位置方程\n\n①暗条纹中心\n\n\n\n\n③   明条纹中心（近似）\n\n\n\n③中央条纹中心 θ＝0\n", "4．条纹的强度分布\n\n（1）中央明条纹的宽度\n\n①两个第 1 级暗条纹中心间的距离即为中央明条纹的宽度，中央明条纹的宽度最宽，\n约为其他明条纹宽度的两倍。\n\n\n\n\n②考虑到一般θ角较小，中央明条纹的半角宽度为\n\n\n\n③衍射反比律\n\n\n\n\n以 f 表示透镜 L 的焦距，则得观察屏上中央明条纹的线宽度为\n\n\n\n上式表明，中央明条纹的宽度正比于波长λ，反比于缝宽α。这一关系又称为衍射反比\n律。\n\n（2）解释说明\n\n①缝越窄，衍射越显著；缝越宽，衍射越不明显。\n\n②当缝宽α＞＞λ时，各级衍射条纹向中靠拢，只显出单一的明条纹。这明条纹就是线\n光源 s 通过透镜所成的几何光学的像，这个像相应于从单缝射出的光是直线传播的平\n行光束。由此可得光的直线传播现象是光的波长较透光孔或缝（或障碍物）的线度小\n很多时，衍射现象不显著的情形。\n\n③对于透镜成像讲，仅当衍射不显著时，才能形成物的几何像，如果衍射不能忽略，\n则透镜所成的像将不是物的几何像，而是一个衍射图样。\n\n5．光的干涉和衍射现象的区别和联系\n\n（1）联系\n\n①都是光波相干叠加的表现。\n\n②二者常常出现于同一现象中。\n\n（2）区别\n\n从本质上讲并无区别。但干涉总是指那些分立的有限多的光束的相干叠加，而衍射总\n是指波阵面上连续分布的无穷多子波波源发出的光波的相干叠加。\n", "6．夫琅禾费单缝衍射的光强分布公式\n\n（1）光强公式\n\n\n\n\n①夫琅禾费单缝衍射的光强分布公式\n\n\n\n式中，       ，I0 为中央明纹中心处的光强。\n\n\n\n\n②用相对光强表示，则有\n\n\n\n（2）主极大的位置\n\n在θ＝0 处，         ，光强最大，称为主极大，此即中央明纹中心的光强。\n\n（3）极小的位置\n\n          ，…时      ，光强最小。\n\n（4）次极大\n\n\n\n\n令     ，图解法可求得和各次极大相应的β值为\n\n\n\n次极大差不多在相邻两暗纹的中点，但朝主极大方向稍偏一点。\n\n（5）关于光强的结论\n\n次极大的强度随着级次 k 值增大迅速减小，第 1 级次极大光强还不到主极大光强的 5\n％。\n\n三、光学仪器的分辨本领\n\n１．瑞利判据\n", "对于两个强度相等的不相干的点光源，一个点光源的衍射图样的主极大刚好和另一点\n光源衍射图样的第 1 个极小相重合时，两个衍射图样的合成光强的谷、峰比约为 0.8。\n这时，就可以认为，两个点光源恰为这一光学仪器所分辨。\n\n２．角分辨率和分辨率\n\n（1）定义\n\n以透镜为例，恰能分辨时，两物点在透镜处的张角称为最小分辨角（角分辨率），用\nδθ表示。它的倒数称为分辨本领（或分辨率）。\n\n（2）直径为 D 的圆孔的夫琅禾费衍射分辨率\n\n根据瑞利判据，得\n\n\n\n\n①角分辨率公式\n\n\n\n\n②相应的分辨率\n\n\n\n③说明\n\n分辨率的大小与仪器的孔径 D 和光波波长有关。因此大口径的物镜对提高望远镜的分\n辨率有利；而对于显微镜，则采用极短波长的光对提高其分辨率有利。\n\n四、细丝和细粒的衍射\n\n1．泊松斑\n\n当光射向不透明的细丝或细粒时，也会产生衍射现象。单色光越过一微小不透光圆片\n时产生的衍射图样的中心小亮点称为泊松斑。\n\n2．巴比涅原理\n\n（1）巴比涅原理：两个互补透光屏所产生的振幅分布之和等于全透屏所产生的振幅分\n\n\n\n布。\n", "式中 E0 表示全透屏所产生的振幅，E1、E2 则分别表示两互补透光屏所产生的振幅。\n\n（2）衍射光强分布\n\n对于不透光圆片的圆孔衍射，在圆孔直径 a＞＞λ（范围约在 10 ～10λ之间）时，屏 H\n                                ３\n\n\n\n上的几何阴影部分（亦即衍射区）总光强为零，即 E0＝0，可得\n\n\n\n\n由于光强和振幅的平方成正比，所以又可得\n\n\n\n即两个互补的透光屏所产生的衍射光强分布相同，因而具有相同的衍射图样。\n\n五、光栅衍射\n\n１．光栅\n\n（１）定义\n\n光栅是由许多等宽的狭缝等距离地排列起来形成的光学元件。\n\n（２）透射光栅\n\n在一块很平的玻璃上用金刚石刀尖或电子束刻出一系列等宽等距的平行刻痕，刻痕处\n因漫反射而不大透光，相当于不透光部分；未刻过的部分相当于透光的狭缝；这样就\n做成了透射光栅。\n\n（３）反射光栅\n\n在光洁度很高的金属表面刻出一系列等间距的平行细槽，就做成了反射光栅。\n\n２．光栅衍射的基本规律\n\n（1）光栅的基本参数\n\n①光栅常量：光栅的每一条透光部分宽度为 a，不透光部分宽度为 b。a＋b＝d 就是\n光栅常量，它是光栅的空间周期性的表示。\n\n②以 N 表示光栅的总缝数。\n\n（2）光栅方程\n", "图 23-3 光栅的多光束\n\n各缝共形成 N 个间距都是 d 的同相的子波波源沿每一方向都发出频率相同、振幅相同\n的光波。它们叠加就成了多光束的干涉。在衍射角为θ时，光栅上从上到下，相邻两缝\n发出的光到达屏 H 上 P 点时的光程差都是相等的。由上图可知，这一光程差等于\ndsinθ。\n\n\n\n\n由振动的叠加规律可知，当θ满足\n\n\n\n时，所有的缝发的光到达 P 点时都将是同相的。它们将发生相长干涉。上式即为光栅\n方程。\n\n注：①P 点的合振幅应是来自一条缝的光的振幅的 N 倍，合光强将是来自一条缝的光\n强的 N2 倍。\n\n②和明条纹相应的光强的极大值叫主极大，光栅方程则决定主极大位置。\n\n③光栅的缝很多，使主极大明条纹变得很窄。\n\n3．光谱线\n\n多光束干涉的结果：在几乎黑暗的背景上出现了一系列又细又亮的明条纹，光栅总缝\n数 N 越大，所形成的明条纹也越细越亮。这样的明条纹就是光谱线。这一结果的光强\n\n\n\n\n分布曲线如图 23-4（a）所示。\n", "图 23-4 光栅衍射的光强分布\n\n（a）多光束干涉的光强分布；（b）单缝衍射的光强分布；（c）光栅衍射的总光强分\n布\n\n4．考虑衍射的影响\n\n（1）衍射现象的影响\n\n每条缝发的光由于衍射，在不同的θ的方向的强度是不同的，其强度分布如图 23-4（b）\n所示。不同θ方向的衍射光相干叠加形成的各主极大要受单缝衍射的调制。\n\n（2）衍射光对主极大的影响\n\n衍射光强大的方向的主极大的光强也大；衍射光强小的方向的主极大光强也小。\n\n（3）总光强分布\n\n多光束干涉和单缝衍射共同决定的光栅衍射的总光强分布如图 23-4（c）所示。\n\n5．缺级现象\n\n（1）缺级现象产生的原因\n\n由于单缝衍射的光强分布在某些θ值时可能为零，所以，如果对应于这些θ值按多光束\n干涉出现某些级的主极大时，这些主极大将消失。缺级现象就是指这种衍射调制的特\n殊结果。\n\n（2）求解所缺级次\n\n所缺的级次由光栅常数 d 与缝宽 a 的比值决定。因为主极大满足式光栅方程，而衍射\n\n\n\n极小（为零）满足\n", "如果某一θ角同时满足这两个方程。则 k 级主极大缺级。可得\n\n\n\n6．光栅衍射的光强分布\n\n\n\n\n（1）光栅衍射的强度分布公式\n\n\n\n其中 I10 是每一条缝衍射的中央明纹的极大强度。    ，\n\n（2）多光束干涉因子\n\n①（sinN ／sin ）2 称为多光束干涉因子，它的极大值出现在\n\n\n\n\n亦即\n\n\n\n②虽然 sinN ＝0 而且 sin ＝0，但二者的比值为 N，而总光强就是单独一个缝产生的\n光强的 N2 倍。这就是出现主极大的情况，而上式也就是光栅方程式。\n\n（3）单缝衍射因子\n\n（sinβ/β）2 称为单缝衍射因子，它对光栅衍射的影响就如图 23-4（b）所示。\n\n六、光栅光谱\n\n1．光栅光谱的分光作用\n\n根据光栅方程可知，如果是复色光入射，则由于各成分色光的λ不同，除中央零级条纹\n外，各成分色光的其他同级明条纹将在不同的衍射角出现。同级的不同颜色的明条纹\n将按波长顺序排列成光栅光谱，这就是光栅的分光作用。\n\n2．分析光栅的分辨本领的影响因素\n", "图 23-5 说明光栅分辨本领用图\n\n（a）δθ＜Δθ，不能分辨；（b）δθ＝△θ，恰能分辨；（c）δθ＞△θ，能分辨\n\n（1）角间隔\n\n角间隔δθ取决于光栅把不同波长的光分开的本领。对光栅方程两边微分，可求得波长\n\n\n\n差为δλ的两条 k 级谱线的角间距为\n\n\n\n（2）半角宽\n\n\n\n\nk 级主极大的半角宽就是△θ，它满足\n\n\n\n\n由此可得 k 级谱线半角宽为\n\n\n\n（3）光栅的分辨本领\n\n\n\n\n①刚能分辨时，δθ＝Δθ，即\n\n\n\n②光栅的分辨本领 R 定义为\n", "③说明\n\na．一个光栅能分开的两个波长的波长差δλ越小，该光栅的分辨本领越大；\n\nb．光栅的分辨本领与级次成正比，特别是与光栅的总缝数成正比。\n\n七、光盘及其录音与放音\n\n１．录音\n\nCD 唱片是在以透明塑料为基片的圆盘上刻上螺旋形音轨再敷以硬树脂保护层而制成的。\n制作过程分为四个步骤：\n\n（１）取样\n\n（２）量化\n\n（３）编码\n\n（４）光刻\n\n２．放音\n\n（1）放音过程\n\n半导体激光器沿唱片径向向外移动，它发出的光束焦聚到音轨上，然后反射回激光器，\n再经光电转换装置转换成声音信号放出声音。\n\n（2）反射激光束能拾取二进位数码 0 和 1 是靠光的干涉现象\n\n３．播音失真处理（光的衍射）\n\n（1）装置\n\n为了保证激光束始终精确地沿音轨扫过，在激光光路上装一块光栅，该光栅使透过的\n激光束的中央主极大对准音轨，而其两侧的第一级主极大对准两条音轨间的平坦部分，\n它们的反射光分别进入各自的检测器。\n\n（2）处理原理\n\n①中央主极大正好瞄准音轨照射而放音正常时，两侧的第一级主极大反射光强度一样。\n\n②中央极大偏离音轨，其两侧的第一级主极大之一将落入音轨而使其反射光强度减弱，\n这一变化将回馈入伺服电路使之驱动相应机构把中央主极大再移回正确位置。\n\n八、X 射线衍射\n", "1.X 射线的产生\n\n下图为 X 射线管的结构示意图。G 是一抽成真空的玻璃泡，其中密封有电极 K 和 A。\nK 是发射电子的热阴极，A 是阳极。两极间加数万伏高电压，阴极发射的电子，在强\n电场作用下加速，高速电子撞击阳极（靶）时，就从阳极发出 X 射线。\n\n\n\n\n图 23-6 X 射线管结构示意图\n\n2.X 射线的性质\n\n（１）人眼看不见，具有很强的穿透能力。\n\n（２）X 射线是一种波长很短的电磁波，波长在 0.01nm 到 10nm 之间。\n\n3．研究 X 射线在晶体表面上反射时的干涉\n\n（1）晶体衍射原理简述\n\nX 射线照射晶体时，晶体中每一个微粒都是发射子波的衍射中心，向各个方向发射子\n波，这些子波相干叠加，就形成衍射图样。\n\n（2）布拉格公式\n\n晶体由一系列平行平面组成，各晶面间距离称为晶面间距，用 d 表示，如图 23-7 所\n示。当一束 X 光以掠射角 入射到晶面上时，在符合反射定律的方向上可以得到强度最\n大的射线。但由于各个晶面上衍射中心发出的子波的干涉，这一强度也随掠射角的改\n变而改变。\n\n\n\n\n由图 23-7 可知，相邻两个晶面反射的两条光线干涉加强的条件为\n\n\n\n此式为布拉格公式。\n\n注：①同一块晶体的空间点阵，从不同方向看去，可以看到粒子形成取向不相同，间\n距也各不相同的许多晶面族。\n\n②当 X 射线入射到晶体表面上时，对于不同的晶面族，掠射角 不同，晶面间距 d 也\n不同。\n", "图 23-7 布拉格公式导出图示\n", "23.2 课后习题详解\n\n23.1 有一单缝，缝宽 a＝0.10 mm，在缝后放一焦距为 50 cm 的会聚透镜，用波长\n      的平行光垂直照射单缝，试求位于透镜焦平面处屏上中央明纹的宽度。\n\n解：\n\n\n\n\n23.2 用波长  的激光垂直照射单缝时，其夫琅禾费衍射图样的第 1 极小与单缝法\n线的夹角为 5°，试求该缝的缝宽。\n\n\n\n\n解：由于    所以\n\n\n\n\n23.3 一单色平行光垂直入射一单缝，其衍射第 3 级明纹位置恰与波长为 600 nm 的单\n色光垂直入射该缝时衍射的第 2 级明纹位置重合，试求该单色光波长。\n\n解：明纹位置近似地由        确定，所以有\n\n\n\n\n23.4 波长为 20 m 的海面波垂直进入宽 50 m 的港口。在港内海面上衍射波的中央波\n束的角宽度是多少？\n\n\n\n\n解：由于    ，所以中央波束的角宽度为\n\n\n\n23.5 用肉眼观察星体时，星光通过瞳孔的衍射在视网膜上形成一个小亮斑。\n\n（1）瞳孔最大直径为 7.0 mm，入射光波长为 550 nm。星体在视网膜上的像的角宽度\n多大？\n\n（2）瞳孔到视网膜的距离为 23 mm。视网膜上星体的像的直径多大？\n", "（3）视网膜中央小凹（直径 0.25 mm）中的柱状感光细胞每平方毫米约     个。星体\n的像照亮了几个这样的细胞？\n\n\n\n\n解：（1）角宽度\n\n\n\n\n（2）像的直径\n\n\n\n\n（3）细胞数目\n\n\n\n23.6 有一种利用太阳能的设想是在 3.5×104 km 的高空放置一块大的太阳能电池板，\n把它收集到的太阳能用微波形式传回地球。设所用微波波长为 10 cm，而发射微波的\n抛物天线的直径为 1.5 km。此天线发射的微波的中央波束的角宽度是多少？在地球表\n面它所覆盖的面积的直径多大？\n\n\n\n\n解：由于      ，所以天线发射的中央波束的角宽度为\n\n\n\n\n如图 23-1 所示微波在地面覆盖的圆面积的直径为\n", "图 23-1\n\n23.7 解释为什么在有雾的夜晚可以看到月亮周围有一个光圈，而且这光圈常发红色。\n如果月亮周围的光圈的角直径是 5°，试估算，大气中水珠的直径的大小。紫光波长按\n450 nm 计。\n\n解：月亮发的光经微小水滴衍射形成衍射光盘，月亮中央附近为白色（月光本色）。\n周边各彩色由紫到红出现极小。紫色出现极小时，就显出了红色光圈。再外其他色光\n强度极小处，所显露的色光强度也较弱，就很暗淡了。\n\n红色光圈角直径 由紫色光第一级极小衍射角θ1 决定，为\n\n\n\n\n由此得水珠直径\n\n\n\n23.8 在迎面驶来的汽车上，两盏前灯相距 120 cm。试问汽车离人多远的地方，眼睛\n恰能分辨这两盏前灯？设夜间人眼瞳孔直径为 5.0 mm，入射光波长为 550 nm，而且\n仅考虑人眼瞳孔的衍射效应。\n\n\n\n\n解：由      可得\n\n\n\n\n23.9 据说间谍卫星上的照相机能清楚识别地面上汽车的牌照号码。\n\n（1）如果需要识别的牌照上的字画间的距离为 5 cm，在 160 km 高空的卫星上的照\n相机的角分辨率应多大？\n\n（2）此照相机的孔径需要多大？光的波长按 500 nm 计。\n", "解：（1）角分辨率应为\n\n\n\n\n（2）照相机孔径应为\n\n\n\n23.10 美国波多黎各阿里西玻谷地的无线电天文望远镜（教材图 23.39）的“物镜’’镜面\n孔径为 300 m，曲率半径也是 300m。它工作的最短波长是 4 cm。对于此波长，这台\n望远镜的角分辨率是多少？\n\n解：\n\n23.11 为了提高无线电天文望远镜的分辨率，使用相距很远（可达 104km）的两台望\n远镜。这两台望远镜同时各自把无线电信号记录在磁带上，然后拿到一起用电子技术\n进行叠加分析（这需要特别精确的原子钟来标记记录信号的时刻）。设这样两台望远\n镜相距 104km，而所用无线电波波长在厘米波段，这种“特长基线干涉法’’所能达到的\n角分辨率多大？\n\n\n\n\n解：按双缝干涉条纹满足瑞利条件估算。取      ，则\n\n\n\n23.12 大熊星座 星（教材图 23.40）实际上是一对双星。它的两颗星的角距离是\n（[角]秒），试问望远镜物镜的直径至少要多大才能把这两颗星分辨开来？使用的光\n的波长按 550 nm 计。\n\n\n\n\n解：该两颗星的最小分辨角就是 ，由最小分辨角公式可得望远镜的直径最小应为\n\n\n\n23.13 一双缝，缝间距 ，缝宽 a＝0.02 mm，用波长   的平行单色光垂直入射\n该双缝，双缝后放一焦距为 50 cm 的透镜，试求：\n\n（1）透镜焦平面处屏上干涉条纹的间距；\n", "（2）单缝衍射中央亮纹的宽度；\n\n（3）单缝衍射的中央包线内有多少条干涉的主极大。\n\n\n\n\n解：（1）干涉条纹的间距\n\n\n\n\n（2）单缝衍射中央亮纹宽度为\n\n\n\n\n（3）中央亮纹内干涉主极大的数目\n\n\n\n23.14 一光栅，宽 2.0 cm，共有 6000 条缝。今用钠黄光垂直入射，问在哪些角位置\n出现主极大？\n\n解：由光栅方程可得出现主极大的角位置为\n\n\n\n\n由于   ，所以取     相应的角位置值为\n\n\n\n\n23.15 某单色光垂直入射到每厘米有 6000 条刻痕的光栅上，其第 1 级谱线的角位置\n为 20°，试求该单色光波长。它的第 2 级谱线在何处？\n\n解：\n", "23.16 试根据图 23-2 所示光谱图，估算所用光栅的光栅常量和每条缝的宽度。\n\n\n\n图 23-2\n\n解：以 Hα的第 2 级谱线为例，\n\n光栅常量为\n\nd＝kλ/sinθ＝2×656.3×10 9/sin41°＝2.0×10 6\n                     －              －\n\n\n\n\n由于主极大第 3 级缺级，所以缝宽为\n\n\n\n23.17 一光源发射的红双线在波长  处，两条谱线的波长差   。今有一光栅\n可以在第 1 级中把这两条谱线分辨出来，试求该光栅所需的最小刻线总数。\n\n解：由       可得最小刻线总数为\n\n\n\n\n23.18 北京天文台的米波综合孔径射电望远镜由设置在东西方向上的一列共 28 个抛物\n面组成（教材图 23.41）。这些天线用等长的电缆连到同一个接收器上（这样各电缆\n对各天线接收的电磁波信号不会产生附加的相差），接收由空间射电源发射的 232\nMHz 的电磁波。工作时各天线的作用等效于间距为 6 m，总数为 192 个天线的一维天\n线阵列。接收器接收到的从正天顶上的一颗射电源发来的电磁波将产生极大强度还是\n极小强度？在正天顶东方多大角度的射电源发来的电磁波将产生第一级极小强度？又\n在正天顶东方多大角度的射电源发来的电磁波将产生下一级极大强度？\n\n解：从正天顶的射电源发来的电磁波到达各天线时同相，所以产生极大强度。\n\n极小方位由          决定，令 m＝1 得产生第一级极小的射电源的方位为偏东\n", "极大方位由         决定,令 m＝1 得产生下一级极大的射电源的方位为偏东\n\n\n\n23.19 在如教材图 23.30 所示的 CD 播放器内的伺服机构内，所用激光的波长是 780\nnm，并要求其衍射光的第一级主极大在音轨两侧都偏离音轨中线 0.400μm。如果所用\n光栅每毫米有 74 条缝，它应该安装在盘的下方多远处？\n\n解：已知光栅常量          ，偏离距离       以 h 表示光栅离盘的距离，则由光栅方\n\n\n\n程        可得\n\n\n\n23.20 在图 23-3 中，若 ，入射的 X 射线包含有从 0.095 nm 到 0.130 nm 这一波带\n中的各种波长。已知晶格常数 d＝0.275 nm，问是否会有干涉加强的衍射 X 射线产\n生？如果有，这种 X 射线的波长如何？\n\n\n\n\n图 23-3\n\n\n\n\n解：由布拉格公式         可得干涉加强的可能 X 射线波长为\n\n\n\n\n在所给波长范围内能干涉加强的波长为\n", "23.21 1927 年戴维孙和革末用电子束射到镍晶体上的衍射（散射）实验证实了电子的\n*\n\n\n波动性。实验中电子束垂直入射到晶面上。他们在         的方向测得了衍射电子流的极\n大强度（图 23-4）。已知晶面上原子间距为 d＝0.215 nm，求与入射电子束相应的电\n子波波长。\n\n\n\n\n图 23-4\n\n解：如图 23-4 所示，相邻两镍原子散射的电子波的波程差为    。由叠加加强的条件\n可得\n", "23.3 名校考研真题详解\n\n一、选择题\n\n1．某元素的特征光谱中含有波长分别为λ1＝450nm 和λ2＝750nm（1nm＝10 9m）的\n                                           －\n\n\n\n光谱线。在光栅光谱中，这两种波长的谱线有重叠现象，重叠处λ2 的谱线的级数将是\n（  ）。[华南理工大学 2011 研]\n\nA．2，3，4，5．．．．．．\n\nB．2，5，8，11．．．．．．\n\nC．2，4，6，8．．．．．．\n\nD．3，6，9，12．．．．．．\n\n【答案】D\n\n【解析】设 、 的衍射明条纹级次分别为 、 。光栅方程为：\n\n     ，要使两不同波长的光谱重合，就是要求衍射角 相同，即\n\n需要满足：   ，带入数值得：       ，所以当 取 5 的倍数， 取 3 的倍数时两波\n长的光谱重合。\n\n2．一单色平行光束垂直照射在宽度为 1.0mm 的单缝上，在缝后放一焦距为 2.0m 的\n会聚透镜。已知位于透镜后焦平面处屏幕上中央明纹的宽度为 2.0mm 则入射光波长约\n为（ ）。[北京邮电大学 2010 研]\n\nA．100nm\n\nB．400nm\n\nC．500nm\n\nD．600nm\n\n【答案】C\n\n\n\n\n【解析】中央明纹的宽度是指      的两个暗纹间的距离，产生暗纹的条件为：\n", "所以中央明文的宽度为              ，求得：\n\n\n\n3．一束平行单色光垂直入射在光栅上，当光栅常数（a＋b）为下列哪种情况时（a 代\n表每条缝的宽度），k＝3、6、9 等级次的主极大均不出现?（ ）。[华南理工大学\n2009 研]\n\nA．a＋b＝2a\n\nB．a＋b＝3a\n\nC．a＋b＝4a\n\nA．a＋b＝6a\n\n【答案】B\n\n【解析】此为缺级现象，即 的某些值满足光栅方程的主明纹条件，而又满足单缝衍射\n的暗纹条件，这些主明纹将消失。即 同时满足\n\n\n\n\n由题意 k＝3、6、9 等级次的主极大均不出现即缺级，即\n\n\n\n\n4．波长在 至   范围内的复色平行光垂直照射到一光栅上。如要求光栅的第二\n级光谱和第三级光谱不重叠，则 最大为（  ）。[电子科技大学 2006 研]\n\nA．2   B．3   C．0.5 C．4\n\n【答案】C\n\n\n\n二、填空题\n\n1．如图 23-1 所示，波长为λ＝480.0nm 的平行光垂直照射到宽度为 a＝0.40mm 的单\n缝上，单缝后透镜的焦距为 f＝60cm，当单缝两边缘点 A、B 射向 P 点的两条光线在\nP 点的相位差为π时，P 点离透镜焦点 O 的距离等于______。[华南理工大学 2010 研]\n", "图 23-1\n\n【答案】0.36mm\n\n【解析】单缝衍射的光程差公式为：        。\n\n相位差公式为：       。联立这两式可以解得：\n\n\n\n2．在单缝夫琅禾费衍射实验中，波长为λ的单色光垂直入射在宽度 a＝5λ的单缝上，\n对应于衍射角 的方向上若单缝处波面恰好可分成 5 个半波带，则衍射角 ＝______。\n[华南理工大学 2009 研]\n\n【答案】\n\n\n\n\n【解析】由单缝的夫琅禾费衍射实验知识并由题意可知:\n\n\n\n\n3．用   的平行光束，垂直照射到一单缝上，在距单缝 2m 远的屏上观察夫琅禾费\n衍射图样，测得第二级暗纹的衔射角为 ，则单缝的宽度 ＝______。单缝可分为 7 个\n“半波带”的衔射角为______。[南京航空航天大学 2007 研]\n\n【答案】2400mm；\n\n4.He-Ne 激光器发出        的平行光束，垂直照射到一单缝上，在距单缝 3m\n远的屏上观察大琅不费衍射图样，测得两个第二级暗纹间的距离是 10cm，则单缝的\n宽度 a＝______。[南京航空航天大学 2006 研]\n\n【答案】\n\n\n\n三、计算题\n\n1．用波长为      的钠黄光垂直入射在每毫米有 500 条缝的光栅上，求第一级\n主极大的衍射角。[宁波大学 2009 研]\n", "解：可知          。第一级衍射主极大：          。\n\n所以有：       。因此有：        。\n\n\n\n2．波长为 480nm 的单色平行光垂直照射一双缝，两封宽度均为 a＝0.080mm，缝间\n距 d＝0.040mm，紧靠缝后放置焦距 f＝2.0m 的透镜，观察屏置于透镜焦平面处。求：\n\n（1）在屏上单缝衍射的中央亮纹范围内，双缝干涉亮纹的数目。\n\n（2）双缝干涉条纹的间距Δx。[浙江大学 2007 研]\n\n解：（1）谱线缺级，则：\n\n即单缝衍射第±1 级暗级恰是光栅衍射主极大±1 级所在处，所以在单缝衍射中央明纹\n级数为 ，±1，±2，±3，±4，共 9 条双缝干涉亮纹。\n\n（2）条纹间距：\n\n\n\n3．用钠光（ ＝589.3nm）垂直照射到某光栅上，测得第三级光谱的衍射角为 60°。\n\n（1）若换用另一光源测得其第二级光谱的衍射角为 30°，求后一光源发光的波长。\n\n（2）若以白光（400nm～760nm）照射在该光栅上，求其第二级光谱的张角。（1nm\n＝10 9m）\n  －\n\n\n\n\n[南京航空航天大学 2008 研]\n\n解：（1）第三级光程差：            ，   。即：\n\n      ，\n\n同理，第二级光程差：          ，\n\n于是：\n\n（2）由（1）解得：\n\n\n\n\n最短、最长波长的第二级衍射角分别为：\n", "则白光第二级衍射角的张角为：\n\n\n\n\n4．设光栅平面和透镜都与屏幕平行，在平面透射光栅上每厘米都有 5000 条刻线，用\n它来观察波长为   的光谱，光栅上不透光缝宽度与透光缝宽度之比为 2∶1，求：\n\n（1）当光线垂直入射到光栅上时，能看到的光谱线的级数和条纹数是多少？\n\n（2）当光线以 的入射角（入射线与光栅平面的法线的夹角）斜入射到光栅上时，能\n看到的光谱线的最高级数 是多少？（   ）[南京航空航天大学 2006 研]\n\n解：（1）光栅常数为：               。由     知，能看到的光谱线的最高级次为\n\n       ，取   。\n\n由题意知，       ，       ，即第二级缺级。故能看到的光谱线的级次为：        ，共\n5 条明条纹。\n\n\n\n\n（2）斜入射：             。得：\n\n\n\n取     ，即能看到的光谱线的最高级次为第 5 级。\n\n\n\n5．设有一光栅，当白光垂直照射时，波长λ＝720nm 的红光在衍射角 ＝30°的方向上\n不存在可见光（400nm~760nm）谱线的其他主极大。求该光栅的：（1）光栅常数；\n（2）总缝数；（3）最小缝宽。[浙江大学 2006 研]\n\n解：\n\n                。\n\n（1）\n\n（2）     ，           ；          。所以对应   的波长在该处出现主极大。\n", "（3）当    时，在该处出现缺级，                  。\n\n\n\n6．有一衍射光栅，光栅常数   mm，缝宽  mm，今用波长 ＝500nm 的单\n色光垂直入射该光栅。问：最多能观察到多少条亮纹。[厦门大学 2006 研]\n\n解：由光程差         ，得：     ＝8，即最多可观察第 8 级主极大。\n\n满足以下的主极大缺级：\n\n得：           ，即第 3 级、第 6 级缺级。\n\n所以即最多可观察到的亮条纹数：                 。\n\n\n\n7．波长  的单色光垂直入射在一光栅上，第二级明纹出现在            处，第三级为\n第一个缺级。求：\n\n（1）光栅常数。\n\n（2）通光狭缝的宽度 a。\n\n（3）屏上可观察到的明纹数及其级数。[南京理工大学 2005 研]\n\n解：（1）第二级明纹：\n\n又      ，得光栅常数：\n\n\n\n\n（2）第三级为第一个缺级，则：\n\n解得：\n\n因此：\n\n（3）由         ，得：\n\n故：\n\n考虑缺级：\n\n故      缺级。\n", "所以，可观察到         ，共 9 条明纹。\n\n\n\n8．如图 23-2 所示光栅模型，它可视为二维阵列的相干点源。\n\n（1）分析 xz 平面内的夫琅和费衍射主极大的条件。\n\n（2）对于单色入射波长，且          ，试列出可能存在的全部主极大。[南京大学\n\n\n\n\n2005 研]\n\n\n\n图 23-2\n\n\n\n\n解：（1）夫琅和费衍射主极大的条件为：\n\n\n\n（2）       ，故   ，即：\n\n    ，\n\n于是：\n\n\n\n\n得到所有可能的主极大为：\n\n\n\n对应的角度分别为 0°，±6°52＇，±53°8＇，±90°。\n\n\n\n9．如图 23-3 所示，有三条平行狭缝，缝宽皆为 a，缝距分别为 d 和 2d。试导出正入\n射时其夫琅禾费衍射强度公式。[山东大学研]\n", "图 23-3\n\n\n\n\n解：x 向振幅：         ；y 向振幅：   。\n\n\n\n\n时，单缝在屏上生成的光强：\n\n\n\n式中，      ，   。\n", "第 24 章   光的偏振\n\n24.1 复习笔记\n\n一、光的偏振状态\n\n光就其偏振状态可以分为三类：非偏振光、完全偏振光（简称偏振光）和部分偏振光。\n\n1．非偏振光\n\n（1）非偏振光定义\n\n非偏振光在垂直于其传播方向的平面内，沿各方向振动的光矢量都有，即光矢量的分\n布各向均匀，而且各方向光振动的振幅都相同。这种光又称自然光。\n\n（2）图示方法\n\n常用两个相互独立而且垂直的振幅相等的光振动来表示自然光．\n\n（3）普通光源发的光都是非偏振光的原因\n\n在普通光源中有大量原子或分子在发光，各个原子或分子各次发出的光的波列不仅初\n相互不相关，而且光振动的方向也彼此互不相关而随机分布。\n\n2．完全偏振光\n\n（1）线偏振光\n\n①定义\n\n如果在垂直于其传播方向的平面内，光矢量 E 只沿一个固定的方向振动，这种光就是\n一种完全偏振光。\n\n②振动面定义\n\n振动面是指线偏振光的光矢量方向和光的传播方向构成的平面（图 24-1（a））。\n\n③图示方法\n\n图 24-1（b）是线偏振光的图示方法，短线表示光矢量在纸面内，点子表示光矢量与\n\n\n\n\n纸面垂直。\n", "图 24-1 线偏振光及其图示法\n\n（2）椭圆偏振光\n\n①定义\n\n椭圆偏振光（包括圆偏振光）的光矢量 E 在沿着光的传播方向前进的同时，还绕着传\n播方向均匀转动。\n\na．如果光矢量的大小不断改变，使其端点描绘出一个椭圆，这种光就是椭圆偏振光。\n\nb．如果光矢量的大小保持不变，这种光就成了圆偏振光。\n\n②左旋光和右旋光\n\n根据光矢量旋转的方向不同，这种偏振光有左旋光和右旋光的区别。图 24-2 画出了某\n\n\n\n\n一时刻的左旋偏振光在半波长的长度内光矢量沿传播方向（由 c 表示）改变的情形。\n\n\n\n图 24-2 左旋偏振光中光矢量旋转示意图\n\n③椭圆偏振光可以看成是线偏振光的合成\n\n椭圆偏振光可以看成是两个相互垂直而有一定相差的线偏振光的合成。如图 24-2 中的\n左旋圆偏振光就可以看成是分别沿 y 和 z 方向的振幅相等而 y 向振动的相位超前 z 向\n振动π／2 的两个同频率振动的合成。\n\n3．部分偏振光\n\n（1）描述\n\n一般部分偏振光都可看成是自然光和线偏振光的混合（图 24-3）。\n\n（2）自然界中的部分偏振光，\n\n仰头看到的“天光”和俯首看到的“湖光”就都是部分偏振光。\n\n（3）表示法\n", "图 24-3 部分偏振光及其表示法\n\n二、线偏振光的获得与检验\n\n1．线偏振光的获得\n\n（1）起偏器\n\n图 24-4 中画出了两个平行放置的偏振片（实用的光学线栅）P1 和 P2，它们的偏振化\n方向分别用它们上面的虚平行线表示。当自然光垂直入射 P1 时，只有平行于偏振化方\n向的光矢量才能透过，所以透过的光就变成了线偏振光。偏振片这样用来产生偏振光\n时，把它称为起偏器。\n\n（2）光强变化\n\n由于自然光中光矢量对称均匀，所以将 P1 绕光的传播方向慢慢转动时，透过 P1 的光强\n不随 P1 的转动而变化，但它只有入射光强的一半。\n\n2．消光\n\n使透过 P1 形成的线偏振光入射于偏振片 P2，这时如果将 P2 绕光的传播方向慢慢转动，\n则因为只有平行于 P2 偏振化方向的光振动才允许通过，透过 P2 的光强将随 P2 的转动\n而变化。\n\n（1）当 P2 的偏振化方向平行于入射光的光矢量方向时，光强最强。\n\n（2）当 P2 的偏振化方向垂直于入射光的光矢量方向时，光强为零，称为消光。\n\n3．线偏振光的检验\n\n将 P2 旋转一周时，透射光光强出现两次最强，两次消光。这种情况只有在入射到 P2 上\n的光是线偏振光时才会发生，因而这也就成为识别线偏振光的依据。偏振片这样用来\n\n\n\n\n检验光的偏振状态时，把它称为检偏器。\n\n\n\n图 24-4 偏振片的应用\n\n4．马吕斯定律\n", "图 24-5 马吕斯定律用图\n\n以 A0 表示线偏振光的光矢量的振幅，当入射的线偏振光的光矢量振动方向与检偏器的\n偏振化方向成α角时（图 24-5），透过检偏器的光矢量振幅 A＝A0cosα。因此，以 I0 表\n示入射线偏振光的光强，则透过检偏器后的光强 I 为\n\n\n\n\n这一公式称为马吕斯定律。\n\n三、反射和折射时光的偏振\n\n1．反射和折射时光的偏振变化情况\n\n自然光在两种各向同性介电质的分界面上反射和折射时，偏振状态要发生变化。一般\n情况下，反射光和折射光是部分偏振光。\n\n（1）在反射光中垂直于入射面的光振动多于平行振动；\n\n（2）在折射光中平行于入射面的光振动多于垂直振动。\n\n2．布儒斯特角定律\n\n（1）布儒斯特角\n\n当入射角等于某一特定值 ib 时，反射光是光振动垂直于入射面的线偏振光（图 24-6）。\n\n\n\n\n这个特定的入射角 ib 称为起偏振角或称为布儒斯特角。\n\n\n\n图 24-6 起偏振角\n\n（2）布儒斯特定律\n\n当光线以起偏振角入射时，反射光和折射光的传播方向相互垂直，即            ，求得：\n", "式中，n21＝n2/n1，是媒质 2 对媒质 1 的相对折射率。上式称为布儒斯特定律。\n\n3．增强反射光的强度和折射光的偏振化程度的方法\n\n（1）反射光与折射光的光强较弱\n\n当自然光以起偏振角 ib 入射时\n\n①由于反射光中只有垂直于入射面的光振动，所以入射光中平行于入射面的光振动全\n部被折射。\n\n②又由于垂直于入射面的光振动也大部分被折射，而反射的仅是其中的一部分。\n\n所以，反射光虽然是完全偏振的，但光强较弱。折射光是部分偏振的，光强却很强。\n\n（2）增强反射光的强度和折射光的偏振化程度的方法\n\n把许多相互平行的玻璃片装在一起，自然光以布儒斯特角入射玻璃片堆时，光在各层\n玻璃面上反射和折射，这样就可以使反射光的光强得到加强，同时折射光中的垂直分\n量也因多次被反射而减小。当玻璃片足够多时，透射光就接近完全偏振光了，而且透\n射偏振光的振动面和反射偏振光的振动面相互垂直。\n\n四、由散射引起的光的偏振\n\n1．光的散射定义\n\n一束光射到一个微粒或分子上，就会使其中的电子在光束内的电场矢量的作用下振动。\n这振动中的电子会向其周围四面八方发射同频率的电磁波，即光。这种现象称为光的\n散射。\n\n2．散射光的状态（偏振态、方向和光强）\n\n（1）偏振态\n\n分子中的一个电子振动时发出的光是偏振的；\n\n（2）振动方向\n\n它的光振动的方向垂直于光线的方向（横波），并和电子的振动方向在同一个平面内；\n\n（3）光强：向各方向的光的强度不同\n\n①在垂直于电子振动的方向，强度最大；\n\n②在沿电子振动的方向，强度为零。\n\n3．太阳光的散射\n\n（1）天空呈蓝色\n", "由于散射光的强度和光的频率的 4 次方成正比，所以太阳光中的蓝色光成分比红色光\n成分散射得更厉害些。因此，天空看起来是蓝色的。\n\n（2）朝阳夕阳呈红色\n\n在早晨或傍晚，太阳光沿地平线射来，在大气层中传播的距离较长，其中的蓝色成分\n大都散射掉了，进入人眼的光就主要是频率较低的红色光了，因此朝阳或夕阳看起来\n发红。\n\n五、双折射现象\n\n1．双折射现象定义\n\n一束光射入各向异性介质时（除立方系晶体，如岩盐外），折射光分成两束的现象称\n\n\n\n\n为双折射现象（图 24-7）。\n\n\n\n图 24-7 双折射现象\n\n2.o 光和 e 光\n\n当光垂直于晶体表面入射而产生双折射现象时，将晶体绕光的入射方向慢慢转动\n\n（1）按原方向传播的那一束光方向不变，遵守折射定律，这束光称为寻常光线，简称\no 光。\n\n（2）另一束光随着晶体的转动绕前一束光旋转，不遵守折射定律，该光束一般也不在\n入射面内。这束光称为非常光线，简称 e 光。\n\n（3）用检偏器检验的结果表明，o 光和 e 光都是线偏振光。\n\n3．晶体的一些光学性质\n\n（1）非常光线和寻常光线在晶体中的传播速度\n\n①双折射现象表明，非常光线在晶体内各个方向上的折射率不相等，因而非常光线在\n晶体内的传播速度是随方向的不同而改变的；\n\n②寻常光线在晶体中各个方向上的折射率以及传播速度都是相同的。\n\n（2）晶体的光轴\n", "在晶体内部存在着某些特殊的方向，光沿着这些特殊方向传播时，寻常光线和非常光\n线的折射率相等，光的传播速度也相等，因而光沿这些方向传播时，不发生双折射。\n晶体内部的这个特殊的方向称为晶体的光轴。\n\n注：光轴仅标志一定的方向，并不限于某一条特殊的直线。\n\n（3）单轴晶体和双轴晶体\n\n①只有一个光轴的晶体称为单轴晶体，方解石、石英、红宝石等是单轴晶体；\n\n②有两个光轴的晶体称为双轴晶体，云母、硫磺、蓝宝石等是双轴晶体。\n\n（4）o 波面和 e 面波\n\n假想在晶体内有一子波源 O，由于晶体的各向异性性质，从子波源发出两组惠更斯子\n波。\n\n①o 波面：球面波，各方向光速相等，相应于寻常光线；\n\n②e 波面：波面是旋转椭球面，各方向光速不等，相应于非常光线；\n\n说明：由于两种光线沿光轴方向的速度相等，所以两波面在光轴方向相切；在垂直于\n光轴的方向上，两光线传播速度相差最大。\n\n（5）晶体的主折射率\n\n①定义\n\n寻常光线的传播速度用 v0 表示，折射率用 n0 表示。非常光线在垂直于光轴方向上的传\n播速度用 ve 表示，折射率用 ne 表示。真空中光速用 c 表示，则有\n\nn0＝c/v0，ne＝c/ve\n\nn0 和 ne 称为晶体的主折射率，它们是晶体的两个重要光学参量。\n\n②正晶体和负晶体\n\na．正晶体：有些晶体 v0＞ve，亦即 n0＜ne，称为正晶体，如石英等。\n\nb．负晶体：有些晶体 v0＞ve，亦即 n0＞ne，称为负晶体，如方解石等。\n\n（6）光线的主平面\n\n①定义：在晶体中，某光线的传播方向和光轴方向所组成的平面是该光线的主平面。\n\n②寻常光线的光振动方向垂直于寻常光线的主平面；非常光线的光振动方向在其主平\n面内。\n", "③一般情况下，因为 e 光不一定在入射面内，所以 o 光、e 光的主平面并不重合。在\n特殊情况下，即当光轴在入射面内时，o 光、e 光的主平面以及入射面重合在一起。\n\n（7）应用惠更斯作图法确定单轴晶体中 o 光、e 光的传播方向\n\n方法如下：\n\n自然光入射到晶体上时，波阵面上的每一点都可作为子波源，向晶体内发出球面子波\n和椭球面子波。作所有各点所发子波的包络面，即得晶体中 o 光波面和 e 光波面，从\n入射点引向相应子波波面与光波面的切点的连线方向就是所求晶体中 o 光、e 光的传\n播方向。\n\n4．晶体的二向色性\n\n单轴晶体对寻常光线和非常光线的吸收性能一般是相同的。但也有一些晶体如电气石，\n吸收寻常光线的性能特别强。晶体对互相垂直的两个光振动有选择吸收的这种性能，\n称为二向色性。\n\n六、椭圆偏振光和圆偏振光\n\n1．椭圆偏振光和圆偏振光的获得\n\n（1）装置\n\n装置如图 24-8 所示。图中 P 为偏振片，C 为单轴晶片，与 P 平行放置，厚度为 d，主\n折射率为 no 和 ne，光轴（用平行的虚线表示）平行于晶面，与 P 的偏振化方向成夹角\nα。\n\n（2）椭圆偏振光\n\n用图 24-9 说明。单色自然光通过偏振片后，成为线偏振光，其振幅为 A，光振动方向\n与晶片光轴夹角为α。此线偏振光射入晶片后，产生双折射，o 光振动垂直于光轴，振\n幅为 Ao＝Asinα。e 光振动平行于光轴，振幅为 Ae＝Acosα。这种情况下，o 光、e 光\n\n\n\n在晶体中沿同一方向传播，但速度不同，可得两束光通过晶片后的相差为\n\n\n\n\n图 24-8 椭圆偏振光的产生\n", "图 24-9 线偏振光的分解\n\n这样的两束振动方向相互垂直而相差一定的光互相叠加，就形成椭圆偏振光。\n\n（3）正椭圆偏振光\n\n选择适当的晶片厚度 d 使得相差\n\n\n\n\n则通过晶片后的光为正椭圆偏振光。\n\n\n\n\n这时相应的光程差为\n\n\n\n\n而厚度\n\n\n\n（4）圆偏振光的获得\n\n如果再使α＝π／4，则 Ao＝Ae，通过晶片后的光将为圆偏振光。\n\n（5）四分之一波片\n\n使 o 光和 e 光的光程差等于λ/4 的晶片，称为四分之一波片。\n\n（6）二分之一波片\n\n当 o 光、e 光的相差为π，相应光程差为λ/2 的晶片称为二分之一波片。\n\n线偏振光通过二分之一波片后仍为线偏振光，但其振动面转了 2α角。α＝π／4 时，线\n偏振光的振动面旋转π／2。\n\n2．圆偏振光、自然光、椭圆偏振光和部分偏振光之间的区别\n", "（1）根本区别\n\n圆偏振光和自然光或者椭圆偏振光和部分偏振光之间的根本区别是相的关系不同。\n\n①圆偏振光和椭圆偏振光是由两个有确定相差的互相垂直的光振动合成的，合成光矢\n量作有规律的旋转。\n\n②自然光和部分偏振光不同振动面上的光振动是彼此独立的，它们的两个互相垂直的\n振动之间没有恒定的相差。\n\n（2）辨别方法\n\n在检偏器前加上一块四分之一波片。\n\n①如果是圆偏振光，通过四分之一波片后就变成线偏振光，再转动检偏器时就可观察\n到光强有变化，并出现最大光强和消光；\n\n②如果是自然光，通过四分之一波片后仍为自然光，转动检偏器时光强仍然没有变化；\n\n③检验椭圆偏振光时，要求四分之一波片的光轴方向平行于椭圆偏振光的长轴或短轴，\n这样椭圆偏振光通过四分之一波片后也变为线偏振光；\n\n④部分偏振光通过四分之一波片后仍然是部分偏振光。\n\n七、偏振光的干涉\n\n1．装置\n\n偏振光干涉的基本装置如图 24-10 所示。通常总是使 P2 与 P1 正交。\n\n2．相干偏振光的获得\n\n单色自然光垂直入射于偏振片 P1 后成为线偏振光，通过晶片后成为有一定相差但光振\n动相互垂直的两束光。这两束光射入 P2 时，只有沿 P2 的偏振化方向的光振动才能通过，\n\n\n\n\n于是就得到了两束相干的偏振光。\n\n\n\n图 24-10 偏振光干涉实验\n\n3．偏振光干涉的振幅矢量图\n", "图 24-11 偏振光干涉的振幅矢量图\n\n（1）偏振光振幅\n\n图 24-11 为通过 P1，C 和 P2 的光的振幅矢量图。这里 P1，P2 表示两正交偏振片的偏振\n化方向，C 表示晶片的光轴方向。A1 为入射晶片的线偏振光的振幅，Ao 和 Ae 为通过晶\n片后两束光的振幅，A2o 和 A2e 为通过 P2 后两束相干光的振幅。忽略吸收和其他损耗，\n\n\n\n\n由振幅矢量图可求得\n\n\n\n可见在 P1，P2 正交时 A2e＝A2o。\n\n\n\n\n（2）两相干偏振光总的相差\n\n\n\n上式中第一项是通过晶片时产生的相差，第二项是通过 P2 产生的附加相差。\n\n从振幅矢量图可见 A2o 和 A2e 的方向相反，因而附加相差π。这一附加相差和 P1，P2 的\n偏振化方向间的相对位置有关，在二者平行时没有附加相差。\n\n（3）在 P1 和 P2 正交情况下干涉加强和减弱的条件\n\n①干涉加强的条件是\n\n△φ＝2kπ，k＝1，2，…\n\n或者\n\n\n\n\n②干涉减弱的条件是\n\n△φ＝（2k＋1）π，k＝1，2，…\n", "或者\n\n（no－ne）d＝kλ\n\n（4）偏振光干涉的现象\n\n①晶片厚度均匀，当用单色自然光入射时，\n\na．干涉加强时，P2 后面的视场最明；\n\nb．干涉减弱时视场最暗，并无干涉条纹。\n\n②晶片厚度不均匀\n\n各处干涉情况不同，则视场中将出现干涉条纹。\n\n4．色偏振\n\n当白光入射时，干涉加强和减弱的条件因波长的不同而各不相同。所以当晶片的厚度\n一定时，视场将出现一定的色彩，这种现象称为色偏振。\n\n如果这时晶片各处厚度不同，则视场中将出现彩色条纹。\n\n八、人工双折射\n\n1．人工双折射定义\n\n有些本来是各向同性的非晶体和有些液体，在人为条件下，可以变成各向异性，因而\n产生的双折射现象称为人工双折射。\n\n2．应力双折射\n\n（1）应力双折射的产生\n\n塑料、玻璃等非晶体物质在机械力作用下产生变形时，就会获得各向异性的性质，和\n单轴晶体一样，可以产生双折射。\n\n（2）应力双折射的应用\n\n利用这种性质，在工程上可以制成各种机械零件的透明塑料模型，然后模拟零件的受\n力情况，分析偏振光干涉的色彩和条纹分布，条纹越密的地方，应力越集中。这种方\n法称为光弹性方法。\n\n3．克尔效应\n\n（1）克尔效应的定义\n\n非晶体或液体在强电场作用下产生的人工双折射。电场使分子定向排列，从而获得类\n似于晶体的各向异性性质，称为克尔效应。\n", "图 24-12 克尔效应\n\n（2）二次电光效应\n\n图 24-12 所示的实验装置中，P1，P2 为正交偏振片。克尔盒中盛有液体，并装有长为 l，\n间隔为 d 的平行板电极。加电场后，两极间液体获得单轴晶体的性质，其光轴方向沿\n电场方向。\n\n\n\n\n实验表明，折射率的差值正比于电场强度的平方，因此这一效应又称为二次电光效应。\n\n\n\n式中，k 称为克尔常数，视液体的种类而定，E 为电场强度。\n\n（3）光程差\n\n线偏振光通过液体时产生双折射，若两极间所加电压为 U，则通过液体后 o，e 光的光\n\n\n\n程差为\n\n\n\n光程差δ随 U 变化，透过 P2 的光强也随之变化，因此可以用电压对偏振光的光强进行\n调制。\n\n（4）克尔效应的应用\n\n克尔效应的产生和消失所需时间极短，约为 10 9s。因此可以做成几乎没有惯性的光断\n                        －\n\n\n\n续器。这些断续器已广泛用于高速摄影、激光通信和电视等装置中。\n\n（5）线性电光效应\n\n有些晶体，特别是压电晶体在加电场后也能改变其各向异性性质，其折射率的差值与\n所加电场强度成正比，所以称为线性电光效应，又称泡克尔斯（Pockels）效应。\n\n九、旋光现象\n\n1．旋光现象的定义\n\n旋光现象是指线偏振光通过物质时，其偏振面会发生旋转的现象。\n", "2．旋光率\n\n（1）晶体的旋光率\n\n当线偏振光沿光轴方向通过石英晶体时，其偏振面会旋转一个角度θ。角度θ和光线在\n晶体内通过的路程 l 成正比，即\n\n\n\n\n式中，α叫做石英的旋光率。不同晶体的旋光率不同，旋光率的数值还和光的波长有关。\n\n（2）液体的旋光率\n\n很多液体，如松节油、乳酸、糖的溶液也具有旋光性。线偏振光通过这些液体时，偏\n振面旋转的角度θ和光在液体中通过的路程 l 成正比，也和溶液的浓度 C 成正比，即\n\n\n\n\n式中，[α]称为液体或溶液的旋光率。\n\n3．左旋物质和右旋物质\n\n同一种旋光物质由于使光振面旋转的方向不同而分为左旋的和右旋的。迎着光线望去，\n光振动面沿顺时针方向旋转的称右旋物质，反之，称左旋物质。\n\n4．法拉第磁致旋光效应\n\n法拉第磁光效应是指线偏振光通过磁场时也会发生振动面旋转的现象。\n\n注意：\n\n（1）偏振面旋转的角度和光线通过介质的路径长度以及磁场的磁感应强度都成正比，\n而且因介质不同而不同。\n\n（2）和一般晶体的旋光性质明显不同，光线顺着和逆着磁场方向传播时，其旋光方向\n相反，这被称为磁致旋光的不可逆性。\n", "24.2 课后习题详解\n\n24.1 自然光通过两个偏振化方向间成 60°的偏振片，透射光光强为 I1。今在这两个偏\n振片之间再插入另一偏振片，它的偏振化方向与前两个偏振片均成 30°角，则透射光\n强为多少？\n\n解：设入射的自然光光强为 I0，则透过第一个偏振片后光强变为 I0/2。透过第 2 个偏\n\n\n\n\n振片后光强变为        由此得\n\n\n\n\n上述两偏振片间加入另一偏振片后，透过的光强变为\n\n\n\n\n24.2 自然光入射到两个互相重叠的偏振片上。如果透射光强为（1）透射光最大强度\n的三分之一，或（2）入射光强度的三分之一，则这两个偏振片的偏振化方向间的夹角\n是多少？\n\n解：（1）自然光入射，两偏振片同向时，透过光强最大，为 I0/2。当透射光强为\n\n\n\n（I0/2）/3 时，有\n\n\n\n\n两偏振片的偏振化方向夹角为\n\n\n\n（2）由于透射光强\n", "所以有\n\n\n\n\n24.3 两个偏振片 P1 和 P2 平行放置（图 24-1）。令一束强度为 I0 的自然光垂直射向 P1，\n*\n\n\n然后将 P2 绕入射线为轴转一角度θ，再绕竖直轴转一角度φ。这时透过 P2 的光强是多\n大？\n\n\n\n\n图 24-1\n\n解：如图 24-2 所示，以 y 方向表示光的传播方向，以 E1 表示透过 P1 后的光振动，方\n向沿 z 轴。以 OA 表示 P2 转动θ和φ后的通光方向，此方向在垂直于光传播方向的平面\n内与 E1 的夹角不再等于θ，而是α。透过 P2 的光矢量应是 E1 在 OA′（OA 在 xz 平面上\n\n\n\n\n的投影）方向的分量，由图可得\n\n\n\n\n透过 P2 的光强为\n", "图 24-2\n\n24.4 在图 24-3 所示的各种情况中，以非偏振光和偏振光入射于两种介质的分界面，\n图中 i0 为起偏振角，i i0，试画出折射光线和反射光线并用点和短线表示出它们的偏振\n状态。\n\n\n\n\n解：反射光线与折射光线如图 24-3 所示。\n\n\n\n图 24-3\n\n24.5 水的折射率为 1.33，玻璃的折射率为 1.50，当光由水中射向玻璃而反射时，起偏\n振角为多少？当光由玻璃中射向水而反射时，起偏振角又为多少？这两个起偏振角的\n数值间是什么关系？\n\n\n\n\n解：光由水中射向玻璃而反射时，起偏振角为\n\n\n\n\n光由玻璃中射向水而反射时，起偏振角为\n\n\n\n由于        ，所以      ，即二者互余。\n", "24.6 光在某两种介质界面上的临界角是 45°，它在界面同一侧的起偏振角是多少？\n\n\n\n\n解：临界角β与折射率的关系为      。在界面的同一侧的起偏振角为\n\n\n\n\n24.7 根据布儒斯特定律可以测定不透明介质的折射率。今测得釉质的起偏振角 ib＝58°，\n试求它的折射率。\n\n解：由      可得釉质折射率为\n\n\n\n\n24.8 已知从一池静水的表面反射出来的太阳光是线偏振光，此时，太阳在地平线上多\n大仰角处？\n\n解：此时，太阳光射向水面的入射角为              。太阳此时的仰角为\n\n\n\n\n24.9 用方解石切割成一个正三角形棱镜。光轴垂直于棱镜的正三角形截面，如图 24-4\n所示。自然光以入射角 i 入射时，e 光在棱镜内的折射线与棱镜底边平行，求入射角 i，\n\n\n\n\n并画出 o 光的传播方向和光矢量振动方向。\n\n\n\n图 24-4\n\n解：e 光的折射角为       。由于此 e 光在垂直于光轴的平面内，故有     。由\n此得\n\n\n\n\n以 ro 表示 o 光在棱镜内的折射角，则有   ，故\n", "o 光在棱镜的另一面的入射角为            。此 o 光射出时有      。由此得\n\n\n\no 光的光路如图 24-4 所示。\n\n\n\n24.10 棱镜 ABCD 由两个 45°的方解石棱镜组成（如图 24-5 所示），棱镜 ABD 的光\n轴平行于 AB，棱镜 BCD 的光轴垂直于图面。当自然光垂直于 AB 入射时，试在图中\n画出 o 光和 e 光的传播方向及光矢量振动方向。\n\n\n\n\n解：作图如图 24-5 所示。\n\n\n\n图 24-5\n\n24.11 在图 24-6 所示的装置中，P1，P2 为两个正交偏振片。C 为一四分之一波片，其\n*\n\n\n光轴与 P1 的偏振化方向间夹角为 60°。光强为 Ii 的单色自然光垂直入射于 P1。\n\n（1）试说明①，②，③各区光的偏振状态并在图上大致画出；\n\n\n\n\n（2）计算各区光强。\n\n\n\n图 24-6\n\n解：（1）如图 24-6 所示，P1 后为线偏振光，C 后为椭圆偏振光，P2 后为线偏振光。\n\n（2）P1 后的光强为 I1＝I1/2，光振动振幅为 A1（图 24-7），C 后 A1 分解为\n\n    ，二者相差π/2，其合振幅为 A2。由于\n", "所以\n\n\n\n通过 P2 的光振动的两个分振幅为\n\n\n\n\n     相差为   ，其合振幅为\n\n\n\n\n由此得\n\n\n\n\n图 24-7\n\n\n\n24.12 某晶体对波长 632.8 nm 的主折射率 。将它制成适用于该波长的四\n分之一波片，晶片至少要多厚？该四分之一波片的光轴方向如何？\n\n解：由于       ，所以\n\n\n\n\n光轴方向应与波片表面平行。\n", "24.13 假设石英的主折射率 no 和 ne 与波长无关。某块石英晶片，对 800 nm 波长的光\n*\n\n\n是四分之一波片。当波长为 400 nm 的线偏振光入射到该晶片上，且其光矢量振动方\n向与晶片光轴成 45°角时，透射光的偏振状态是怎样的？\n\n解：由于            ，所以对 800 nm（λ1）波长的光是四分之一波片的石英晶片，\n对 400 nm（λ2）波长的光就是二分之一波片。\n\n入射线偏振光对二分之一波片来说，由于其光振动方向与波片光轴成 45°角，所以两\n相互垂直的光振动分振幅相等而且同相。通过二分之一波片后，此二分振动相差为π，\n所以其合振动仍然是直线的，即透过的光仍是线偏振光，不过振动方向与入射线偏振\n光的振动方向垂直。\n\n\n\n24.14 1823 年尼科耳发明了一种用方解石做成的棱镜以获得线偏振光。这种“尼科耳\n*\n\n\n棱镜”由两块直角棱镜用加拿大胶（折射率为 1.55）粘合而成，其几何结构如图 24-8\n所示。试用计算证明当一束自然光沿平行于底面的方向入射后将分成两束，一束将在\n胶合面处发生全反射而被涂黑的底面吸收，另一束将透过加拿大胶而经过另一块棱镜\n射出。这两束光的偏振状态各如何？（参考教材表 24.1 的折射率数据。）\n\n\n\n\n图 24-8\n\n\n\n\n解：在入射面上光的入射角为 22°。由折射定律，o 光的折射角为\n\n\n\n\n此 o 光在加拿大胶的表面的入射角为\n\n\n\no 光在此表面的全反射临界角为\n", "由于   ，所以 o 光将在加拿大胶表面全反射。\n\n对于 e 光，进入棱镜后，到达加拿大胶表面时，由于加拿大胶的折射率大于 e 光的折\n射率（1.486），所以不会发生全反射而进入第二块方解石并最后射出。\n\n\n\n24.15 石英对波长为 396.8 nm 的光的右旋圆偏振光的折射率为 nR＝1.55810，左旋圆\n*\n\n\n偏振光的折射率为 nL＝1.55821。求石英对此波长的光的旋光率。\n\n解：\n\n\n\n24.16 在激光冷却技术中，用到一种“偏振梯度效应”。它是使强度和频率都相同但偏\n振方向相互垂直的两束激光相向传播，从而能在叠加区域周期性地产生各种不同的偏\n振态的光。设两束光分别沿＋x 和－x 方向传播，光振动方向分别沿 y 和 z 方向。已\n知在 x＝0 处的合成偏振态为线偏振态，光振动方向与 y 轴成 45°。试说明沿＋x 方向\n每经过λ/8 的距离处的偏振态，并画简图表示之。\n\n解：在原点为线偏振态，说明两束激光在此处是同相的。在 x＝λ/8 处，与原点处相比，\n沿＋x 方向的光的相位将落后π/4，而沿－x 方向的光的相位将超前π/4。因此前者比\n后者相位将落后π/2。合成结果将是右旋的（逆 x 轴望去）圆偏振光。同理可知在 x＝\nλ/4 处合成结果是线偏振的，与原点处振动方向垂直。在 x＝3λ/8 处合成结果是左旋\n圆偏振光。在 x＝λ/2 处合成结果与原点处一样，等等。各偏振态简示如图 24-9。\n\n\n\n\n图 24-9\n", "24.3 名校考研真题详解\n\n一、选择题\n\n1．三个偏振片 Pl、P2 与 P3 堆叠在一起，Pl 与 P2 的偏振化方向间的夹角为 30°，Pl 与 P3\n的偏振化方向相互垂直。强度为 的自然光垂直入射于偏振片 Pl，并依次通过偏振片 Pl、\nP2 与 P3，则通过三个偏振片后的光强为（        ）。[北京邮电大学 2010 研]\n\nA．I0／4\n\nB．3I0／8\n\nC．3I0／32\n\nD．I0／16\n\n【答案】C\n\n【解析】强度为 的自然光垂直入射于偏振片 Pl 后强度变为 ，则由马吕斯定律可知\n     得\n\n2．光线从折射率为 n1 的介质入射到折射率为 n2 的介质界面上反射时，反射光是完全\n偏振光，则入射角 io 满足的方程是（  ）。[电子科技大学 2006 研]\n\nA．\n\nB．\n\nC．\n\nD．\n\n【答案】C\n\n\n\n二、填空题\n\n1．光强为 I0 的自然光依次通过两个偏振片 P1 和 P2。若 P1 和 P2 的偏振化方向的夹角α\n＝30°，则透射偏振光的强度 I 是______。[华南理工大学 2010 研]\n\nA．I0／4\n\nB．\n", "C．\n\nD．I0／8\n\nE．3I0／8\n\n【答案】E\n\n【解析】自然光通过偏振片 后，光强变为        ，且偏振方向沿偏振片 的偏振方向；然\n后通过偏振片 时，光强则满足：                。\n\n\n\n2．两个偏振片堆叠在一起，其偏振化方向相互垂直，若一束强度为 IO 的线偏振光入射，\n其光矢量振动方向与第一偏振片偏振化方向夹角为π/4，则穿过第一偏振片后的光强\n为 ，穿过两个偏振片后的光强为 。[华南理工大学 2009 研]\n\n【答案】 ；0\n\n【解析】由马吕斯定律        可知:      ，\n\n\n\n3．光强为 I 的一束自然光，经过三个偏振片后，透射光强为 I/16，已知第一个偏振\n片和第三个偏振片的偏振化方向相互垂直，则第一个偏振片和第二个偏振片的偏振化\n方向夹角为______。[南京航空航天大学 2007 研]\n\n【答案】 或\n\n\n\n4．一束平行的自然光，以 角入射到平玻璃表面上，若反射光束是完全偏振的，则透\n射光束的折射角是______；玻璃的折射率为______。[南京航空航天大学 2006 研]\n\n【答案】 ；1.73\n\n\n\n三、计算题\n\n1（1）一强度为 I0 的自然光先后垂直穿过偏振化方向夹角为 60°的两偏振片 P1 和 P2，\n求 P2 出射光的强度。\n\n（2）若在 P1 和 P2 之间插入一个 1/4 波片，其光轴与 P1 和 P2 的偏振化方向夹角均为\n30°，则 P2 的出射光强度变为多少? [厦门大学 2011 研]\n", "解：（1）自然光经过 P1 偏振片后，光强减半，并且变成沿 P1 透振方向的线偏光。\n\n\n\n再经过 P2 偏振片，设出射光强为 I2，由马吕斯定律，\n\n\n\n（2）设 1/4 波片光轴方向沿 y 轴，P1 偏振片出射光波幅为 A1。经过波片后线偏光\n\n\n\n变为椭圆偏振光，如图 24-1 可得，\n\n\n\n\n经过波片后 o 光和 e 光相位相差 90°，故出射光电场分量可表示为\n\n\n\n再经过 P2 偏振片，椭圆偏光变成沿 P2 透振方向的线偏光，将 在 P2 方向做投影可以得\n\n\n\n到出射光的电场分量，\n\n\n\n\n可进一步约化为\n\n\n\n\n所以出射光的波幅为\n", "故出射光强为\n\n\n\n\n图 24-1\n\n2．一束自然光以起偏角        自某透明液体入射到玻璃表面上，若玻璃的折射率为\n1.56，求：\n\n（1）该液体的折射率。\n\n（2）折射角。[宁波大学 2009 研]\n\n\n\n\n解：（1）设该液体的折射率为 ，由布儒斯特定律得：\n\n\n\n可得：\n\n（2）折射角：\n\n\n\n3．当一束自然光以入射角 57°由空气投射到一块平板玻璃表面上时，反射光为完全偏\n振光，则此时光线的折射角为多大？[浙江大学 2008 研]\n\n解：由      可知，折射角为    。\n\n\n\n4．如图 24-2 所示，杨氏双孔干涉装置，当透振方向夹角为 的理想偏振片 、 移动\n时，屏上最大光强为 ，干涉条纹衬比度为 1，试求：插入 、 后屏上最大光强和干涉\n条纹衬比度各是多少？[山东大学研]\n", "图 24-2\n\n解：合成光强：\n\n\n\n\n最大光强：\n\n最小光强：\n\n干涉条纹衬比度：\n\n\n\n5．如图 24-3 所示，强度为 的单色自然光照明扬氏双孔装置，P 是理想偏振片（道振\n\n\n\n\n方向为 P），求屏幕Π上的光强分布和干涉条纹的衬比度。[山东大学研]\n\n\n\n图 24-3\n\n\n\n\n解：由光强合成公式，得：\n\n\n\n\n衬比度：\n", "第 25 章 几何光学\n\n25.1 复习笔记\n\n一、光线\n\n1．光线的概念\n\n光线表示光的传播方向，它是描述光的传播的一个抽象的概念。一束光线，其实际的\n物理意义是一条光能量的通路。\n\n2．光线的感知\n\n一条光线，只有当迎着它使它射入瞳孔时才能感知它，从一条光线的侧面是看不见该\n光线的。\n\n注意：在我们的周围到处都存在着电磁波，也就是到处都存在着向各方向传播的光线。\n\n3．光的散射作用\n\n通常在生活中看到的光线，都是在光的传播路径上的透明介质的分子对光散射的结果。\n\n（1）散射的原理\n\n光线通过透明介质（如空气）时，光波中的电磁振动会激起介质分子中的电子振动，\n这振动着的电子随即向四外发射电磁波形成散射光。\n\n（2）散射的作用\n\n当透明介质的密度足够大时，散射光就可能足够强。这散射光射入人的瞳孔才使人看\n到了“光线”。能看到各色各样的不透明物体，都是由于这些物体表面的分子对入射光\n散射的结果。\n\n二、光的反射\n\n1．光的反射和折射的定义\n\n光线在均匀介质中是沿直线传播的，遇到两种不同介质的分界面时，光线的方向会发\n生\n\n改变。一部分光返回原介质中传播，称为反射；另一部分进入另一媒质传播，称为折\n射。\n\n2．光的反射定律\n\n（1）反射线在入射线和入射点的法线决定的平面内，与入射线分居法线两侧；\n", "（2）反射角等于入射角。\n\n3．光路的可逆性\n\n由反射定律可知，如果光线逆着反射线入射，则它被反射后必逆着原入射线进行。\n\n三、球面反射镜\n\n1．凸镜和凹镜的定义\n\n球面镜的反射面为球面的一部分：\n\n（1）反射面为球面的内表面的，称为凹镜；\n\n（2）反射面为球面的外表面的，称为凸镜。\n\n2．凹镜的重要特性\n\n（1）凹镜对入射的平行光束有会聚的作用而使光路在会聚点大大增加。\n\n（2）凹镜的焦距\n\n①系统组成\n\n如图 25-1 所示，M 为一凹镜，C 为球面的球心，V 为其顶点（即球表面的中心点），\n\n\n\n\n直线 CV 称为凹镜的光轴。平行光束入射于凹镜。\n\n\n\n图 25-1 凹镜会聚平行光束\n\n②焦距的计算公式\n\n以 l1 表示从 O1 到 V 的弧线长度，则θr＝l1/r，r 为球面的半径。设 O1 离 V 足够近，则\n\n\n\n可以有α1＝l1/f，f 为交点 F 到顶点 V 的距离。由于α1＝2θ1 则\n\n\n\n同理，对于任一条入射点离顶点足够近的平行于光轴的入射线，都将于光轴相交于 F\n点。F 点称为凹镜的焦点。距离 FV＝f 就称为凹镜的焦距。\n", "③傍轴光线\n\n满足“O1 离 V 足够近”这一假定条件的光线称为“傍轴光线”。只有对这类光线，才有α1＝\nl1/f 的近似，它们才能在被反射后被认为交于一点。以下关于反射镜以及透镜成像的\n讨论都只限于傍轴光线。\n\n（3）由凹镜的光路的可逆性可知，如果在焦点 F 处放一点光源，它发出的经过镜面\n反射的光线一定是平行于光轴的光束。\n\n\n\n\n（4）凹镜形成的物体的像\n\n\n\n图 25-2 光轴上发光点 A 经凹镜成像分析用图\n\n①球面镜公式\n\n位于光轴上球心 C 外侧的一个发光点 A 由于凹镜对其所发光线的反射而成像。如图\n25-2 所示，以 A′表示由 A 发出的一条傍轴光线经凹镜反射后与光轴相交的点，s 和 s′\n\n\n\n分别表示 A 和 A′到凹镜顶点 V 的距离，则根据旁轴光线的假设，可得球面镜公式：\n\n\n\n②实像的概念\n\n实像是由实际光线的交点组成的像。则上式中的 s 和 s′分别称为物距和像距。\n\n（5）显示凹镜成像的方法——光路图法\n\n一个发光点的像是它所发出的经凹镜反射的所有光线的交点，所以只要能求出这些光\n线中任意两条的交点就可以确定像的位置了。有三条特殊的很容易作出的主光线供我\n们选择：\n\n①通过球心的光线反射后原路返回（因为入射角等于 0，反射角也是 0）；\n\n②平行于光轴入射的光线反射后通过焦点；\n\n③通过焦点的光线反射后平行于光轴返回。\n\n这三条线中用任意两条即可确定像的位置，余下的一条可以检验作图结果的正确性。\n", "3．简述凸镜的特性和成像的特点\n\n（1）特点：凸镜对入射的平行光线有发散的作用\n\n（2）虚焦点\n\n平行光束沿光轴入射时，其反射的光线的反向延长线会聚于镜后光轴上一点。这一点\n称为凸镜的虚焦点。它离凸镜顶点的距离为焦距 f，而且也等于反射球面半径的一半，\n即 f＝r/2。\n\n（3）凸镜的球面镜公式\n\n球面镜公式也适用于凸镜，只是其中 f 应取负值。由于物体离镜顶点的距离 s 总取正\n值，所以 s′总是负值而且其数值|s′|＜s。说明凸镜总是在镜后生成镜前物体的正立的\n缩小 r 的虚像\n\n（4）横向放大率也适用公式 m＝|s′|/s。\n\n四、光的折射\n\n1．光线折射的规律\n\n用光线的概念，光线折射的规律可表述为：\n\n(1)折射线在入射线和入射点的界面法线所决定的平面内，与入射线分居法线两侧；\n\n(2)折射角θ2 的正弦和入射角θ1 的正弦之比等于光在两种介质中速率 v1 和 v2 之比，即\n\n\n\n\n2．折射率\n\n（1）相对折射率\n\n对于给定的两种介质，v1 和 v2 均为定数，所以 v1／v2 为定值。以 n21 表示此比值，并称\n为第二种介质对第一种介质的相对折射率，则有\n\n\n\n\n（2）介质折射率\n\n介质的折射率是指介质对真空的相对折射率。\n\n（3）折射定律\n\n以 n1 和 n2 分别表示界面两侧的介质的折射率，则\n", "这就是折射定律常用的表示式。\n\n3．折射现象中的光路可逆性\n\n由折射定律表示式可以明显地得出：如果光线逆着折射线射到两介质的界面上，则折\n射线必将逆着原来入射线前进。\n\n4．光线折射后的光强变化\n\n（1）影响能量分配的因素\n\n光线在两种介质的分界面上反射和折射时，光能量的分配决定于入射角、光线内电场\n矢量的方向以及两种介质的折射率。\n\n\n\n\n（2）光线垂直界面入射，反射光的强度 I′与入射光的强度 I0 的关系\n\n\n\n其中 n1 和 n2 分别为界面两侧的介质的折射率。进入第二种介质的光距为 I＝I0－I′。\n\n五、薄透镜的焦距\n\n1．凸透镜和凹透镜\n\n透镜是用透明材料（如玻璃）制成的两面是球面的薄片。\n\n（1）中间厚而边缘薄的叫凸透镜；\n\n（2）中间薄而边缘厚的叫凹透镜。\n\n下面将只讨论薄透镜，即厚度足够小的透镜。\n\n2．凸透镜的重要特性\n\n（1）重要特性：对入射的平行光束有会聚作用。\n\n（2）凸透镜的焦点\n\n①系统的组成\n\n如图 25-3（a）所示，L 为一薄凸透镜，C1 和 C2 分别为两球形表面的球心，C1C2 直线就\n是凸透镜的光轴。凸透镜内光轴的中点 O 称为薄透镜的光心。\n", "②焦点：平行光束沿光轴方向射向透镜，光线透过透镜后将会聚到光轴上一点，该点\n称为透镜的焦点。凸透镜有两个焦点，分别位于其两侧。\n\n③焦距：焦点到透镜光心的距离 f 称为焦距。在两侧介质相同的情况下，凸透镜两侧\n的焦距是相等的。\n\n\n\n\n图 25-3 薄凸透镜的焦点与焦距\n\n④像方焦点和物方焦点\n\na．在认定平行光束由哪一侧入射的情况下,，对侧的焦点称为像方焦点或第二焦点，\n用 F′记之。\n\nb．在光线入射侧的那个焦点称为物方焦点或第一焦点，用 F 记之。\n\n⑤通过焦点与光轴垂直的平面叫焦平面，一个透镜有两个焦平面。\n\n（3）根据光路的可逆性，放在第一焦点上的点光源发的光，经透镜折射后在另一侧将\n形成平行于光轴的光束（如图 25-3（b））。\n\n\n\n\n3．磨镜者公式\n\n\n\n上式称为磨镜者公式，它适用于各种薄透镜。\n\n注：（1）所有平行于光轴的傍轴光线，经凸透镜折射后，在凸透镜另一侧都和主轴上\n的点 F′相交。点 F′就成了凸透镜的第二焦点，而焦距 f 就可以用上式求得。\n\n（2）应用上式时，对着入射光方向，透镜凸起的表面的半径取正值，凹进的表面的半\n径取负值，平的表面的半径应取无穷大。\n\n六、薄透镜成像\n\n1．薄透镜公式\n\n\n\n\ns 和 s′分别是物距和像距。上式称为薄透镜公式。\n", "在物体不是一个发光点的情况下，它上面的各发光点发出的各条傍轴光线也都满足上\n式。因此，可以利用上式求物体的像的位置，式中 s 和 s′都是沿光轴方向的距离。\n\n2．显示凸透镜成像的方法——光路图法\n\n利用三条特殊的很容易作出的主光线。\n\n（1）通过光心的光线经过透镜后按原方向前进，因为在光心处透镜的两表面相互平行，\n入射光线透过后方向不变；又因为是薄透镜，则光线的侧移可以不计。\n\n（2）平行于光轴的光线，经过透镜后通过第二焦点（图 25-3（a））。\n\n（3）通过第一焦点的光线，经过透镜后平行于光轴前进（图 25-3（b））。\n\n3．凸透镜用做放大镜\n\n（1）凸透镜用做放大镜的原理。\n\n当物体放在凸透镜一侧的焦点以内（s＜f）时，总可得 s′＜0 而且|s′|＞s。这时光路图\n总给出，在透镜的物体所在的同一侧形成了物体的正立且放大了的虚像。这就是凸透\n\n\n\n\n镜用做放大镜的原理。\n\n\n\n图 25-4 放大镜的放大作用\n\n（2）放大镜的相关量\n\n①物体的视角\n\n一个物体的边缘在眼睛处所张的角度是该物体的视角。能看清物体时物体离眼睛的最\n近点称为近点，其距离称为明视距离。如图 25-4（a）所示，一个小物体放在明视距\n离 s。处，它对眼睛的视角为     。\n\n②虚像的视角\n\n在眼前放一个放大镜，通过它看到的是物体的放大了的虚像。把物体放在放大镜的焦\n点上，在无限远处成像，视角最大，看得最清楚。通常就以这种情况计算放大镜的放\n大功能。这时虚像的视角为      （如图 25-4（b））\n\n③放大镜的角放大率定义\n", "式中，f 以 cm 为单位。一般正常眼睛的明视距离就取 25cm。\n\n4．薄凹透镜成像\n\n（1）薄透镜公式\n\n薄凹透镜成像的物距、像距和焦距的关系也适用薄透镜公式，不过其焦距应取负值。\n对一个实际物体来说，物距 S 为正值，而像距 s′总为负值；\n\n（2）薄凹透镜的像\n\n对应于 f 和 s′的负值，像总是正立的虚像，其结果总是缩小的像，与物体位于薄凹透\n镜的同一侧；\n\n（3）横向放大率也用公式 m＝|s′|/s 计算。\n\n七、人眼\n\n1．视觉的产生\n\n（1）视觉的产生\n\n人眼最基本的光学单元水晶体就是一个透镜，其前后方充满了透明液体。外界光线通\n过角膜进入瞳孔，经水晶体折射后，在眼球后方的视网膜上生成实像。\n\n视网膜由感光细胞构成。在视网膜上成像时，不同的感光细胞受到不同的光刺激，这\n些刺激经视神经传向大脑，使人产生视觉。\n\n（2）盲点\n\n在视网膜上神经纤维进入眼球的那一点没有感光细胞，光线照在上面不能产生视觉。\n这一点叫盲点，两眼各有一个盲点。\n\n（3）远近物体都能在视网膜上成像的原因\n\n水晶体是由多层极薄的密度不同的角质体组成的，透明而富有弹性。它的表面曲率可\n以由于周围环绕的睫状肌的伸缩而改变。当睫状肌紧缩时，水晶体周边受到压缩，其\n前后两面更为凸起，曲率增大，水晶体的焦距变短。当睫状肌放松时，水晶体前后两\n面变得更平坦些，曲率减小，水晶体的焦距变长。所以水晶体实际上是由睫状肌控制\n其焦距的变焦透镜。这样，远近物体就都能在视网膜上成像。\n\n2．近视眼的形成和纠正方法\n\n（1）近视眼的形成\n", "把书放在离眼太近处阅读，或者常在光线不足的地方读书，睫状肌就会长期处于紧缩\n状态，水晶体长期受到挤压而“疲劳”，以致只能保持较大凸起的形状而不能恢复正常\n的扁平状态，能看清楚的最远距离就比正常人的近了，形成了近视眼。\n\n（2）近视眼的矫正\n\n矫正近视眼就用凹透镜做眼镜，使入射光线发散一些以抵消水晶体过高的屈光本领。\n这样，远处物体也能成像在视网膜上了。\n\n3．远视眼的形成和纠正方法\n\n（1）远视眼的形成\n\n老年人肌肉包括睫状肌都变得松弛了。由于睫状肌不能收缩得足够紧，水晶体凸起不\n够，焦距不能变得足够短，近处物体就会成像在视网膜后因而看不清楚，就成了远视\n眼。\n\n（2）远视眼的矫正\n\n矫正远视眼用凸透镜做眼镜，使入射光线先会聚一些以补充水晶体过低的屈光本领。\n这样，近处物体也能成像在视网膜上了。\n\n4．散光眼的形成\n\n散光眼是水晶体的形状已不是对称的球状突起，而是有的地方呈圆柱状或其他形状，\n这样的眼睛就会在某个方向看不清物体了。矫正散光比矫正近视或远视要困难得多。\n\n八、助视仪器\n\n1．显微镜\n\n（1）显微镜的组成\n\n显微镜有两个凸透镜（实际上是两组复合透镜），分别装在一个镜筒的两端，靠近物\n体的透镜是物镜，靠近观察者眼睛的透镜是目镜（图 25-5）。待观察物体 AB 放在物\n镜下面第一焦点之外近处，它发的光经过物镜形成物体的放大的实像 A1B1。镜筒的长\n度恰使此实像成在目镜的第一焦点上，此目镜就起放大镜的作用，人眼靠近目镜观察\n时可以看到物体的已被最大限度地放大了的虚像。\n", "图 25-5 显微镜结构及光路示意图\n\n（2）显微镜点的放大率 M\n\n\n\n\n显微镜点的放大率 M 应为物镜的横向放大率 m 和角放大率 mθ的乘积\n\n\n\n由于 f1 和 f2 都比显微镜筒长小得多，式中 l 常取为显微镜筒的长度，上式各量以厘米\n计。\n\n（3）显微镜的放大极限\n\n由于光的波动性，光学显微镜的放大倍数受到限制。由于最小分辨角和照明波长成正\n比，利用紫光照明的显微镜，有效放大率大约不超过 2000，放大倍数再大也不可能使\n被观察物体的细微结构更清楚了。\n\n2．望远镜\n\n（1）天文望远镜\n\n①利用光的折射的天文望远镜\n\n由两个凸透镜构成（图 25-6）。物镜直径较大，焦距较长，目镜就是一个放大镜，二\n者之间的距离使得物镜的第二焦点和目镜的第一焦点重合。\n\n②工作原理\n\n远处星体发出的光形成平行光束射来，经过物镜在焦点 F‘上生成实像，再经目镜在无\n穷远处形成虚像。\n\n③角放大率\n\n远处星体对肉眼的视角为 a，经过望远镜后形成的虚像视角为 a′。望远镜的角放大率\n", "此式说明用较长焦距的物镜和较短焦距的目镜可以得到较大的角放大率。\n\n④大物镜的好处\n\na．物镜的焦距变长使望远镜的放大倍数变，\n\nb．由于接收的光能多了，像的亮度可以增大；\n\nc．由于由光的衍射所决定的最小分辨角和望远镜的入射孔径成反比，所以增大物镜的\n\n\n\n\n直径还有助于减小最小分辨角而使星体的表面结构可以看得更清楚。\n\n\n\n图 25-6 折射望远镜结构和光路示意图\n\n⑤伽利略望远镜\n\n用天文望远镜看到的像相对于物体都是倒立的。要观察正常的图像，一个方法是把望\n远镜的目镜换成凹透镜。这种类型的望远镜称为伽利略望远镜，光路图如下图所示。\n\n（2）双筒望远镜\n\n①直角棱镜\n\n一种用玻璃制成的直角棱镜如图 25-7（a）所示，两束垂直于底面的入射光线经形成\n直角的两个面全反射后，射出时会交换位置，上面的到下面，下面的到上面。\n\n②双筒望远镜的工作原理\n\n在双筒望远镜内装有两个相同的等腰直角棱镜，它们的底面的一半相对，而底边长棱\n相互垂直（图 25-7（b））。光线通过物镜射入后，经过两个棱镜的两次转变位置，\n\n\n\n\n再经过目镜生成的虚像就是上下左右并无倒置而和原物的指向完全一致了。\n", "图 25-7 双筒望远镜\n\n（a）结构与光路示意图；（b）等腰直角棱镜能交换入射光线的位置\n", "25.2 课后习题详解\n\n25.1 一路灯的高度为 8.0 m。一身高 1.70m 的人在其下的水平道路上以   的速率离\n开它远去。求人的头顶在地面上的影子的移动速率。\n\n解：如图 25-1 所示，以 xM 和 xS 分别表示人和他头顶的影子在水平道上的坐标。由相\n\n\n\n似形关系可得\n\n\n\n\n由此得\n\n\n\n\n而人的头顶的影子移动的速率为\n\n\n\n\n图 25-1\n\n25.2 一人游泳时，不慎将眼镜掉入水中。他立在岸边用右手食指和拇指围成一个小洞，\n通过小洞可以看到水下的眼镜。如果此时小洞离他的前胸 30 cm，他的眼睛高出小洞\n也是 30 cm，高出水面 1.6 m，游泳池水深 2.0 m，那么水中的眼镜离游泳池的竖直壁\n多远？水的折射率取 1.33。\n\n解：如图 25-2 所示，由人手小洞与人眼的相对位置可知，由水内眼镜发出的到达眼睛\n的光线的出水折射角     。由折射定律可得\n", "由此得\n\n\n\n\n眼镜离池壁的距离为\n\n\n\n\n图 25-2\n\n25.3 在空气中波长为 580 nm 的黄光以 45°的入射角射入金刚石后的折射角为 17.0°，\n求金刚石对此黄光的折射率和此黄光在金刚石中的频率、波长和速率。\n\n解：金刚石对此黄光的折射率为\n\n\n\n\n此黄光在空气中的频率为\n\n\n\n\n进入金刚石后此黄光频率不变，即其频率为\n\n\n\n此黄光在金刚石中的速率为\n", "波长为\n\n\n\n25.4 可以用作图方法求出折射线。如图 25-3 所示，先画出射入界面上 A 点的入射线，\n再以入射线上任一点为圆心画出半径与折射率 n1 和 n2 成比例的两个圆弧。半径为 n1\n的圆弧通过入射点 A，半径为 n2 的圆弧与法线相交于点 P。连接线段 OP，通过入射点\nA 作 OP 的平行线 AB，AB 即折射线\n\n\n\n\n证明图 25-3 中的 和 满足折射定律，即\n\n\n\n图 25-3\n\n\n\n\n证：在图 25-3 中，对于△OAP，根据正弦定律，有\n\n\n\n\n由于             ，代入上式即可得\n\n\n\n25.5 一种玻璃对红光  的折射率为 1.52。这种玻璃在空气中对此红光发生全反射\n的临界角多大（参考第 7 章 7.6 节）？在水中发生全反射的临界角多大？\n\n解：全反射临界情况要求光线由玻璃一侧入射到界面上而折射角等于 90°。相对于空\n气，玻璃的全反射临界角 Ag a 满足\n               ，\n", "而\n\n\n\n\n相对于水，玻璃的全反射临界角 Ag w 满足\n                  ，\n\n\n\n\n而\n\n\n\n25.6 在空气中对折射率为 1.52 的玻璃块的表面垂直入射的光线，其反射线的光强占\n入射光强的百分之几？\n\n解：按教材式（25.6）计算，所求光强的百分比应为\n\n\n\n\n不过 4％多一点！\n\n25.7 入射到玻璃三棱镜一侧面的光线对称地从另一侧面射出（图 25-4），如果此时的\n\n\n\n\n射出光线对入射光线的偏向角是 ，而棱镜的顶角是 A，证明：此玻璃的折射率为\n\n\n\n\n图 25-4\n", "证：如图 25-4 所示，作顶角 A 的平分线，此平分线即成为对称轴，而与棱镜内的光\n线垂直，图中 和 A/2 为同一角的余角，所以    。又由对称关系和三角形的内外角关\n\n\n\n\n系可得     。再根据对顶角关系可知          。最后由折射率定义可得\n\n\n\n可以证明，对不同的入射方向，此时的偏向角 最小。实验上常利用此式由测得的最小\n偏向角 来求出玻璃的折射率。\n\n\n\n25.8 在球面半径为 30cm 的凹镜前面（1）25 cm 和（2）10 cm 处放一物体，分别求\n其像的位置、正倒、虚实与横向放大率，并画出成像光路图。\n\n解：\n\n\n\n\n（1）s1＝25 cm，像距为\n\n\n\n\n由于 为正值，可知像在镜前，为倒立实像，横向放大率为\n\n\n\n\n（2）s2＝10 cm，像距为\n\n\n\n\n由于 为负值，可知像在镜后，为正立虚像，横向放大率为\n\n\n\n光路图分别如图 25-5（a），（b）所示，与计算结果相符合。\n", "图 25-5\n\n25.9 牙医的小反射镜在被放到离牙 2.0 cm 处时能看到牙的线度放大到 5.0 倍的正立的\n像。此反射镜是凸镜还是凹镜？它的反射面的曲率半径是多大？\n\n解：正立的像应是虚像，由于用凹镜才能得到正立放大的虚像，所以该反射镜是凹镜，\n\n\n\n看到牙的像时，s＝2.0 cm，由于是虚像，所以               由球面镜公式可得\n\n\n\n\n此凹镜的曲率半径为\n\n\n\n25.10 如图 25-6 所示，在高 40 cm，宽 20 cm 的暗箱底部装一曲率半径为 40 cm 的凹\n镜，箱顶部为一与水平成 45°的平面镜。今在凹镜的竖直光轴上距凹镜顶点 30 cm 处\n用细线水平地拉住一高 3 cm 的小玉佛。此小玉佛用灯照亮后，其像成在何处（画光\n\n\n\n\n路图）？是实是虚？大小、正倒如何？眼睛在何处观察。\n\n\n\n图 25-6\n\n\n\n\n解：凹镜的焦距为          ，物距为 s＝30 cm，像距为\n", "应为实像、倒立。由于平面镜的反射，此像不能成在凹镜的主轴上而是成在平面镜前\n方离凹镜光轴与平面镜交点的水平距离为 10 cm 的地方，像也成了一个竖直正坐的放\n大到 2 倍的玉佛的实像。由于此像是光线的实际交点，人眼水平地向平面镜望去，看\n不见平面镜镜面，就看到一个小玉佛稳坐在空中，十分有趣。\n\n\n\n25.11 人眼的一种简单模型是水晶体和其前后的透明液体的折射率都是 1.4，而所有进\n入眼睛的光线都只在角膜处发生折射。角膜顶点离视网膜的距离为 2.60 cm。（1）要\n使入射平行光会聚到视网膜上；（2）要使角膜前 25.0 cm 处的物体成像在视网膜上，\n角膜的曲率半径应各是多大？\n\n\n\n\n解：          代入教材式（25.7）可得角膜的曲率半径为\n\n\n\n\n代入教材式（25.11），可得\n\n\n\n25.12 一球形鱼缸的直径为 40 cm，水中一条小鱼停在鱼缸的水平半径的中点处。从\n外面看来，小鱼的像在何处？是实是虚？相对于小鱼其像的横向放大率是多少？\n\n解：本题是一个球面折射成像，可用教材式（25.11），即\n\n\n\n\n和教材图 25.8 对比，可知对本题          代入上式，得\n\n\n\n解此数字方程，可得像距为\n", "此像距为负值，应对应于虚像；正立，与小鱼处在水和空气的分界面的同一侧，即小\n鱼的像也在鱼缸内而且离缸壁更近一些。\n\n作光路图验证时，没有三条主光线可用，但如图 25-7 所示，先作一条由 A 发出的沿\n半径的光线，它将不变方向地射入空气。再画一条由 A 发出的通过水平半径与鱼缸壁\n的交点的光线，它将发生折射，而且 。这两条射入空气的光线不会相交，二者的反\n向延长线将相交于 A1 而形成 A 的虚像。眼睛从缸外看来是正立的放大的虚像，离缸壁\n更近一些。这些都和上面计算的结果相符合。\n\n为了求得像的放大率，我们注意到对傍轴光线，折射率可写为       。由图可知\n\n\n\n\n         ，代入折射率公式可得横向放大率为\n\n\n\n\n即像比小鱼略大。\n\n\n\n图 25-7\n\n\n\n25.13 由于透镜材料对不同色光的折射率不同，因而透镜对不同色光的焦点不在一点\n上，透镜成的像也会由于这种色差而变得模糊。色差也就成了单个透镜的一种主要缺\n陷。\n\n重火石玻璃对紫光   的折射率为 1.698，对红光   的折射率为 1.662。用这种\n玻璃做成的一个双凸透镜，两面的曲率半径都是 20 cm。这个双凸透镜的红光焦点和\n紫光焦点，哪个离透镜更近些？这两个焦点相距多远？\n\n解：由于透镜材料对紫光的折射率较大，所以透镜对紫光的入射平行光折射得更厉害\n一些，因此，紫光焦点离透镜更近一些。将已知透镜两表面的曲率半径（r1＝r2＝20\ncm）和相应的折射率代入磨镜者公式，可得紫光焦距  ，而红光焦距      ，两\n焦点相距为\n", "25.14 虹是小水珠对阳光色散的结果。图 25-8 是一条单色光线通过水珠被一次反射的\n光路图。\n\n（1）由图中光路的对称性证明：当入射角为 ，折射角为 时，出射光线与入射光线的\n夹角为   ；\n\n（2）当在某一小范围 内（即水珠表面某一小面积上）入射的光线的出射光的折返角\n度α相同，即当 满足  时，对应于该α将出现该色光的出射最大强度，而我们也将\n看到天空中该颜色的光的亮带。\n\n证明由      决定的角度 由下式给出\n\n\n\n\n式中 nw 为水对该色光的折射率。\n\n（3）水的红光和紫光的折射率分别是      和    ，分别求出红光和紫光的 和 。\n\n由于 ，我们背着太阳将会看到空中形成的半圆形彩虹，红色在外，紫色在内（图\n25-9）\n\n\n\n\n图 25-8\n\n\n\n图 25-9\n\n解：（1）图中两个 是相等的。由三角形的内外角关系可得       。移项整理即可\n得   。\n\n（2）证：计算    可得\n", "因为      ，两边对 求导，可得\n\n\n\n\n将此式代入     ，两边平方，再化简，即可得\n\n\n\n\n（3）将     代入上面公式，可得对于红光\n\n\n\n\n将      代入上面公式，可得对于紫光\n\n\n\n这样，我们就得到我们所看到的彩虹中红色光环对我们的眼睛的半圆锥角约为 42°而\n紫色光环的约为 41°。红环在外，紫环在内。\n\n\n\n25.15 一个平凸透镜的球面的半径是 24 cm，透镜材料的折射率是 1.60。求物体放在\n一侧离透镜（1）120 cm，（2）80 cm，（3）60 cm，（4）20 cm 时，像的位置、正\n倒、虚实和大小。作（3），（4）两种成像光路图。\n\n\n\n\n解：用磨镜者公式可求出此透镜的焦距 f。由于\n\n\n\n所以\n", "再根据给出的各物距利用透镜成像公式可得如下结果：\n\n\n\n\n表 25-1\n\n\n\n你能总结一下，当物体从远处逐渐向透镜移近时，它的像的位置，正倒，虚实和大小\n的变化情况吗？\n\n光路图如图 25-10 所示。\n\n\n\n\n图 25-10\n\n\n\n25.16 在距一只蜡烛的距离为 D 处立一白屏。当将焦距为 f 的凸透镜放到烛屏之间某\n处时，屏上出现蜡烛的清楚的像，当把透镜在烛屏之间移动到另一位置时，屏上又出\n现蜡烛的清楚的像。如果这次移动透镜的距离为 d。（1）证明：凸透镜的焦距为\n\n\n\n\n（2）两次成的像有什么区别？（3）证明：要想利用此实验测得透镜的焦距，必须有\n\n\n解：（1）根据光路的可逆性（或透镜成像公式中 s 和 s '可互换性）可知，如果物距\n为 s，像距为 s'，则当物距为 s'时，像距的值也必为 s。此情况如图 25-11 所示。由图\n可知\n\n          由此得     .将此结果代入透镜成像公式，即可得\n", "图 25-11\n\n（2）屏上出现像，必然是实像，倒立，两次的实像只是大小不同，它们横向放大率互\n为倒数，即相对物体而言，一次的像放大到多少倍，另一次的像就缩小到多少分之一。\n\n（3）此实验要成可能，必须     。因此\n\n\n\n\n此式即\n\n\n\n25.17 用一透射投影仪放幻灯片。所用凸透镜的焦距为 20.0 cm。如果屏幕离透镜 5.00\nm，幻灯片应放在何处？是正放还是倒放？像的面积是幻灯片面积的几倍？\n\n解：屏幕上映出图片，像应是实像，所以应有          。已知凸透镜      ，代入透镜成\n\n\n\n\n像公式可得\n\n\n\n即幻灯片应放在凸透镜后方 20.8 cm 处。\n\n为看到正立的图像，幻灯片应相对地倒放。\n\n横向放大率是幻灯片边长的放大倍数，因而幻灯片面积的放大倍数应为\n\n\n\n\n25.18 两个焦矩分别是 10 cm 和 8 cm 的凸透镜，沿水平方向共轴地相隔 10 cm 放置。\n今在焦距为 10 cm 的透镜之外 15 cm 处的光轴上放一高 4.0cm 的小玉佛。求经过两个\n透镜的折射，小玉佛的像成在何处？虚实，正倒，大小如何？作成像光路图。\n\n解：对       的透镜\n", "即要成像在其前方 30cm 处。但由于    的透镜对其出射光线的再次折射，在 像距\n处并不能成像，此“预计的”像对焦距为 8.0cm 的透镜来说，就成了虚物体，而物距 s2\n\n\n\n＝－20cm。于是得像距为\n\n\n\n\n即实际成像在焦距为 8.0cm 的透镜之外 5.7cm 处，为实像，倒立，其高度为\n\n\n\n\n图 25-12\n\n25.19 两个焦距分别为 f1 和 f2 的薄透镜共轴地靠在一起。证明这一组合透镜的焦距 f\n\n\n\n满足\n\n\n\n证：平行于光轴的入射光线预计将会聚到第一透镜的焦点 上。此会聚光点对第二透镜\n来说是虚物。忽略两薄透镜的厚度，此预计的聚光点对第二透镜的物距就是    。对\n第二透镜用透镜成像公式就有     ，即  。对组合透镜来说，由于是平行于\n光轴的光线入射，所以这时通过二者的光线的会聚点就应是其焦点，而其焦距 f 也就\n\n\n\n应是第二透镜的像距 。因此就有\n", "25.20 美国芝加哥大学 Yerkes 天文台的折射望远镜的物镜透镜的直径为 1.02m，焦距\n为 19.5 m，目镜的焦距为 10cm。加州 Palomar 山天文台的反射望远镜的物镜凹镜的\n直径为 5.1 m，焦距为 16.8m，目镜的焦距为 1.25cm。这两台望远镜的角放大率各是\n多少？它们的最小分辨角多大？观测到的光的波长按 550nm 计。\n\n\n\n\n解：Yerkes 天文台的折射望远镜的角放大率为\n\n\n\n\n最小分辨角为\n\n\n\n\nPalomar 山天文台的反射望远镜的角放大率为\n\n\n\n\n最小分辨角为\n\n\n\n25.21 一望远镜的物镜凹镜 M1 的直径为 10 m，焦距为    。镜前 14 m 处放一球面镜\n 。要想使远处星体成像在 M1 后面 4m 处，M2 的焦距 f2 应多大？它是凹镜还是凸镜？\n目镜的焦距     的凸透镜。此目镜应放在何处进行观察？此望远镜的角放大率多大？\n星体发的光的波长按黄光        计，此望远镜的最小分辨角多大？\n\n解：如图 25-13 所示，远处星体 S 发来的光应在物镜 M1 的焦点 F1 处成像。但因受到\nM2 的反射，成实像于 M1 后面 S1 处。对 M2 来说原来在 F1 成的像应是虚物体，而物距\n\n      ；像距为       。由透镜公式得 M2 的焦距为\n\n\n\n\n由于此焦距为负值，故知 M2 为凸镜，其焦点 F2 在其后方 9 m 处。\n\n要用目镜 L 观察，必须使实像 S1 位于目镜的第一焦点 F3 处，即在 S1 后方 20 cm 处或\n者在物镜后方 4.20 m 处。\n", "由于 M2 的作用，远处星体发的光被 M1 反射后会聚到了 。这等于把 M1 的焦点移到了\n\n\n\n处，而焦距变成了       。此望远镜的角放大率应为\n\n\n\n\n此望远镜的最小分辨角为\n\n\n\n\n图 25-13\n", "25.3 名校考研真题详解\n\n一、选择题\n\n人造水晶钻戒是用玻璃（折射率为 n1）作材料，表面镀上一层一氧化硅薄膜（折射率\n为 n2，n2＜n1）以增强反射。要使波长γ的光垂直入射时反射增强，则镀膜的最小厚度\n（ ）。[电子科技大学 2005 研]\n\nA．       B．   C．    D．\n\n【答案】A\n\n二、计算题\n\n1．用石英晶片（两个主折射率分别为 ne＝1.553，no＝1.541）制作用于钠黄光（λ＝\n589.3nm）的 1/4 拨片时，该拨片的最小厚度为多厚？[浙江大学 2007 研]\n\n解：            ，当   时，有：\n\n\n\n\n2．用人眼观察远方的卡车车前灯。已知两车前灯的间距为 1.50m，一般环境下人眼瞳\n孔直径为 3.0mm，视觉最敏感的波长为 550nm，则人眼刚能分辨两车灯时卡车离人的\n距离为多远？[浙江大学 2006 研]\n\n解：解题模型如图 25-1 所示。\n\n易知：\n\n\n\n\n可得：\n\n\n\n图 25-1\n"];document.getElementById('originalQuery').oninput=function(){const out=document.getElementById('originalResults'),q=this.value.trim();out.replaceChildren();if(!q)return;let count=0;originalPages.forEach((p,i)=>{if(!p.includes(q))return;count++;const d=document.createElement('details'),h=document.createElement('summary'),t=document.createElement('p');h.textContent='讲义第 '+(219+i)+' 页';t.textContent=p;t.style.whiteSpace='pre-wrap';d.append(h,t);out.append(d)});if(!count)out.textContent='未找到匹配内容。'}</script></body></html>
